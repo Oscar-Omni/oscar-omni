@@ -1,0 +1,22 @@
+# Reference this view as oscar_demos_omnise__demo_qantas_3_earn_monthly
+catalog: oscar_demos
+schema: omnise
+table_name: demo_qantas_3_earn_monthly
+
+dimensions:
+  earn_month: {}
+  partner_category: {}
+  points_qty: {}
+
+  member_id:
+    format: ID
+
+  partner_id:
+    format: ID
+
+  campaign_id:
+    format: ID
+
+measures:
+  count:
+    aggregate_type: count

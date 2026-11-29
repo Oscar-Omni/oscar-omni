@@ -1,0 +1,75 @@
+# Reference this view as oscar_demos_dbt__demo_mitti_insurance__stg_policy_terms
+#This description was pulled from dbt.
+description: Kevin's policy terms file with snake_case names. No values changed.
+
+catalog: oscar_demos
+schema: dbt
+table_name: demo_mitti_insurance__stg_policy_terms
+
+dimensions:
+  policy_key: {}
+  policy_term_key: {}
+  policy_number: {}
+  term_number: {}
+  product: {}
+  risk_state: {}
+  anzsic_division: {}
+  broker_network: {}
+  segment: {}
+  stage: {}
+  bound_date: {}
+  inception_date: {}
+  term_start_date: {}
+  term_end_date: {}
+  gwp: {}
+  broker_commission: {}
+  total_commission: {}
+  uw_revenue: {}
+  term_fee_revenue: {}
+  claim_count: {}
+
+  incurred_claims:
+    #This description was pulled from dbt.
+    description: Claim dollars on the term. Arrives as a second column also headed
+      claim_count.
+
+measures:
+  count:
+    aggregate_type: count
+
+#The info below was pulled from your dbt repository and is read-only.
+dbt:
+  name: demo_mitti_insurance__stg_policy_terms
+  target_schema: dbt
+  description: Kevin's policy terms file with snake_case names. No values changed.
+  config:
+    materialized: table
+  code: |-
+    -- Light cleanup only: snake_case names, and the mislabelled second claim_count column
+    -- named for what it holds. Values are exactly as Kevin sent them.
+    -- 74 policy numbers are shared by two different policies (own inception, state and
+    -- network), so a policy is its number plus those three, not the number alone.
+    select
+        md5(concat_ws('|', policy_number, inception_date, risk_state, network)) as policy_key,
+        md5(concat_ws('|', policy_number, inception_date, risk_state, network, term_number)) as policy_term_key,
+        policy_number,
+        term_number,
+        product,
+        risk_state,
+        "ANZSIC" as anzsic_division,
+        network as broker_network,
+        segment,
+        stage,
+        bound_date,
+        inception_date,
+        term_start_date,
+        term_end_date,
+        "GWP (Exc Charges)" as gwp,
+        "Broker Commission" as broker_commission,
+        "Total Commission" as total_commission,
+        "UW Revenue" as uw_revenue,
+        "Term Fee Revenue" as term_fee_revenue,
+        claim_count,
+        claim_count_1 as incurred_claims
+    from {{ source('demo_mitti_insurance', 'policy_terms') }}
+  referenced_by: [ demo_mitti_insurance__fct_policy_terms ]

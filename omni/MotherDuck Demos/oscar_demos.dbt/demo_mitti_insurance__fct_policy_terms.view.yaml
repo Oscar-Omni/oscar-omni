@@ -1,0 +1,157 @@
+# Reference this view as oscar_demos_dbt__demo_mitti_insurance__fct_policy_terms
+#This description was pulled from dbt.
+description: One row per policy term, with premium earned pro rata by day as at
+  the valuation date.
+
+catalog: oscar_demos
+schema: dbt
+table_name: demo_mitti_insurance__fct_policy_terms
+
+dimensions:
+  policy_number: {}
+  term_number: {}
+  risk_state: {}
+  anzsic_division: {}
+  segment: {}
+  bound_date: {}
+  inception_date: {}
+  term_end_date: {}
+  term_days: {}
+  earned_days: {}
+
+  policy_term_key:
+    #This description was pulled from dbt.
+    description: One row per policy term. Hash of the policy key and term number.
+    primary_key: true
+
+  policy_key:
+    #This description was pulled from dbt.
+    description: One policy across its terms. Hash of policy number, inception date,
+      risk state and broker network, because the source reuses some policy
+      numbers.
+
+  product:
+    #This description was pulled from dbt.
+    description: Product code. CGL general liability, CPX commercial package, ISR
+      and ISRLS industrial special risks, WC workers compensation.
+    all_values: [ CGL, CPX, ISR, ISRLS, WC ]
+
+  broker_network:
+    #This description was pulled from dbt.
+    description: Broker network that placed the term.
+
+  stage:
+    #This description was pulled from dbt.
+    description: NEW BUSINESS for a policy's first term, RENEWAL after that.
+    all_values: [ NEW BUSINESS, RENEWAL ]
+
+  term_start_date:
+    #This description was pulled from dbt.
+    description: Start of cover for this term. Underwriting quarters are cut on this date.
+
+  valuation_date:
+    #This description was pulled from dbt.
+    description: Date premium is earned to. Set by the mitti_valuation_date dbt var.
+
+  earned_fraction:
+    #This description was pulled from dbt.
+    description: Share of the term that has run by the valuation date, 0 to 1.
+
+  earned_exposure_years:
+    #This description was pulled from dbt.
+    description: Years of cover that have run by the valuation date. The exposure
+      base for claim frequency.
+
+  gwp:
+    #This description was pulled from dbt.
+    description: Gross written premium excluding charges (GWP (Exc Charges) in the source).
+
+  earned_premium:
+    #This description was pulled from dbt.
+    description: GWP times earned fraction. The denominator for loss ratios.
+
+  broker_commission:
+    #This description was pulled from dbt.
+    description: Commission paid to the broker.
+
+  total_commission:
+    #This description was pulled from dbt.
+    description: Broker commission plus UW revenue.
+
+  uw_revenue:
+    #This description was pulled from dbt.
+    description: Mitti's share of commission, total commission less broker commission.
+
+  term_fee_revenue:
+    #This description was pulled from dbt.
+    description: Fee revenue charged on the term.
+
+  mga_revenue:
+    #This description was pulled from dbt.
+    description: What Mitti keeps on the term, UW revenue plus term fee revenue.
+
+  claim_count:
+    #This description was pulled from dbt.
+    description: Number of claims on the term.
+
+  incurred_claims:
+    #This description was pulled from dbt.
+    description: Claim dollars on the term, as at the extract.
+
+measures:
+  count:
+    aggregate_type: count
+
+#The info below was pulled from your dbt repository and is read-only.
+dbt:
+  name: demo_mitti_insurance__fct_policy_terms
+  target_schema: dbt
+  description: One row per policy term, with premium earned pro rata by day as at
+    the valuation date.
+  config:
+    materialized: table
+  code: |-
+    -- Earning is pro rata by day over the term, as at the valuation date, so loss ratios
+    -- compare claims with premium that has actually been exposed to risk.
+    {% set valuation_date = var('mitti_valuation_date', '2026-11-30') %}
+
+    with terms as (
+        select
+            *,
+            date '{{ valuation_date }}' as valuation_date,
+            greatest(date_diff('day', term_start_date, term_end_date), 1) as term_days,
+            least(greatest(date_diff('day', term_start_date, least(term_end_date, date '{{ valuation_date }}')), 0),
+                  greatest(date_diff('day', term_start_date, term_end_date), 1)) as earned_days
+        from {{ ref('demo_mitti_insurance__stg_policy_terms') }}
+    )
+
+    select
+        policy_term_key,
+        policy_key,
+        policy_number,
+        term_number,
+        product,
+        risk_state,
+        anzsic_division,
+        broker_network,
+        segment,
+        stage,
+        bound_date,
+        inception_date,
+        term_start_date,
+        term_end_date,
+        valuation_date,
+        term_days,
+        earned_days,
+        earned_days / term_days as earned_fraction,
+        earned_days / 365.25 as earned_exposure_years,
+        gwp,
+        gwp * earned_days / term_days as earned_premium,
+        broker_commission,
+        total_commission,
+        uw_revenue,
+        term_fee_revenue,
+        uw_revenue + term_fee_revenue as mga_revenue,
+        claim_count,
+        incurred_claims
+    from terms

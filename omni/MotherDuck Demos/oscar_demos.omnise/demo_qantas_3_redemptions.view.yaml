@@ -1,0 +1,32 @@
+# Reference this view as oscar_demos_omnise__demo_qantas_3_redemptions
+catalog: oscar_demos
+schema: omnise
+table_name: demo_qantas_3_redemptions
+
+dimensions:
+  redemption_date: {}
+  redemption_type: {}
+  tier_name: {}
+  home_lga_code: {}
+  state: {}
+  area_type: {}
+  points_used: {}
+  cost_aud: {}
+  gift_card_points_used: {}
+  days_since_prev_redemption: {}
+
+  redemption_id:
+    format: ID
+
+  member_id:
+    format: ID
+
+  campaign_id:
+    format: ID
+
+  route_id:
+    format: ID
+
+measures:
+  count:
+    aggregate_type: count

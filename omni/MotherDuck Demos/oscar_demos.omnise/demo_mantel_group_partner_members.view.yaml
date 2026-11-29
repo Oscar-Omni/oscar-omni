@@ -20,6 +20,12 @@ dimensions:
   state_name:
     hidden: true
 
+  lga_code:
+    hidden: true
+
+  lga_name:
+    hidden: true
+
   occupation_category:
     hidden: true
 
@@ -33,12 +39,6 @@ dimensions:
   member_status:
     label: Member status
     description: Open, Rolled out or Retired at 31 Oct 2026.
-
-  lga_code:
-    hidden: true
-
-  lga_name:
-    hidden: true
 
 measures:
   count:
