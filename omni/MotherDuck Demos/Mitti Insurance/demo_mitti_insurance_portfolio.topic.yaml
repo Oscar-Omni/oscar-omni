@@ -1,0 +1,19 @@
+base_view: oscar_demos_dbt__demo_mitti_insurance__fct_policy_terms
+label: Portfolio
+group_label: Mitti Insurance
+description: Mitti Insurance policy terms with premium, commission, revenue and
+  claims, modelled in dbt. Synthetic data supplied by Mitti for an Omni demo.
+
+joins: {}
+
+ai_context: |
+  Synthetic, deidentified Mitti Insurance data supplied by Mitti for an Omni demo. Say the data is synthetic. One row per policy term, valued as at 30 November 2026.
+  Mitti is a managing general agent (MGA): it writes commercial policies on behalf of carriers, sets its own rates against a carrier target loss ratio, and earns commission and fees.
+  Revenue means MGA Revenue (UW revenue plus term fee revenue). Total commission is broker commission plus UW revenue; broker commission is paid away. GWP excludes charges.
+  Loss ratio always means Earned Loss Ratio: incurred claims over earned premium. Never divide claims by GWP.
+  Underwriting period is the term start date (Term Start), usually by quarter.
+  Claims take time to be reported. Terms starting from 2026 Q2 have almost no claims yet, so recent loss ratios and frequencies look better than they will end up. Flag recent periods as immature when trending by underwriting period, and use Fully Earned terms for like for like comparisons.
+  One CPX claim is $7.8M on a $9.3k premium and is 40% of all incurred claims. Large losses are terms over $250k. When comparing products, segments, states or broker networks, show Loss Ratio (capped at $250k) next to Earned Loss Ratio.
+  Claim frequency is claims per earned policy year (Claim Frequency measure). Never divide claims by the number of terms.
+  Count policies with the Policies measure: some policy numbers are reused by two different policies.
+  For a claim frequency or pricing model in Python, fit a Poisson GLM with a log offset of earned exposure, on cells grouped by the rating factors (product, segment, broker network, stage, risk state) plus underwriting quarter, summing Claims and Earned Exposure. Keep underwriting quarter in the model, because without it the newest terms look claim free and stage and product pick up that effect. Report rate relativities with confidence intervals and p values, deviance against the null model, and an actual versus expected check.

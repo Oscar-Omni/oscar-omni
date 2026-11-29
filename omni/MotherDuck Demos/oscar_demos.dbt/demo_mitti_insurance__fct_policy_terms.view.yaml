@@ -1,4 +1,5 @@
 # Reference this view as oscar_demos_dbt__demo_mitti_insurance__fct_policy_terms
+label: Policy Terms
 #This description was pulled from dbt.
 description: One row per policy term, with premium earned pro rata by day as at
   the valuation date.
@@ -8,20 +9,45 @@ schema: dbt
 table_name: demo_mitti_insurance__fct_policy_terms
 
 dimensions:
-  policy_number: {}
-  term_number: {}
-  risk_state: {}
-  anzsic_division: {}
-  segment: {}
-  bound_date: {}
-  inception_date: {}
-  term_end_date: {}
-  term_days: {}
-  earned_days: {}
+  policy_number:
+    description: Policy number as issued. Some numbers are shared by two different
+      policies, so count policies with the Policies measure, not distinct policy
+      numbers.
+
+  term_number:
+    description: 1 for a policy's first term, then 2, 3 and so on at each renewal.
+
+  risk_state:
+    label: Risk State
+    description: State the insured risk sits in.
+
+  anzsic_division:
+    label: ANZSIC Division
+    description: Industry of the insured, as an ANZSIC division.
+
+  segment:
+    description: Mitti's customer segment, Core, Daily, Global or Grow.
+
+  bound_date:
+    description: Date the term was bound. Can fall after the term start when cover
+      is backdated.
+
+  inception_date:
+    description: Start date of the policy's first term.
+
+  term_end_date:
+    description: End of cover for this term.
+
+  term_days:
+    hidden: true
+
+  earned_days:
+    hidden: true
 
   policy_term_key:
     #This description was pulled from dbt.
     description: One row per policy term. Hash of the policy key and term number.
+    hidden: true
     primary_key: true
 
   policy_key:
@@ -29,6 +55,7 @@ dimensions:
     description: One policy across its terms. Hash of policy number, inception date,
       risk state and broker network, because the source reuses some policy
       numbers.
+    hidden: true
 
   product:
     #This description was pulled from dbt.
@@ -37,6 +64,7 @@ dimensions:
     all_values: [ CGL, CPX, ISR, ISRLS, WC ]
 
   broker_network:
+    label: Broker Network
     #This description was pulled from dbt.
     description: Broker network that placed the term.
 
@@ -46,14 +74,18 @@ dimensions:
     all_values: [ NEW BUSINESS, RENEWAL ]
 
   term_start_date:
+    label: Term Start
     #This description was pulled from dbt.
     description: Start of cover for this term. Underwriting quarters are cut on this date.
 
   valuation_date:
     #This description was pulled from dbt.
     description: Date premium is earned to. Set by the mitti_valuation_date dbt var.
+    hidden: true
 
   earned_fraction:
+    label: Earned %
+    format: percent_0
     #This description was pulled from dbt.
     description: Share of the term that has run by the valuation date, 0 to 1.
 
@@ -61,46 +93,226 @@ dimensions:
     #This description was pulled from dbt.
     description: Years of cover that have run by the valuation date. The exposure
       base for claim frequency.
+    hidden: true
 
   gwp:
     #This description was pulled from dbt.
     description: Gross written premium excluding charges (GWP (Exc Charges) in the source).
+    hidden: true
 
   earned_premium:
     #This description was pulled from dbt.
     description: GWP times earned fraction. The denominator for loss ratios.
+    hidden: true
 
   broker_commission:
-    #This description was pulled from dbt.
-    description: Commission paid to the broker.
+    hidden: true
 
   total_commission:
-    #This description was pulled from dbt.
-    description: Broker commission plus UW revenue.
+    hidden: true
 
   uw_revenue:
-    #This description was pulled from dbt.
-    description: Mitti's share of commission, total commission less broker commission.
+    hidden: true
 
   term_fee_revenue:
-    #This description was pulled from dbt.
-    description: Fee revenue charged on the term.
+    hidden: true
 
   mga_revenue:
-    #This description was pulled from dbt.
-    description: What Mitti keeps on the term, UW revenue plus term fee revenue.
+    hidden: true
 
   claim_count:
-    #This description was pulled from dbt.
-    description: Number of claims on the term.
+    hidden: true
 
   incurred_claims:
-    #This description was pulled from dbt.
-    description: Claim dollars on the term, as at the extract.
+    hidden: true
+
+  fully_earned:
+    sql: ${earned_fraction} >= 1
+    label: Fully Earned
+    description: True when the whole term has run by the valuation date. Use for
+      like for like loss ratio and frequency comparisons, since recent terms are
+      immature.
+
+  has_claim:
+    sql: ${claim_count} > 0
+    label: Has Claim
+    description: True when the term has at least one claim.
+
+  large_loss:
+    sql: ${incurred_claims} > 250000
+    label: Large Loss (over $250k)
+    description: True when the term's incurred claims exceed the $250k large loss threshold.
+
+  capped_incurred_claims:
+    sql: LEAST(${incurred_claims}, 250000)
+    description: Incurred claims capped at $250k per term.
+    hidden: true
 
 measures:
   count:
+    label: Policy Terms
+    description: Number of policy terms.
     aggregate_type: count
+
+  policies:
+    sql: ${policy_key}
+    label: Policies
+    description: Distinct policies, counted on the policy key because some policy
+      numbers are reused.
+    aggregate_type: count_distinct
+
+  total_gwp:
+    sql: ${gwp}
+    label: GWP
+    format: currency_0
+    description: Gross written premium excluding charges. Mitti's headline volume measure.
+    aggregate_type: sum
+
+  new_business_gwp:
+    sql: ${gwp}
+    label: New Business GWP
+    format: currency_0
+    description: GWP on first terms.
+    aggregate_type: sum
+    filters:
+      stage:
+        is: NEW BUSINESS
+
+  renewal_gwp:
+    sql: ${gwp}
+    label: Renewal GWP
+    format: currency_0
+    description: GWP on renewed terms.
+    aggregate_type: sum
+    filters:
+      stage:
+        is: RENEWAL
+
+  average_premium:
+    sql: ${total_gwp} / NULLIF(${count}, 0)
+    label: Average Premium
+    format: currency_0
+    description: GWP per policy term.
+
+  total_earned_premium:
+    sql: ${earned_premium}
+    label: Earned Premium
+    format: currency_0
+    description: Premium earned pro rata by day to the valuation date. The
+      denominator for every loss ratio.
+    aggregate_type: sum
+
+  unearned_premium:
+    sql: ${total_gwp} - ${total_earned_premium}
+    label: Unearned Premium
+    format: currency_0
+    description: GWP not yet earned at the valuation date.
+
+  total_broker_commission:
+    sql: ${broker_commission}
+    label: Broker Commission
+    format: currency_0
+    description: Commission paid away to brokers.
+    aggregate_type: sum
+
+  total_commission_amount:
+    sql: ${total_commission}
+    label: Total Commission
+    format: currency_0
+    description: Broker commission plus UW revenue.
+    aggregate_type: sum
+
+  total_uw_revenue:
+    sql: ${uw_revenue}
+    label: UW Revenue
+    format: currency_0
+    description: Mitti's share of commission, total commission less broker commission.
+    aggregate_type: sum
+
+  total_term_fee_revenue:
+    sql: ${term_fee_revenue}
+    label: Term Fee Revenue
+    format: currency_0
+    description: Fee revenue charged on terms.
+    aggregate_type: sum
+
+  total_mga_revenue:
+    sql: ${mga_revenue}
+    label: MGA Revenue
+    format: currency_0
+    description: What Mitti keeps, UW revenue plus term fee revenue. Use this when
+      someone asks for revenue.
+    aggregate_type: sum
+
+  commission_rate:
+    sql: ${total_commission_amount} / NULLIF(${total_gwp}, 0)
+    label: Commission Rate
+    format: percent_1
+    description: Total commission as a share of GWP.
+
+  mga_revenue_margin:
+    sql: ${total_mga_revenue} / NULLIF(${total_gwp}, 0)
+    label: MGA Revenue Margin
+    format: percent_1
+    description: MGA revenue as a share of GWP.
+
+  total_incurred_claims:
+    sql: ${incurred_claims}
+    label: Incurred Claims
+    format: currency_0
+    description: Claim dollars as at the extract.
+    aggregate_type: sum
+
+  total_capped_incurred_claims:
+    sql: ${capped_incurred_claims}
+    label: Incurred Claims (capped at $250k)
+    format: currency_0
+    description: Incurred claims with each term capped at the $250k large loss threshold.
+    aggregate_type: sum
+
+  claims:
+    sql: ${claim_count}
+    label: Claims
+    format: number_0
+    description: Number of claims.
+    aggregate_type: sum
+
+  large_losses:
+    sql: ${policy_term_key}
+    label: Large Losses
+    description: Policy terms with incurred claims over $250k.
+    aggregate_type: count_distinct
+    filters:
+      large_loss:
+        is: true
+
+  earned_exposure:
+    sql: ${earned_exposure_years}
+    label: Earned Exposure (policy years)
+    format: number_1
+    description: Years of cover that have run by the valuation date. The base for
+      claim frequency.
+    aggregate_type: sum
+
+  earned_loss_ratio:
+    sql: ${total_incurred_claims} / NULLIF(${total_earned_premium}, 0)
+    label: Earned Loss Ratio
+    format: percent_1
+    description: Incurred claims over earned premium. Mitti's loss ratio, never
+      claims over GWP.
+
+  capped_loss_ratio:
+    sql: ${total_capped_incurred_claims} / NULLIF(${total_earned_premium}, 0)
+    label: Loss Ratio (capped at $250k)
+    format: percent_1
+    description: Capped incurred claims over earned premium. Use to compare products
+      and segments without one large loss swamping the result.
+
+  claim_frequency:
+    sql: ${claims} / NULLIF(${earned_exposure}, 0)
+    label: Claim Frequency (per policy year)
+    format: number_3
+    description: Claims per earned policy year.
 
 #The info below was pulled from your dbt repository and is read-only.
 dbt:
