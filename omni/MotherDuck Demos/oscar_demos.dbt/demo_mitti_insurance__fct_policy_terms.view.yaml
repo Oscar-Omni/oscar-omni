@@ -21,6 +21,16 @@ dimensions:
     label: Risk State
     description: State the insured risk sits in.
 
+  risk_state_name:
+    sql: |-
+      CASE ${risk_state} WHEN 'NSW' THEN 'New South Wales' WHEN 'VIC' THEN 'Victoria'
+        WHEN 'QLD' THEN 'Queensland' WHEN 'SA' THEN 'South Australia' WHEN 'WA' THEN 'Western Australia'
+        WHEN 'TAS' THEN 'Tasmania' WHEN 'NT' THEN 'Northern Territory'
+        WHEN 'ACT' THEN 'Australian Capital Territory' END
+    label: Risk State Name
+    description: Full state or territory name for the risk state, matching ABS
+      boundary names for maps.
+
   anzsic_division:
     label: ANZSIC Division
     description: Industry of the insured, as an ANZSIC division.
@@ -201,6 +211,13 @@ measures:
     description: Premium earned pro rata by day to the valuation date. The
       denominator for every loss ratio.
     aggregate_type: sum
+
+  earned_share:
+    sql: ${total_earned_premium} / NULLIF(${total_gwp}, 0)
+    label: Earned % of GWP
+    format: percent_0
+    description: Share of GWP earned by the valuation date. Low values flag immature
+      underwriting periods.
 
   unearned_premium:
     sql: ${total_gwp} - ${total_earned_premium}
