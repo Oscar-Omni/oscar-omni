@@ -12,6 +12,7 @@ ai_context: |
   Revenue means MGA Revenue (UW revenue plus term fee revenue). Total commission is broker commission plus UW revenue; broker commission is paid away. GWP excludes charges.
   Loss ratio always means Earned Loss Ratio: incurred claims over earned premium. Never divide claims by GWP.
   Underwriting period is the term start date (Term Start), usually by quarter.
+  Financial years run 1 July to 30 June and are named for the year they end: FY2026 is 1 Jul 2025 to 30 Jun 2026. Filter Term Start on those explicit dates for a financial year; the model has no fiscal calendar, so never use fiscal year filters. Many terms start on 30 June, so include it.
   Claims take time to be reported. Terms starting from 2026 Q2 have almost no claims yet, so recent loss ratios and frequencies look better than they will end up. Flag recent periods as immature when trending by underwriting period, and use Fully Earned terms for like for like comparisons.
   One CPX claim is $7.8M on a $9.3k premium and is 40% of all incurred claims. Large losses are terms over $250k. When comparing products, segments, states or broker networks, show Loss Ratio (capped at $250k) next to Earned Loss Ratio.
   Claim frequency is claims per earned policy year (Claim Frequency measure). Never divide claims by the number of terms.
