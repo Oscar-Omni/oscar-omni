@@ -1,0 +1,34 @@
+# Reference this view as oscar_demos_dbt__demo_t2_tea__fct_sales_daily
+#The info below was pulled from your dbt repository and is read-only.
+dbt:
+  name: demo_t2_tea__fct_sales_daily
+  target_schema: dbt
+  description: Daily sales by store, product, channel and promotion, with store
+    and product attributes joined on.
+  config:
+    materialized: table
+  code: |-
+    select
+        md5(concat_ws('|', s.trade_date, s.location_id, s.sku_id, s.channel, coalesce(s.promo_id, ''))) as sales_key,
+        s.trade_date,
+        s.location_id,
+        l.location_name,
+        l.city,
+        l.store_format,
+        s.state_name,
+        s.sku_id,
+        p.product_name,
+        s.category,
+        p.origin_country,
+        s.channel,
+        s.promo_id,
+        s.units,
+        s.net_sales_aud,
+        s.discount_aud,
+        s.net_sales_aud + s.discount_aud as gross_sales_aud,
+        s.gross_margin_aud,
+        s.ranged_day,
+        s.in_stock_day
+    from {{ source('demo_t2_tea', 'sales_daily') }} as s
+    left join {{ source('demo_t2_tea', 'locations') }} as l on l.location_id = s.location_id
+    left join {{ source('demo_t2_tea', 'products') }} as p on p.sku_id = s.sku_id
