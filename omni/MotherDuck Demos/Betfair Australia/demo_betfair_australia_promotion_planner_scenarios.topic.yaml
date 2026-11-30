@@ -1,3 +1,5 @@
+hidden: true
+
 base_view: oscar_demos_omnise__demo_betfair_australia_promotion_scenarios
 label: Promotion planner scenarios (synthetic)
 group_label: Betfair Australia
