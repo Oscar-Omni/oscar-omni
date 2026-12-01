@@ -1,0 +1,41 @@
+# Reference this view as oscar_demos_demo_mitti_insurance__policy_terms
+catalog: oscar_demos
+schema: demo_mitti_insurance
+table_name: policy_terms
+
+dimensions:
+  bound_date: {}
+  policy_number: {}
+  term_number: {}
+  product: {}
+  risk_state: {}
+  network: {}
+  segment: {}
+  stage: {}
+  inception_date: {}
+  term_start_date: {}
+  term_end_date: {}
+  claim_count: {}
+  claim_count_1: {}
+
+  anzsic:
+    sql: '"ANZSIC"'
+
+  gwp__exc_charges_:
+    sql: '"GWP (Exc Charges)"'
+
+  broker_commission:
+    sql: '"Broker Commission"'
+
+  total_commission:
+    sql: '"Total Commission"'
+
+  uw_revenue:
+    sql: '"UW Revenue"'
+
+  term_fee_revenue:
+    sql: '"Term Fee Revenue"'
+
+measures:
+  count:
+    aggregate_type: count

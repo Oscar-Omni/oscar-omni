@@ -1,0 +1,107 @@
+# Reference this view as oscar_demos_demo_mitti_insurance__claims
+label: Claims
+description: One row per claim. Claim counts and incurred dollars match Mitti's
+  policy file term by term (318 claims, $19.4M). Loss and notification dates,
+  cause of loss, status, paid, outstanding and loss LGA are a synthetic split
+  made for the demo. Valued as at 30 November 2026.
+
+catalog: oscar_demos
+schema: demo_mitti_insurance
+table_name: claims
+
+dimensions:
+  claim_id:
+    label: Claim ID
+    description: Claim number.
+    primary_key: true
+
+  policy_term_key:
+    hidden: true
+
+  policy_number:
+    hidden: true
+
+  term_number:
+    hidden: true
+
+  loss_date:
+    label: Loss Date
+    description: Date the loss happened. Always inside the policy term.
+
+  notified_date:
+    label: Notified Date
+    description: Date Mitti was told about the claim. Weekly claim reviews and
+      "claims in the past week" use this date.
+
+  days_to_notify:
+    sql: date_diff('day', ${loss_date}, ${notified_date})
+    label: Days to Notify
+    format: number_0
+    description: Days from the loss to Mitti being told.
+
+  cause_of_loss:
+    label: Cause of Loss
+
+  loss_lga_code:
+    label: Loss LGA Code
+    description: ABS local government area code where the loss happened.
+
+  loss_lga_name:
+    label: Loss LGA
+    description: ABS local government area where the loss happened.
+
+  claim_status:
+    label: Claim Status
+    description: Open or Closed.
+
+  incurred_aud:
+    label: Claim Incurred
+    format: currency_0
+    description: Paid plus outstanding on this claim.
+
+  paid_aud:
+    label: Claim Paid
+    format: currency_0
+
+  outstanding_aud:
+    label: Claim Outstanding
+    format: currency_0
+    description: Case reserve still to pay.
+
+  large_claim:
+    sql: ${incurred_aud} > 250000
+    label: Large Claim (over $250k)
+    description: True when this claim's incurred is over the $250k large loss line.
+
+measures:
+  claim_count:
+    label: Claim Count
+    description: Number of claims, counted on the claims table. Matches the Claims
+      measure on policy terms.
+    aggregate_type: count
+
+  total_claim_incurred:
+    sql: ${incurred_aud}
+    label: Claim Incurred Total
+    format: currency_0
+    aggregate_type: sum
+
+  total_claim_paid:
+    sql: ${paid_aud}
+    label: Claim Paid Total
+    format: currency_0
+    aggregate_type: sum
+
+  total_claim_outstanding:
+    sql: ${outstanding_aud}
+    label: Claim Outstanding Total
+    format: currency_0
+    aggregate_type: sum
+
+  large_claims:
+    label: Large Claims
+    description: Claims over $250k incurred.
+    aggregate_type: count
+    filters:
+      large_claim:
+        is: true

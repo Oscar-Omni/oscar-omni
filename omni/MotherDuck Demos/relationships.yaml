@@ -1,1 +1,6 @@
-[]
+- join_from_view: oscar_demos_dbt__demo_mitti_insurance__fct_policy_terms
+  join_to_view: oscar_demos_demo_mitti_insurance__claims
+  join_type: always_left
+  on_sql: ${oscar_demos_dbt__demo_mitti_insurance__fct_policy_terms.policy_term_key}
+    = ${oscar_demos_demo_mitti_insurance__claims.policy_term_key}
+  relationship_type: one_to_many

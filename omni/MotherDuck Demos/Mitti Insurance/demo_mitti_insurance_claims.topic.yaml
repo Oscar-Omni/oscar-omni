@@ -1,0 +1,16 @@
+base_view: oscar_demos_dbt__demo_mitti_insurance__fct_policy_terms
+label: Claims
+group_label: Mitti Insurance
+description: Individual Mitti Insurance claims with their policy term. Use for
+  claim level questions (claim IDs, loss and notified dates, cause, status,
+  paid, outstanding, loss LGA) and weekly claim reviews.
+
+joins:
+  oscar_demos_demo_mitti_insurance__claims: {}
+
+ai_context: |
+  Synthetic Mitti Insurance data for an Omni demo. Say the data is synthetic. Valued as at 30 November 2026.
+  One row per policy term (base view) with its claims joined. Use this topic for claim level questions: claim IDs, loss date, notified date, cause of loss, status, paid, outstanding and loss LGA. For premium, revenue and portfolio questions use the Portfolio topic.
+  Claim counts and incurred dollars on the claims table match the policy file term by term. Dates, causes, status and LGA are a synthetic split made for the demo.
+  "Claims in the past week" means Notified Date in the 7 days to the valuation date, Tue 24 Nov to Mon 30 Nov 2026 inclusive.
+  A large claim is one over $250k incurred. Loss ratio still means Earned Loss Ratio from the policy terms.
