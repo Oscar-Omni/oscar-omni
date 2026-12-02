@@ -1,0 +1,30 @@
+# Reference this view as se_sandbox_oscar__demo_qantas_3_earn_monthly
+catalog: SE_SANDBOX
+schema: OSCAR
+table_name: DEMO_QANTAS_3_EARN_MONTHLY
+
+dimensions:
+  member_id:
+    sql: '"MEMBER_ID"'
+    format: ID
+
+  partner_id:
+    sql: '"PARTNER_ID"'
+    format: ID
+
+  earn_month:
+    sql: '"EARN_MONTH"'
+
+  partner_category:
+    sql: '"PARTNER_CATEGORY"'
+
+  campaign_id:
+    sql: '"CAMPAIGN_ID"'
+    format: ID
+
+  points_qty:
+    sql: '"POINTS_QTY"'
+
+measures:
+  count:
+    aggregate_type: count

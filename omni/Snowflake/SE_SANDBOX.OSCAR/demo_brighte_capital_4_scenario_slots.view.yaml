@@ -1,0 +1,28 @@
+# Reference this view as se_sandbox_oscar__demo_brighte_capital_4_scenario_slots
+catalog: SE_SANDBOX
+schema: OSCAR
+table_name: DEMO_BRIGHTE_CAPITAL_4_SCENARIO_SLOTS
+
+dimensions:
+  scenario_id:
+    sql: '"SCENARIO_ID"'
+    format: ID
+
+  scenario_name:
+    sql: '"SCENARIO_NAME"'
+
+  scenario_note:
+    sql: '"SCENARIO_NOTE"'
+
+  seed_backlog_clear_pct:
+    sql: '"SEED_BACKLOG_CLEAR_PCT"'
+
+  seed_cert_days:
+    sql: '"SEED_CERT_DAYS"'
+
+  sort_order:
+    sql: '"SORT_ORDER"'
+
+measures:
+  count:
+    aggregate_type: count

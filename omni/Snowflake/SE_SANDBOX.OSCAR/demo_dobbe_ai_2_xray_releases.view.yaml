@@ -1,0 +1,25 @@
+# Reference this view as se_sandbox_oscar__demo_dobbe_ai_2_xray_releases
+catalog: SE_SANDBOX
+schema: OSCAR
+table_name: DEMO_DOBBE_AI_2_XRAY_RELEASES
+
+dimensions:
+  release_id:
+    sql: '"RELEASE_ID"'
+    format: ID
+
+  model_version:
+    sql: '"MODEL_VERSION"'
+
+  region:
+    sql: '"REGION"'
+
+  released_on:
+    sql: '"RELEASED_ON"'
+
+  retired_on:
+    sql: '"RETIRED_ON"'
+
+measures:
+  count:
+    aggregate_type: count

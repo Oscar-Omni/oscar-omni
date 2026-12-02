@@ -1,0 +1,25 @@
+# Reference this view as se_sandbox_oscar__demo_mantel_group_partner_scenario_slots
+catalog: SE_SANDBOX
+schema: OSCAR
+table_name: DEMO_MANTEL_GROUP_PARTNER_SCENARIO_SLOTS
+
+dimensions:
+  scenario_id:
+    sql: '"SCENARIO_ID"'
+    format: ID
+
+  slot_order:
+    sql: '"SLOT_ORDER"'
+
+  default_label:
+    sql: '"DEFAULT_LABEL"'
+
+  editable:
+    sql: '"EDITABLE"'
+
+  default_assumptions_json:
+    sql: '"DEFAULT_ASSUMPTIONS_JSON"'
+
+measures:
+  count:
+    aggregate_type: count

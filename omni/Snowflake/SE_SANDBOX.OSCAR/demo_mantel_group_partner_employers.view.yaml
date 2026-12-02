@@ -1,0 +1,25 @@
+# Reference this view as se_sandbox_oscar__demo_mantel_group_partner_employers
+catalog: SE_SANDBOX
+schema: OSCAR
+table_name: DEMO_MANTEL_GROUP_PARTNER_EMPLOYERS
+
+dimensions:
+  employer_id:
+    sql: '"EMPLOYER_ID"'
+    format: ID
+
+  employer_name:
+    sql: '"EMPLOYER_NAME"'
+
+  industry:
+    sql: '"INDUSTRY"'
+
+  state_name:
+    sql: '"STATE_NAME"'
+
+  size_band:
+    sql: '"SIZE_BAND"'
+
+measures:
+  count:
+    aggregate_type: count

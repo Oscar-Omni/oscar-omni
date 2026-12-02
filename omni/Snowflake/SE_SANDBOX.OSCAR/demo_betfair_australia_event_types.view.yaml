@@ -1,0 +1,22 @@
+# Reference this view as se_sandbox_oscar__demo_betfair_australia_event_types
+catalog: SE_SANDBOX
+schema: OSCAR
+table_name: DEMO_BETFAIR_AUSTRALIA_EVENT_TYPES
+
+dimensions:
+  event_type_id:
+    sql: '"EVENT_TYPE_ID"'
+    format: ID
+
+  event_type_name:
+    sql: '"EVENT_TYPE_NAME"'
+
+  code_group:
+    sql: '"CODE_GROUP"'
+
+  sport_group:
+    sql: '"SPORT_GROUP"'
+
+measures:
+  count:
+    aggregate_type: count

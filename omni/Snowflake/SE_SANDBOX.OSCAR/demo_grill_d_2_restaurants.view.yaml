@@ -1,0 +1,34 @@
+# Reference this view as se_sandbox_oscar__demo_grill_d_2_restaurants
+catalog: SE_SANDBOX
+schema: OSCAR
+table_name: DEMO_GRILL_D_2_RESTAURANTS
+
+dimensions:
+  restaurant_id:
+    sql: '"RESTAURANT_ID"'
+    format: ID
+
+  restaurant_name:
+    sql: '"RESTAURANT_NAME"'
+
+  state:
+    sql: '"STATE"'
+
+  lga_code:
+    sql: '"LGA_CODE"'
+
+  coach_patch:
+    sql: '"COACH_PATCH"'
+
+  format:
+    sql: '"FORMAT"'
+
+  roster_template:
+    sql: '"ROSTER_TEMPLATE"'
+
+  packer_start_date:
+    sql: '"PACKER_START_DATE"'
+
+measures:
+  count:
+    aggregate_type: count

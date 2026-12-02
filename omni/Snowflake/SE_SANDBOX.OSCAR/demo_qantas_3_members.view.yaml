@@ -1,0 +1,22 @@
+# Reference this view as se_sandbox_oscar__demo_qantas_3_members
+catalog: SE_SANDBOX
+schema: OSCAR
+table_name: DEMO_QANTAS_3_MEMBERS
+
+dimensions:
+  member_id:
+    sql: '"MEMBER_ID"'
+    format: ID
+
+  home_lga_code:
+    sql: '"HOME_LGA_CODE"'
+
+  tier_name:
+    sql: '"TIER_NAME"'
+
+  tier_rank:
+    sql: '"TIER_RANK"'
+
+measures:
+  count:
+    aggregate_type: count

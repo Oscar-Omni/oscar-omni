@@ -1,0 +1,30 @@
+# Reference this view as se_sandbox_oscar__demo_qantas_3_local_areas
+catalog: SE_SANDBOX
+schema: OSCAR
+table_name: DEMO_QANTAS_3_LOCAL_AREAS
+
+dimensions:
+  code:
+    sql: '"CODE"'
+
+  name:
+    sql: '"NAME"'
+
+  state:
+    sql: '"STATE"'
+
+  area_type:
+    sql: '"AREA_TYPE"'
+
+  member_count:
+    sql: '"MEMBER_COUNT"'
+
+  longitude:
+    sql: '"LONGITUDE"'
+
+  latitude:
+    sql: '"LATITUDE"'
+
+measures:
+  count:
+    aggregate_type: count

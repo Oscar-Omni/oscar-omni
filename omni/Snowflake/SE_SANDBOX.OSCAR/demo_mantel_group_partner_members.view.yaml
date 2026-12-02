@@ -1,0 +1,38 @@
+# Reference this view as se_sandbox_oscar__demo_mantel_group_partner_members
+catalog: SE_SANDBOX
+schema: OSCAR
+table_name: DEMO_MANTEL_GROUP_PARTNER_MEMBERS
+
+dimensions:
+  member_id:
+    sql: '"MEMBER_ID"'
+    format: ID
+
+  join_date:
+    sql: '"JOIN_DATE"'
+
+  state_name:
+    sql: '"STATE_NAME"'
+
+  lga_code:
+    sql: '"LGA_CODE"'
+
+  lga_name:
+    sql: '"LGA_NAME"'
+
+  occupation_category:
+    sql: '"OCCUPATION_CATEGORY"'
+
+  insurance_cover:
+    sql: '"INSURANCE_COVER"'
+
+  employer_id:
+    sql: '"EMPLOYER_ID"'
+    format: ID
+
+  member_status:
+    sql: '"MEMBER_STATUS"'
+
+measures:
+  count:
+    aggregate_type: count

@@ -1,0 +1,22 @@
+# Reference this view as se_sandbox_oscar__demo_qantas_partners
+catalog: SE_SANDBOX
+schema: OSCAR
+table_name: DEMO_QANTAS_PARTNERS
+
+dimensions:
+  partner_id:
+    sql: '"PARTNER_ID"'
+    format: ID
+
+  partner_name:
+    sql: '"PARTNER_NAME"'
+
+  partner_category:
+    sql: '"PARTNER_CATEGORY"'
+
+  price_per_1000_points_aud:
+    sql: '"PRICE_PER_1000_POINTS_AUD"'
+
+measures:
+  count:
+    aggregate_type: count

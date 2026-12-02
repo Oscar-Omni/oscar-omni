@@ -1,0 +1,34 @@
+# Reference this view as se_sandbox_oscar__demo_qantas_3_reward_routes
+catalog: SE_SANDBOX
+schema: OSCAR
+table_name: DEMO_QANTAS_3_REWARD_ROUTES
+
+dimensions:
+  route_id:
+    sql: '"ROUTE_ID"'
+    format: ID
+
+  origin_lga_code:
+    sql: '"ORIGIN_LGA_CODE"'
+
+  destination_lga_code:
+    sql: '"DESTINATION_LGA_CODE"'
+
+  destination_name:
+    sql: '"DESTINATION_NAME"'
+
+  origin_longitude:
+    sql: '"ORIGIN_LONGITUDE"'
+
+  origin_latitude:
+    sql: '"ORIGIN_LATITUDE"'
+
+  destination_longitude:
+    sql: '"DESTINATION_LONGITUDE"'
+
+  destination_latitude:
+    sql: '"DESTINATION_LATITUDE"'
+
+measures:
+  count:
+    aggregate_type: count

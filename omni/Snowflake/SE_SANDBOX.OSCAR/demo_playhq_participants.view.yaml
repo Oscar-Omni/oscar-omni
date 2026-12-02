@@ -1,0 +1,46 @@
+# Reference this view as se_sandbox_oscar__demo_playhq_participants
+catalog: SE_SANDBOX
+schema: OSCAR
+table_name: DEMO_PLAYHQ_PARTICIPANTS
+
+dimensions:
+  participant_id:
+    sql: '"PARTICIPANT_ID"'
+    format: ID
+
+  sport:
+    sql: '"SPORT"'
+
+  club_name:
+    sql: '"CLUB_NAME"'
+
+  state:
+    sql: '"STATE"'
+
+  age_group:
+    sql: '"AGE_GROUP"'
+
+  gender:
+    sql: '"GENDER"'
+
+  registration_date:
+    sql: '"REGISTRATION_DATE"'
+
+  registration_fee:
+    sql: '"REGISTRATION_FEE"'
+
+  ethnicity:
+    sql: '"ETHNICITY"'
+
+  sexual_orientation:
+    sql: '"SEXUAL_ORIENTATION"'
+
+  medical_condition:
+    sql: '"MEDICAL_CONDITION"'
+
+  has_disability:
+    sql: '"HAS_DISABILITY"'
+
+measures:
+  count:
+    aggregate_type: count

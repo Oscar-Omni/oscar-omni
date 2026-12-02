@@ -1,0 +1,48 @@
+# Reference this view as se_sandbox_oscar__demo_ab_equipment_ltd_2_service_orders
+catalog: SE_SANDBOX
+schema: OSCAR
+table_name: DEMO_AB_EQUIPMENT_LTD_2_SERVICE_ORDERS
+
+dimensions:
+  service_order_id:
+    sql: '"SERVICE_ORDER_ID"'
+    format: ID
+
+  created_date:
+    sql: '"CREATED_DATE"'
+
+  completed_date:
+    sql: '"COMPLETED_DATE"'
+
+  site_id:
+    sql: '"SITE_ID"'
+    format: ID
+
+  sales_region:
+    sql: '"SALES_REGION"'
+
+  customer_account:
+    sql: '"CUSTOMER_ACCOUNT"'
+
+  item_number:
+    sql: '"ITEM_NUMBER"'
+
+  product_line:
+    sql: '"PRODUCT_LINE"'
+
+  service_order_type:
+    sql: '"SERVICE_ORDER_TYPE"'
+
+  line_property_id:
+    sql: '"LINE_PROPERTY_ID"'
+    format: ID
+
+  order_status:
+    sql: '"ORDER_STATUS"'
+
+  days_to_complete:
+    sql: '"DAYS_TO_COMPLETE"'
+
+measures:
+  count:
+    aggregate_type: count

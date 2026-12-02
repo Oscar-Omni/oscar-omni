@@ -1,0 +1,23 @@
+# Reference this view as se_sandbox_oscar__demo_ab_equipment_ltd_2_warehouses
+catalog: SE_SANDBOX
+schema: OSCAR
+table_name: DEMO_AB_EQUIPMENT_LTD_2_WAREHOUSES
+
+dimensions:
+  warehouse_id:
+    sql: '"WAREHOUSE_ID"'
+    format: ID
+
+  warehouse_name:
+    sql: '"WAREHOUSE_NAME"'
+
+  site_id:
+    sql: '"SITE_ID"'
+    format: ID
+
+  warehouse_type:
+    sql: '"WAREHOUSE_TYPE"'
+
+measures:
+  count:
+    aggregate_type: count

@@ -1,0 +1,74 @@
+# Reference this view as se_sandbox_oscar__demo_brighte_capital_4_application_events
+catalog: SE_SANDBOX
+schema: OSCAR
+table_name: DEMO_BRIGHTE_CAPITAL_4_APPLICATION_EVENTS
+
+dimensions:
+  event_id:
+    sql: '"EVENT_ID"'
+    format: ID
+
+  application_id:
+    sql: '"APPLICATION_ID"'
+    format: ID
+
+  event_date:
+    sql: '"EVENT_DATE"'
+
+  event_type:
+    sql: '"EVENT_TYPE"'
+
+  partner_id:
+    sql: '"PARTNER_ID"'
+    format: ID
+
+  partner_tier:
+    sql: '"PARTNER_TIER"'
+
+  rep_id:
+    sql: '"REP_ID"'
+    format: ID
+
+  product_id:
+    sql: '"PRODUCT_ID"'
+    format: ID
+
+  state_name:
+    sql: '"STATE_NAME"'
+
+  approved_amount_aud:
+    sql: '"APPROVED_AMOUNT_AUD"'
+
+  settled_amount_aud:
+    sql: '"SETTLED_AMOUNT_AUD"'
+
+  is_submitted:
+    sql: '"IS_SUBMITTED"'
+
+  is_decision:
+    sql: '"IS_DECISION"'
+
+  is_declined:
+    sql: '"IS_DECLINED"'
+
+  is_settled:
+    sql: '"IS_SETTLED"'
+
+  days_to_decision:
+    sql: '"DAYS_TO_DECISION"'
+
+  days_to_settle:
+    sql: '"DAYS_TO_SETTLE"'
+
+  days_install_wait:
+    sql: '"DAYS_INSTALL_WAIT"'
+
+  days_docs_wait:
+    sql: '"DAYS_DOCS_WAIT"'
+
+  decline_reason:
+    sql: '"DECLINE_REASON"'
+
+measures:
+  count:
+    aggregate_type: count

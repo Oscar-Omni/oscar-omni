@@ -1,0 +1,82 @@
+# Reference this view as se_sandbox_oscar__demo_dobbe_ai_2_appointments
+catalog: SE_SANDBOX
+schema: OSCAR
+table_name: DEMO_DOBBE_AI_2_APPOINTMENTS
+
+dimensions:
+  appointment_id:
+    sql: '"APPOINTMENT_ID"'
+    format: ID
+
+  appointment_date:
+    sql: '"APPOINTMENT_DATE"'
+
+  practice_id:
+    sql: '"PRACTICE_ID"'
+    format: ID
+
+  dentist_id:
+    sql: '"DENTIST_ID"'
+    format: ID
+
+  region:
+    sql: '"REGION"'
+
+  state_name:
+    sql: '"STATE_NAME"'
+
+  plan_tier:
+    sql: '"PLAN_TIER"'
+
+  patient_age_band:
+    sql: '"PATIENT_AGE_BAND"'
+
+  attended:
+    sql: '"ATTENDED"'
+
+  xray_taken:
+    sql: '"XRAY_TAKEN"'
+
+  xray_ai_analysed:
+    sql: '"XRAY_AI_ANALYSED"'
+
+  xray_release_id:
+    sql: '"XRAY_RELEASE_ID"'
+    format: ID
+
+  findings_flagged:
+    sql: '"FINDINGS_FLAGGED"'
+
+  findings_overridden:
+    sql: '"FINDINGS_OVERRIDDEN"'
+
+  ai_note_generated:
+    sql: '"AI_NOTE_GENERATED"'
+
+  front_desk_tasks:
+    sql: '"FRONT_DESK_TASKS"'
+
+  minutes_saved:
+    sql: '"MINUTES_SAVED"'
+
+  plan_proposed:
+    sql: '"PLAN_PROPOSED"'
+
+  plan_value_aud:
+    sql: '"PLAN_VALUE_AUD"'
+
+  letter_timing:
+    sql: '"LETTER_TIMING"'
+
+  letter_same_day:
+    sql: '"LETTER_SAME_DAY"'
+
+  plan_accepted:
+    sql: '"PLAN_ACCEPTED"'
+
+  accepted_value_aud:
+    sql: '"ACCEPTED_VALUE_AUD"'
+
+measures:
+  count:
+    aggregate_type: count

@@ -1,0 +1,43 @@
+# Reference this view as se_sandbox_oscar__demo_dobbe_ai_2_practices
+catalog: SE_SANDBOX
+schema: OSCAR
+table_name: DEMO_DOBBE_AI_2_PRACTICES
+
+dimensions:
+  practice_id:
+    sql: '"PRACTICE_ID"'
+    format: ID
+
+  practice_name:
+    sql: '"PRACTICE_NAME"'
+
+  group_name:
+    sql: '"GROUP_NAME"'
+
+  region:
+    sql: '"REGION"'
+
+  country:
+    sql: '"COUNTRY"'
+
+  state_name:
+    sql: '"STATE_NAME"'
+
+  city:
+    sql: '"CITY"'
+
+  plan_tier:
+    sql: '"PLAN_TIER"'
+
+  practice_type:
+    sql: '"PRACTICE_TYPE"'
+
+  chairs:
+    sql: '"CHAIRS"'
+
+  go_live_date:
+    sql: '"GO_LIVE_DATE"'
+
+measures:
+  count:
+    aggregate_type: count

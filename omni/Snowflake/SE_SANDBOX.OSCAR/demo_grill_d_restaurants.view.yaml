@@ -1,0 +1,31 @@
+# Reference this view as se_sandbox_oscar__demo_grill_d_restaurants
+catalog: SE_SANDBOX
+schema: OSCAR
+table_name: DEMO_GRILL_D_RESTAURANTS
+
+dimensions:
+  restaurant_id:
+    sql: '"RESTAURANT_ID"'
+    format: ID
+
+  restaurant_name:
+    sql: '"RESTAURANT_NAME"'
+
+  brand:
+    sql: '"BRAND"'
+
+  state:
+    sql: '"STATE"'
+
+  lga_code:
+    sql: '"LGA_CODE"'
+
+  format:
+    sql: '"FORMAT"'
+
+  late_night_trial_start:
+    sql: '"LATE_NIGHT_TRIAL_START"'
+
+measures:
+  count:
+    aggregate_type: count

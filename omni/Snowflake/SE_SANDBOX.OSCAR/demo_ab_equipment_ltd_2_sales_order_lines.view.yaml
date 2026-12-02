@@ -1,0 +1,64 @@
+# Reference this view as se_sandbox_oscar__demo_ab_equipment_ltd_2_sales_order_lines
+catalog: SE_SANDBOX
+schema: OSCAR
+table_name: DEMO_AB_EQUIPMENT_LTD_2_SALES_ORDER_LINES
+
+dimensions:
+  sales_line_id:
+    sql: '"SALES_LINE_ID"'
+    format: ID
+
+  sales_order_number:
+    sql: '"SALES_ORDER_NUMBER"'
+
+  invoice_date:
+    sql: '"INVOICE_DATE"'
+
+  site_id:
+    sql: '"SITE_ID"'
+    format: ID
+
+  sales_region:
+    sql: '"SALES_REGION"'
+
+  warehouse_id:
+    sql: '"WAREHOUSE_ID"'
+    format: ID
+
+  customer_account:
+    sql: '"CUSTOMER_ACCOUNT"'
+
+  item_number:
+    sql: '"ITEM_NUMBER"'
+
+  item_group_id:
+    sql: '"ITEM_GROUP_ID"'
+    format: ID
+
+  product_line:
+    sql: '"PRODUCT_LINE"'
+
+  line_amount_nzd:
+    sql: '"LINE_AMOUNT_NZD"'
+
+  cost_amount_nzd:
+    sql: '"COST_AMOUNT_NZD"'
+
+  gross_profit_nzd:
+    sql: '"GROSS_PROFIT_NZD"'
+
+  equipment_sales_nzd:
+    sql: '"EQUIPMENT_SALES_NZD"'
+
+  parts_sales_nzd:
+    sql: '"PARTS_SALES_NZD"'
+
+  equipment_qty:
+    sql: '"EQUIPMENT_QTY"'
+
+  first_time_fill_flag:
+    sql: '"FIRST_TIME_FILL_FLAG"'
+
+measures:
+  count:
+    aggregate_type: count

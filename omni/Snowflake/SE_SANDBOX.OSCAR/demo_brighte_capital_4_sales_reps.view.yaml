@@ -1,0 +1,16 @@
+# Reference this view as se_sandbox_oscar__demo_brighte_capital_4_sales_reps
+catalog: SE_SANDBOX
+schema: OSCAR
+table_name: DEMO_BRIGHTE_CAPITAL_4_SALES_REPS
+
+dimensions:
+  rep_id:
+    sql: '"REP_ID"'
+    format: ID
+
+  rep_name:
+    sql: '"REP_NAME"'
+
+measures:
+  count:
+    aggregate_type: count

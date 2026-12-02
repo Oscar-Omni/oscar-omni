@@ -1,0 +1,59 @@
+# Reference this view as se_sandbox_oscar__demo_ab_equipment_ltd_2_project_hour_transactions
+catalog: SE_SANDBOX
+schema: OSCAR
+table_name: DEMO_AB_EQUIPMENT_LTD_2_PROJECT_HOUR_TRANSACTIONS
+
+dimensions:
+  transaction_id:
+    sql: '"TRANSACTION_ID"'
+    format: ID
+
+  trans_date:
+    sql: '"TRANS_DATE"'
+
+  personnel_number:
+    sql: '"PERSONNEL_NUMBER"'
+
+  site_id:
+    sql: '"SITE_ID"'
+    format: ID
+
+  sales_region:
+    sql: '"SALES_REGION"'
+
+  island:
+    sql: '"ISLAND"'
+
+  ta_code:
+    sql: '"TA_CODE"'
+
+  service_order_id:
+    sql: '"SERVICE_ORDER_ID"'
+    format: ID
+
+  line_property_id:
+    sql: '"LINE_PROPERTY_ID"'
+    format: ID
+
+  category_id:
+    sql: '"CATEGORY_ID"'
+    format: ID
+
+  qty_hours:
+    sql: '"QTY_HOURS"'
+
+  recoverable_qty_hours:
+    sql: '"RECOVERABLE_QTY_HOURS"'
+
+  job_qty_hours:
+    sql: '"JOB_QTY_HOURS"'
+
+  sales_amount_nzd:
+    sql: '"SALES_AMOUNT_NZD"'
+
+  cost_amount_nzd:
+    sql: '"COST_AMOUNT_NZD"'
+
+measures:
+  count:
+    aggregate_type: count

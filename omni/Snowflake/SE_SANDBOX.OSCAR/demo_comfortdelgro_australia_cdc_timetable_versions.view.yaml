@@ -1,0 +1,26 @@
+# Reference this view as se_sandbox_oscar__demo_comfortdelgro_australia_cdc_timetable_versions
+catalog: SE_SANDBOX
+schema: OSCAR
+table_name: DEMO_COMFORTDELGRO_AUSTRALIA_CDC_TIMETABLE_VERSIONS
+
+dimensions:
+  timetable_version_id:
+    sql: '"TIMETABLE_VERSION_ID"'
+    format: ID
+
+  depot_id:
+    sql: '"DEPOT_ID"'
+    format: ID
+
+  version_name:
+    sql: '"VERSION_NAME"'
+
+  effective_from:
+    sql: '"EFFECTIVE_FROM"'
+
+  effective_to:
+    sql: '"EFFECTIVE_TO"'
+
+measures:
+  count:
+    aggregate_type: count

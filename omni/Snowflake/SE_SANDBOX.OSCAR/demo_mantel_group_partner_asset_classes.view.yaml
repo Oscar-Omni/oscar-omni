@@ -1,0 +1,49 @@
+# Reference this view as se_sandbox_oscar__demo_mantel_group_partner_asset_classes
+catalog: SE_SANDBOX
+schema: OSCAR
+table_name: DEMO_MANTEL_GROUP_PARTNER_ASSET_CLASSES
+
+dimensions:
+  asset_class_id:
+    sql: '"ASSET_CLASS_ID"'
+    format: ID
+
+  asset_class:
+    sql: '"ASSET_CLASS"'
+
+  sleeve:
+    sql: '"SLEEVE"'
+
+  listing:
+    sql: '"LISTING"'
+
+  liquidity_days:
+    sql: '"LIQUIDITY_DAYS"'
+
+  saa_weight:
+    sql: '"SAA_WEIGHT"'
+
+  actual_weight:
+    sql: '"ACTUAL_WEIGHT"'
+
+  min_weight:
+    sql: '"MIN_WEIGHT"'
+
+  max_weight:
+    sql: '"MAX_WEIGHT"'
+
+  expected_return:
+    sql: '"EXPECTED_RETURN"'
+
+  volatility:
+    sql: '"VOLATILITY"'
+
+  fum_aud:
+    sql: '"FUM_AUD"'
+
+  sort_order:
+    sql: '"SORT_ORDER"'
+
+measures:
+  count:
+    aggregate_type: count

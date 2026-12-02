@@ -1,0 +1,23 @@
+# Reference this view as se_sandbox_oscar__demo_mantel_group_partner_asset_returns
+catalog: SE_SANDBOX
+schema: OSCAR
+table_name: DEMO_MANTEL_GROUP_PARTNER_ASSET_RETURNS
+
+dimensions:
+  asset_return_id:
+    sql: '"ASSET_RETURN_ID"'
+    format: ID
+
+  month_date:
+    sql: '"MONTH_DATE"'
+
+  asset_class_id:
+    sql: '"ASSET_CLASS_ID"'
+    format: ID
+
+  monthly_return:
+    sql: '"MONTHLY_RETURN"'
+
+measures:
+  count:
+    aggregate_type: count

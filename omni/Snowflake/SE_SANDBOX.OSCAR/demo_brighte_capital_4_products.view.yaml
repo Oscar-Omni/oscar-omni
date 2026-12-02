@@ -1,0 +1,16 @@
+# Reference this view as se_sandbox_oscar__demo_brighte_capital_4_products
+catalog: SE_SANDBOX
+schema: OSCAR
+table_name: DEMO_BRIGHTE_CAPITAL_4_PRODUCTS
+
+dimensions:
+  product_id:
+    sql: '"PRODUCT_ID"'
+    format: ID
+
+  product_category:
+    sql: '"PRODUCT_CATEGORY"'
+
+measures:
+  count:
+    aggregate_type: count

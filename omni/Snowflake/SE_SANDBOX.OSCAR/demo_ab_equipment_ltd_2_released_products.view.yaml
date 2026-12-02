@@ -1,0 +1,22 @@
+# Reference this view as se_sandbox_oscar__demo_ab_equipment_ltd_2_released_products
+catalog: SE_SANDBOX
+schema: OSCAR
+table_name: DEMO_AB_EQUIPMENT_LTD_2_RELEASED_PRODUCTS
+
+dimensions:
+  item_number:
+    sql: '"ITEM_NUMBER"'
+
+  product_name:
+    sql: '"PRODUCT_NAME"'
+
+  item_group_id:
+    sql: '"ITEM_GROUP_ID"'
+    format: ID
+
+  product_line:
+    sql: '"PRODUCT_LINE"'
+
+measures:
+  count:
+    aggregate_type: count

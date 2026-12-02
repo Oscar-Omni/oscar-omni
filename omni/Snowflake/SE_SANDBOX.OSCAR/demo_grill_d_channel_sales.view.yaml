@@ -1,0 +1,41 @@
+# Reference this view as se_sandbox_oscar__demo_grill_d_channel_sales
+catalog: SE_SANDBOX
+schema: OSCAR
+table_name: DEMO_GRILL_D_CHANNEL_SALES
+
+dimensions:
+  channel_sale_id:
+    sql: '"CHANNEL_SALE_ID"'
+    format: ID
+
+  trade_date:
+    sql: '"TRADE_DATE"'
+
+  restaurant_id:
+    sql: '"RESTAURANT_ID"'
+    format: ID
+
+  state:
+    sql: '"STATE"'
+
+  daypart:
+    sql: '"DAYPART"'
+
+  channel:
+    sql: '"CHANNEL"'
+
+  channel_group:
+    sql: '"CHANNEL_GROUP"'
+
+  net_sales_aud:
+    sql: '"NET_SALES_AUD"'
+
+  order_count:
+    sql: '"ORDER_COUNT"'
+
+  platform_commission_aud:
+    sql: '"PLATFORM_COMMISSION_AUD"'
+
+measures:
+  count:
+    aggregate_type: count

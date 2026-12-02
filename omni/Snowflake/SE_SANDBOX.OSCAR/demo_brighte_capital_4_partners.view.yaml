@@ -1,0 +1,22 @@
+# Reference this view as se_sandbox_oscar__demo_brighte_capital_4_partners
+catalog: SE_SANDBOX
+schema: OSCAR
+table_name: DEMO_BRIGHTE_CAPITAL_4_PARTNERS
+
+dimensions:
+  partner_id:
+    sql: '"PARTNER_ID"'
+    format: ID
+
+  partner_name:
+    sql: '"PARTNER_NAME"'
+
+  partner_type:
+    sql: '"PARTNER_TYPE"'
+
+  home_state:
+    sql: '"HOME_STATE"'
+
+measures:
+  count:
+    aggregate_type: count

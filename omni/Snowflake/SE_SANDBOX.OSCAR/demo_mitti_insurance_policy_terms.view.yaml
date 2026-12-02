@@ -1,0 +1,66 @@
+# Reference this view as se_sandbox_oscar__demo_mitti_insurance_policy_terms
+catalog: SE_SANDBOX
+schema: OSCAR
+table_name: DEMO_MITTI_INSURANCE_POLICY_TERMS
+
+dimensions:
+  bound_date:
+    sql: '"BOUND_DATE"'
+
+  policy_number:
+    sql: '"POLICY_NUMBER"'
+
+  term_number:
+    sql: '"TERM_NUMBER"'
+
+  product:
+    sql: '"PRODUCT"'
+
+  risk_state:
+    sql: '"RISK_STATE"'
+
+  anzsic:
+    sql: '"ANZSIC"'
+
+  network:
+    sql: '"NETWORK"'
+
+  segment:
+    sql: '"SEGMENT"'
+
+  stage:
+    sql: '"STAGE"'
+
+  inception_date:
+    sql: '"INCEPTION_DATE"'
+
+  term_start_date:
+    sql: '"TERM_START_DATE"'
+
+  term_end_date:
+    sql: '"TERM_END_DATE"'
+
+  gwp__exc_charges_:
+    sql: '"GWP (EXC CHARGES)"'
+
+  broker_commission:
+    sql: '"BROKER COMMISSION"'
+
+  total_commission:
+    sql: '"TOTAL COMMISSION"'
+
+  uw_revenue:
+    sql: '"UW REVENUE"'
+
+  term_fee_revenue:
+    sql: '"TERM FEE REVENUE"'
+
+  claim_count:
+    sql: '"CLAIM_COUNT"'
+
+  claim_count_1:
+    sql: '"CLAIM_COUNT_1"'
+
+measures:
+  count:
+    aggregate_type: count

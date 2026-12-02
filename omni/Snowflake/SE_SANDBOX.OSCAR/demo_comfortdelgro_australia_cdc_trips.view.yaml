@@ -1,0 +1,73 @@
+# Reference this view as se_sandbox_oscar__demo_comfortdelgro_australia_cdc_trips
+catalog: SE_SANDBOX
+schema: OSCAR
+table_name: DEMO_COMFORTDELGRO_AUSTRALIA_CDC_TRIPS
+
+dimensions:
+  trip_id:
+    sql: '"TRIP_ID"'
+    format: ID
+
+  service_date:
+    sql: '"SERVICE_DATE"'
+
+  depot_id:
+    sql: '"DEPOT_ID"'
+    format: ID
+
+  region:
+    sql: '"REGION"'
+
+  state_name:
+    sql: '"STATE_NAME"'
+
+  route_id:
+    sql: '"ROUTE_ID"'
+    format: ID
+
+  timetable_version_id:
+    sql: '"TIMETABLE_VERSION_ID"'
+    format: ID
+
+  time_band:
+    sql: '"TIME_BAND"'
+
+  trip_status:
+    sql: '"TRIP_STATUS"'
+
+  missed_cause:
+    sql: '"MISSED_CAUSE"'
+
+  delivered_trip:
+    sql: '"DELIVERED_TRIP"'
+
+  missed_trip:
+    sql: '"MISSED_TRIP"'
+
+  on_time_trip:
+    sql: '"ON_TIME_TRIP"'
+
+  departure_delay_min:
+    sql: '"DEPARTURE_DELAY_MIN"'
+
+  planned_run_min:
+    sql: '"PLANNED_RUN_MIN"'
+
+  actual_run_min:
+    sql: '"ACTUAL_RUN_MIN"'
+
+  run_time_overrun_min:
+    sql: '"RUN_TIME_OVERRUN_MIN"'
+
+  planned_km:
+    sql: '"PLANNED_KM"'
+
+  delivered_km:
+    sql: '"DELIVERED_KM"'
+
+  abatement_aud:
+    sql: '"ABATEMENT_AUD"'
+
+measures:
+  count:
+    aggregate_type: count

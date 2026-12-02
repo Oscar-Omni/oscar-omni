@@ -1,0 +1,49 @@
+# Reference this view as se_sandbox_oscar__demo_mitti_insurance_claims
+catalog: SE_SANDBOX
+schema: OSCAR
+table_name: DEMO_MITTI_INSURANCE_CLAIMS
+
+dimensions:
+  claim_id:
+    sql: '"CLAIM_ID"'
+    format: ID
+
+  policy_term_key:
+    sql: '"POLICY_TERM_KEY"'
+
+  policy_number:
+    sql: '"POLICY_NUMBER"'
+
+  term_number:
+    sql: '"TERM_NUMBER"'
+
+  loss_date:
+    sql: '"LOSS_DATE"'
+
+  notified_date:
+    sql: '"NOTIFIED_DATE"'
+
+  cause_of_loss:
+    sql: '"CAUSE_OF_LOSS"'
+
+  loss_lga_code:
+    sql: '"LOSS_LGA_CODE"'
+
+  loss_lga_name:
+    sql: '"LOSS_LGA_NAME"'
+
+  claim_status:
+    sql: '"CLAIM_STATUS"'
+
+  incurred_aud:
+    sql: '"INCURRED_AUD"'
+
+  paid_aud:
+    sql: '"PAID_AUD"'
+
+  outstanding_aud:
+    sql: '"OUTSTANDING_AUD"'
+
+measures:
+  count:
+    aggregate_type: count

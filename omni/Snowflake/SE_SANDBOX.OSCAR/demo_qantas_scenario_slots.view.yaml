@@ -1,0 +1,31 @@
+# Reference this view as se_sandbox_oscar__demo_qantas_scenario_slots
+catalog: SE_SANDBOX
+schema: OSCAR
+table_name: DEMO_QANTAS_SCENARIO_SLOTS
+
+dimensions:
+  scenario_id:
+    sql: '"SCENARIO_ID"'
+    format: ID
+
+  scenario_name:
+    sql: '"SCENARIO_NAME"'
+
+  scenario_note:
+    sql: '"SCENARIO_NOTE"'
+
+  seed_offer_bonus_points:
+    sql: '"SEED_OFFER_BONUS_POINTS"'
+
+  seed_engaged_rate_pct:
+    sql: '"SEED_ENGAGED_RATE_PCT"'
+
+  seed_signups_per_month:
+    sql: '"SEED_SIGNUPS_PER_MONTH"'
+
+  sort_order:
+    sql: '"SORT_ORDER"'
+
+measures:
+  count:
+    aggregate_type: count

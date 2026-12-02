@@ -1,0 +1,55 @@
+# Reference this view as se_sandbox_oscar__demo_qantas_3_redemptions
+catalog: SE_SANDBOX
+schema: OSCAR
+table_name: DEMO_QANTAS_3_REDEMPTIONS
+
+dimensions:
+  redemption_id:
+    sql: '"REDEMPTION_ID"'
+    format: ID
+
+  member_id:
+    sql: '"MEMBER_ID"'
+    format: ID
+
+  redemption_date:
+    sql: '"REDEMPTION_DATE"'
+
+  redemption_type:
+    sql: '"REDEMPTION_TYPE"'
+
+  tier_name:
+    sql: '"TIER_NAME"'
+
+  home_lga_code:
+    sql: '"HOME_LGA_CODE"'
+
+  state:
+    sql: '"STATE"'
+
+  area_type:
+    sql: '"AREA_TYPE"'
+
+  campaign_id:
+    sql: '"CAMPAIGN_ID"'
+    format: ID
+
+  route_id:
+    sql: '"ROUTE_ID"'
+    format: ID
+
+  points_used:
+    sql: '"POINTS_USED"'
+
+  cost_aud:
+    sql: '"COST_AUD"'
+
+  gift_card_points_used:
+    sql: '"GIFT_CARD_POINTS_USED"'
+
+  days_since_prev_redemption:
+    sql: '"DAYS_SINCE_PREV_REDEMPTION"'
+
+measures:
+  count:
+    aggregate_type: count

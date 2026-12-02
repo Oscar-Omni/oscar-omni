@@ -1,0 +1,23 @@
+# Reference this view as se_sandbox_oscar__demo_ab_equipment_ltd_2_customers
+catalog: SE_SANDBOX
+schema: OSCAR
+table_name: DEMO_AB_EQUIPMENT_LTD_2_CUSTOMERS
+
+dimensions:
+  customer_account:
+    sql: '"CUSTOMER_ACCOUNT"'
+
+  customer_name:
+    sql: '"CUSTOMER_NAME"'
+
+  customer_group_id:
+    sql: '"CUSTOMER_GROUP_ID"'
+    format: ID
+
+  home_site_id:
+    sql: '"HOME_SITE_ID"'
+    format: ID
+
+measures:
+  count:
+    aggregate_type: count

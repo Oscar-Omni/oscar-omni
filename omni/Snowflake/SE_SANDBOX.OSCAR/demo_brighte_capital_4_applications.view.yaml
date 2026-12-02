@@ -1,0 +1,31 @@
+# Reference this view as se_sandbox_oscar__demo_brighte_capital_4_applications
+catalog: SE_SANDBOX
+schema: OSCAR
+table_name: DEMO_BRIGHTE_CAPITAL_4_APPLICATIONS
+
+dimensions:
+  application_id:
+    sql: '"APPLICATION_ID"'
+    format: ID
+
+  submitted_date:
+    sql: '"SUBMITTED_DATE"'
+
+  loan_amount_aud:
+    sql: '"LOAN_AMOUNT_AUD"'
+
+  current_status:
+    sql: '"CURRENT_STATUS"'
+
+  install_doc_status:
+    sql: '"INSTALL_DOC_STATUS"'
+
+  docs_pending_days:
+    sql: '"DOCS_PENDING_DAYS"'
+
+  credit_score_band:
+    sql: '"CREDIT_SCORE_BAND"'
+
+measures:
+  count:
+    aggregate_type: count

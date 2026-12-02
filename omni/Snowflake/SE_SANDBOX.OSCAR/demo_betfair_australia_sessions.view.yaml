@@ -1,0 +1,25 @@
+# Reference this view as se_sandbox_oscar__demo_betfair_australia_sessions
+catalog: SE_SANDBOX
+schema: OSCAR
+table_name: DEMO_BETFAIR_AUSTRALIA_SESSIONS
+
+dimensions:
+  customer_id:
+    sql: '"CUSTOMER_ID"'
+    format: ID
+
+  session_week:
+    sql: '"SESSION_WEEK"'
+
+  channel:
+    sql: '"CHANNEL"'
+
+  login_count:
+    sql: '"LOGIN_COUNT"'
+
+  customer_week_key:
+    sql: '"CUSTOMER_WEEK_KEY"'
+
+measures:
+  count:
+    aggregate_type: count

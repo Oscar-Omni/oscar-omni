@@ -1,0 +1,25 @@
+# Reference this view as se_sandbox_oscar__demo_comfortdelgro_australia_cdc_depots
+catalog: SE_SANDBOX
+schema: OSCAR
+table_name: DEMO_COMFORTDELGRO_AUSTRALIA_CDC_DEPOTS
+
+dimensions:
+  depot_id:
+    sql: '"DEPOT_ID"'
+    format: ID
+
+  depot_name:
+    sql: '"DEPOT_NAME"'
+
+  region:
+    sql: '"REGION"'
+
+  state_name:
+    sql: '"STATE_NAME"'
+
+  area:
+    sql: '"AREA"'
+
+measures:
+  count:
+    aggregate_type: count

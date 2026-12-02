@@ -1,0 +1,22 @@
+# Reference this view as se_sandbox_oscar__demo_qantas_3_partners
+catalog: SE_SANDBOX
+schema: OSCAR
+table_name: DEMO_QANTAS_3_PARTNERS
+
+dimensions:
+  partner_id:
+    sql: '"PARTNER_ID"'
+    format: ID
+
+  partner_name:
+    sql: '"PARTNER_NAME"'
+
+  partner_category:
+    sql: '"PARTNER_CATEGORY"'
+
+  earn_channel:
+    sql: '"EARN_CHANNEL"'
+
+measures:
+  count:
+    aggregate_type: count

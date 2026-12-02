@@ -1,0 +1,25 @@
+# Reference this view as se_sandbox_oscar__demo_qantas_3_campaigns
+catalog: SE_SANDBOX
+schema: OSCAR
+table_name: DEMO_QANTAS_3_CAMPAIGNS
+
+dimensions:
+  campaign_id:
+    sql: '"CAMPAIGN_ID"'
+    format: ID
+
+  campaign_name:
+    sql: '"CAMPAIGN_NAME"'
+
+  campaign_type:
+    sql: '"CAMPAIGN_TYPE"'
+
+  start_date:
+    sql: '"START_DATE"'
+
+  end_date:
+    sql: '"END_DATE"'
+
+measures:
+  count:
+    aggregate_type: count

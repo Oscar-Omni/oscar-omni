@@ -1,0 +1,20 @@
+# Reference this view as se_sandbox_oscar__demo_dobbe_ai_2_dentists
+catalog: SE_SANDBOX
+schema: OSCAR
+table_name: DEMO_DOBBE_AI_2_DENTISTS
+
+dimensions:
+  dentist_id:
+    sql: '"DENTIST_ID"'
+    format: ID
+
+  practice_id:
+    sql: '"PRACTICE_ID"'
+    format: ID
+
+  specialty:
+    sql: '"SPECIALTY"'
+
+measures:
+  count:
+    aggregate_type: count

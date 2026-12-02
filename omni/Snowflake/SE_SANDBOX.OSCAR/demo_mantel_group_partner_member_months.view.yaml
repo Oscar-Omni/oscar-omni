@@ -1,0 +1,79 @@
+# Reference this view as se_sandbox_oscar__demo_mantel_group_partner_member_months
+catalog: SE_SANDBOX
+schema: OSCAR
+table_name: DEMO_MANTEL_GROUP_PARTNER_MEMBER_MONTHS
+
+dimensions:
+  member_month_id:
+    sql: '"MEMBER_MONTH_ID"'
+    format: ID
+
+  month_date:
+    sql: '"MONTH_DATE"'
+
+  member_id:
+    sql: '"MEMBER_ID"'
+    format: ID
+
+  employer_id:
+    sql: '"EMPLOYER_ID"'
+    format: ID
+
+  state_name:
+    sql: '"STATE_NAME"'
+
+  lga_code:
+    sql: '"LGA_CODE"'
+
+  lga_name:
+    sql: '"LGA_NAME"'
+
+  occupation_category:
+    sql: '"OCCUPATION_CATEGORY"'
+
+  age_band:
+    sql: '"AGE_BAND"'
+
+  insurance_cover:
+    sql: '"INSURANCE_COVER"'
+
+  premium_schedule_id:
+    sql: '"PREMIUM_SCHEDULE_ID"'
+    format: ID
+
+  active_member:
+    sql: '"ACTIVE_MEMBER"'
+
+  joined:
+    sql: '"JOINED"'
+
+  rolled_out:
+    sql: '"ROLLED_OUT"'
+
+  rollover_destination:
+    sql: '"ROLLOVER_DESTINATION"'
+
+  rollover_out_aud:
+    sql: '"ROLLOVER_OUT_AUD"'
+
+  rolled_in:
+    sql: '"ROLLED_IN"'
+
+  rollover_in_channel:
+    sql: '"ROLLOVER_IN_CHANNEL"'
+
+  rollover_in_aud:
+    sql: '"ROLLOVER_IN_AUD"'
+
+  contributions_aud:
+    sql: '"CONTRIBUTIONS_AUD"'
+
+  insurance_premium_aud:
+    sql: '"INSURANCE_PREMIUM_AUD"'
+
+  closing_balance_aud:
+    sql: '"CLOSING_BALANCE_AUD"'
+
+measures:
+  count:
+    aggregate_type: count

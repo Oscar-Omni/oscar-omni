@@ -1,0 +1,35 @@
+# Reference this view as se_sandbox_oscar__demo_qantas_partner_campaigns
+catalog: SE_SANDBOX
+schema: OSCAR
+table_name: DEMO_QANTAS_PARTNER_CAMPAIGNS
+
+dimensions:
+  campaign_id:
+    sql: '"CAMPAIGN_ID"'
+    format: ID
+
+  partner_id:
+    sql: '"PARTNER_ID"'
+    format: ID
+
+  campaign_name:
+    sql: '"CAMPAIGN_NAME"'
+
+  campaign_type:
+    sql: '"CAMPAIGN_TYPE"'
+
+  start_date:
+    sql: '"START_DATE"'
+
+  end_date:
+    sql: '"END_DATE"'
+
+  offer_points:
+    sql: '"OFFER_POINTS"'
+
+  min_spend_aud:
+    sql: '"MIN_SPEND_AUD"'
+
+measures:
+  count:
+    aggregate_type: count

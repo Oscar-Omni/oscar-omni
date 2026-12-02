@@ -1,0 +1,28 @@
+# Reference this view as se_sandbox_oscar__demo_betfair_australia_customers
+catalog: SE_SANDBOX
+schema: OSCAR
+table_name: DEMO_BETFAIR_AUSTRALIA_CUSTOMERS
+
+dimensions:
+  customer_id:
+    sql: '"CUSTOMER_ID"'
+    format: ID
+
+  home_lga_code:
+    sql: '"HOME_LGA_CODE"'
+
+  first_matched_date:
+    sql: '"FIRST_MATCHED_DATE"'
+
+  cohort_week:
+    sql: '"COHORT_WEEK"'
+
+  acquisition_source:
+    sql: '"ACQUISITION_SOURCE"'
+
+  acquisition_offer:
+    sql: '"ACQUISITION_OFFER"'
+
+measures:
+  count:
+    aggregate_type: count

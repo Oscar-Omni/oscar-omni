@@ -1,0 +1,28 @@
+# Reference this view as se_sandbox_oscar__demo_mantel_group_partner_premium_schedules
+catalog: SE_SANDBOX
+schema: OSCAR
+table_name: DEMO_MANTEL_GROUP_PARTNER_PREMIUM_SCHEDULES
+
+dimensions:
+  premium_schedule_id:
+    sql: '"PREMIUM_SCHEDULE_ID"'
+    format: ID
+
+  occupation_category:
+    sql: '"OCCUPATION_CATEGORY"'
+
+  insurance_cover:
+    sql: '"INSURANCE_COVER"'
+
+  effective_from:
+    sql: '"EFFECTIVE_FROM"'
+
+  effective_to:
+    sql: '"EFFECTIVE_TO"'
+
+  monthly_premium_aud:
+    sql: '"MONTHLY_PREMIUM_AUD"'
+
+measures:
+  count:
+    aggregate_type: count

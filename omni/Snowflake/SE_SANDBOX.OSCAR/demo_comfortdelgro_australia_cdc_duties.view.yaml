@@ -1,0 +1,38 @@
+# Reference this view as se_sandbox_oscar__demo_comfortdelgro_australia_cdc_duties
+catalog: SE_SANDBOX
+schema: OSCAR
+table_name: DEMO_COMFORTDELGRO_AUSTRALIA_CDC_DUTIES
+
+dimensions:
+  duty_id:
+    sql: '"DUTY_ID"'
+    format: ID
+
+  service_date:
+    sql: '"SERVICE_DATE"'
+
+  depot_id:
+    sql: '"DEPOT_ID"'
+    format: ID
+
+  finish_band:
+    sql: '"FINISH_BAND"'
+
+  planned_paid_hours:
+    sql: '"PLANNED_PAID_HOURS"'
+
+  actual_paid_hours:
+    sql: '"ACTUAL_PAID_HOURS"'
+
+  overtime_hours:
+    sql: '"OVERTIME_HOURS"'
+
+  planned_labour_cost_aud:
+    sql: '"PLANNED_LABOUR_COST_AUD"'
+
+  actual_labour_cost_aud:
+    sql: '"ACTUAL_LABOUR_COST_AUD"'
+
+measures:
+  count:
+    aggregate_type: count

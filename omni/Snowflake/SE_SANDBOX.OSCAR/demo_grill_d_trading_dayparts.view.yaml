@@ -1,0 +1,53 @@
+# Reference this view as se_sandbox_oscar__demo_grill_d_trading_dayparts
+catalog: SE_SANDBOX
+schema: OSCAR
+table_name: DEMO_GRILL_D_TRADING_DAYPARTS
+
+dimensions:
+  trading_id:
+    sql: '"TRADING_ID"'
+    format: ID
+
+  trade_date:
+    sql: '"TRADE_DATE"'
+
+  restaurant_id:
+    sql: '"RESTAURANT_ID"'
+    format: ID
+
+  brand:
+    sql: '"BRAND"'
+
+  state:
+    sql: '"STATE"'
+
+  lga_code:
+    sql: '"LGA_CODE"'
+
+  format:
+    sql: '"FORMAT"'
+
+  daypart:
+    sql: '"DAYPART"'
+
+  net_sales_aud:
+    sql: '"NET_SALES_AUD"'
+
+  gross_sales_inc_gst_aud:
+    sql: '"GROSS_SALES_INC_GST_AUD"'
+
+  delivery_net_sales_aud:
+    sql: '"DELIVERY_NET_SALES_AUD"'
+
+  order_count:
+    sql: '"ORDER_COUNT"'
+
+  crew_hours:
+    sql: '"CREW_HOURS"'
+
+  labour_cost_aud:
+    sql: '"LABOUR_COST_AUD"'
+
+measures:
+  count:
+    aggregate_type: count

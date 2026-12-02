@@ -1,0 +1,68 @@
+# Reference this view as se_sandbox_oscar__demo_betfair_australia_settlements
+catalog: SE_SANDBOX
+schema: OSCAR
+table_name: DEMO_BETFAIR_AUSTRALIA_SETTLEMENTS
+
+dimensions:
+  customer_id:
+    sql: '"CUSTOMER_ID"'
+    format: ID
+
+  settled_date:
+    sql: '"SETTLED_DATE"'
+
+  settled_week:
+    sql: '"SETTLED_WEEK"'
+
+  customer_week_key:
+    sql: '"CUSTOMER_WEEK_KEY"'
+
+  event_type_id:
+    sql: '"EVENT_TYPE_ID"'
+    format: ID
+
+  code_group:
+    sql: '"CODE_GROUP"'
+
+  channel:
+    sql: '"CHANNEL"'
+
+  matched_volume_aud:
+    sql: '"MATCHED_VOLUME_AUD"'
+
+  commission_aud:
+    sql: '"COMMISSION_AUD"'
+
+  new_customer_flag:
+    sql: '"NEW_CUSTOMER_FLAG"'
+
+  week2_eligible_flag:
+    sql: '"WEEK2_ELIGIBLE_FLAG"'
+
+  week2_retained_flag:
+    sql: '"WEEK2_RETAINED_FLAG"'
+
+  week4_eligible_flag:
+    sql: '"WEEK4_ELIGIBLE_FLAG"'
+
+  week4_retained_flag:
+    sql: '"WEEK4_RETAINED_FLAG"'
+
+  bonus_paid_aud:
+    sql: '"BONUS_PAID_AUD"'
+
+  cohort_week_number:
+    sql: '"COHORT_WEEK_NUMBER"'
+
+  home_lga_code:
+    sql: '"HOME_LGA_CODE"'
+
+  home_state:
+    sql: '"HOME_STATE"'
+
+  acquisition_source:
+    sql: '"ACQUISITION_SOURCE"'
+
+measures:
+  count:
+    aggregate_type: count

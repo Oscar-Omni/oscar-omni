@@ -1,0 +1,20 @@
+# Reference this view as se_sandbox_oscar__demo_comfortdelgro_australia_cdc_routes
+catalog: SE_SANDBOX
+schema: OSCAR
+table_name: DEMO_COMFORTDELGRO_AUSTRALIA_CDC_ROUTES
+
+dimensions:
+  route_id:
+    sql: '"ROUTE_ID"'
+    format: ID
+
+  depot_id:
+    sql: '"DEPOT_ID"'
+    format: ID
+
+  route_type:
+    sql: '"ROUTE_TYPE"'
+
+measures:
+  count:
+    aggregate_type: count

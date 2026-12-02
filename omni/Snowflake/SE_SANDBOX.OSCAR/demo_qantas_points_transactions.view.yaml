@@ -1,0 +1,55 @@
+# Reference this view as se_sandbox_oscar__demo_qantas_points_transactions
+catalog: SE_SANDBOX
+schema: OSCAR
+table_name: DEMO_QANTAS_POINTS_TRANSACTIONS
+
+dimensions:
+  txn_id:
+    sql: '"TXN_ID"'
+    format: ID
+
+  txn_date:
+    sql: '"TXN_DATE"'
+
+  member_id:
+    sql: '"MEMBER_ID"'
+    format: ID
+
+  partner_id:
+    sql: '"PARTNER_ID"'
+    format: ID
+
+  partner_category:
+    sql: '"PARTNER_CATEGORY"'
+
+  transaction_type:
+    sql: '"TRANSACTION_TYPE"'
+
+  redemption_type:
+    sql: '"REDEMPTION_TYPE"'
+
+  campaign_id:
+    sql: '"CAMPAIGN_ID"'
+    format: ID
+
+  member_tier:
+    sql: '"MEMBER_TIER"'
+
+  member_state:
+    sql: '"MEMBER_STATE"'
+
+  earn_pts:
+    sql: '"EARN_PTS"'
+
+  bonus_pts:
+    sql: '"BONUS_PTS"'
+
+  redeem_pts:
+    sql: '"REDEEM_PTS"'
+
+  billing_aud:
+    sql: '"BILLING_AUD"'
+
+measures:
+  count:
+    aggregate_type: count

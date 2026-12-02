@@ -1,0 +1,22 @@
+# Reference this view as se_sandbox_oscar__demo_ab_equipment_ltd_2_workers
+catalog: SE_SANDBOX
+schema: OSCAR
+table_name: DEMO_AB_EQUIPMENT_LTD_2_WORKERS
+
+dimensions:
+  personnel_number:
+    sql: '"PERSONNEL_NUMBER"'
+
+  technician_label:
+    sql: '"TECHNICIAN_LABEL"'
+
+  site_id:
+    sql: '"SITE_ID"'
+    format: ID
+
+  technician_grade:
+    sql: '"TECHNICIAN_GRADE"'
+
+measures:
+  count:
+    aggregate_type: count
