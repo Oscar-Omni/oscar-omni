@@ -1,0 +1,12 @@
+base_view: se_sandbox_oscar__demo_grill_d_2_labour_scenarios
+label: Labour planner scenarios (synthetic)
+group_label: Grill'd
+description: Three fixed scenario slots for the growth coach view app. Not trading data.
+
+joins: {}
+
+ai_context: Three fixed scenario slots (baseline, dinner_thu_sun,
+  busiest_delivery) for the synthetic Grill'd growth coach view app. Saved
+  values live in the input columns saved_label and saved_assumptions keyed on
+  scenario_id. Not trading data; send every labour, sales or NPS question to the
+  Restaurant trading topic.

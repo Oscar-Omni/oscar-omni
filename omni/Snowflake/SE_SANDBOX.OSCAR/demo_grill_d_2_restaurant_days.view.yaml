@@ -1,4 +1,9 @@
 # Reference this view as se_sandbox_oscar__demo_grill_d_2_restaurant_days
+label: Restaurant days
+description: One row per Grill'd restaurant per trading day, 1 Dec 2024 to 30
+  Nov 2026. Synthetic sample data in AUD. Every metric is a sum or a ratio of
+  sums, so it rolls up to any week, month or patch.
+
 catalog: SE_SANDBOX
 schema: OSCAR
 table_name: DEMO_GRILL_D_2_RESTAURANT_DAYS
@@ -6,51 +11,176 @@ table_name: DEMO_GRILL_D_2_RESTAURANT_DAYS
 dimensions:
   restaurant_day_id:
     sql: '"RESTAURANT_DAY_ID"'
+    label: Restaurant day ID
     format: ID
+    hidden: true
+    primary_key: true
 
   trade_date:
     sql: '"TRADE_DATE"'
+    label: Trade date
+    description: The trading day. Weeks run Monday to Sunday.
+    synonyms: [ date, day, trading day, week, month ]
 
   restaurant_id:
     sql: '"RESTAURANT_ID"'
     format: ID
+    hidden: true
 
   state:
     sql: '"STATE"'
+    hidden: true
 
   lga_code:
     sql: '"LGA_CODE"'
+    hidden: true
 
   coach_patch:
     sql: '"COACH_PATCH"'
+    hidden: true
 
   format:
     sql: '"FORMAT"'
+    hidden: true
 
   net_sales_aud:
     sql: '"NET_SALES_AUD"'
+    hidden: true
 
   gross_sales_inc_gst_aud:
     sql: '"GROSS_SALES_INC_GST_AUD"'
+    hidden: true
 
   delivery_net_sales_aud:
     sql: '"DELIVERY_NET_SALES_AUD"'
+    hidden: true
 
   crew_hours:
     sql: '"CREW_HOURS"'
+    hidden: true
 
   labour_cost_aud:
     sql: '"LABOUR_COST_AUD"'
+    hidden: true
 
   nps_responses:
     sql: '"NPS_RESPONSES"'
+    hidden: true
 
   nps_promoters:
     sql: '"NPS_PROMOTERS"'
+    hidden: true
 
   nps_detractors:
     sql: '"NPS_DETRACTORS"'
+    hidden: true
 
 measures:
   count:
+    label: Restaurant days
     aggregate_type: count
+
+  net_sales:
+    sql: '"NET_SALES_AUD"'
+    label: Net sales
+    format: $#,##0
+    description: Net sales in AUD, ex GST, after discounts and before delivery
+      platform commission, all channels. The denominator of labour %.
+    aggregate_type: sum
+    synonyms: [ sales, net sales, revenue, takings ex GST, takings ]
+
+  gross_sales_inc_gst:
+    sql: '"GROSS_SALES_INC_GST_AUD"'
+    label: Gross sales inc GST
+    format: $#,##0
+    description: Sales including GST, as tills and delivery platforms report them
+      (net sales x 1.1). Never a denominator for a governed ratio.
+    aggregate_type: sum
+    synonyms: [ gross sales, sales inc GST, till sales, receipts ]
+
+  labour_cost:
+    sql: '"LABOUR_COST_AUD"'
+    label: Labour cost
+    format: $#,##0
+    description: Crew wages in AUD including penalty rates, super and on costs.
+    aggregate_type: sum
+    synonyms: [ labour cost, wages, payroll cost, crew cost ]
+
+  labour_hours:
+    sql: '"CREW_HOURS"'
+    label: Labour hours
+    format: "#,##0"
+    description: Paid crew hours worked, including the delivery packer shift where rostered.
+    aggregate_type: sum
+    synonyms: [ labour hours, hours worked, crew hours, rostered hours ]
+
+  labour_pct:
+    sql: ${se_sandbox_oscar__demo_grill_d_2_restaurant_days.labour_cost} /
+      NULLIF(${se_sandbox_oscar__demo_grill_d_2_restaurant_days.net_sales}, 0)
+    label: Labour % of net sales
+    format: PERCENT_1
+    description: The governed labour %. Labour cost over net sales ex GST, before
+      delivery commission. Never divide by gross sales inc GST. The synthetic
+      labour band is 28%. The dashboard, workbooks, Omni AI, the MCP server, the
+      growth coach app and the Monday agent all read this one field.
+    synonyms:
+      [
+        labour %,
+        labour percent,
+        wage %,
+        labour to sales,
+        labour cost %,
+        labour ratio,
+        wage percent
+      ]
+
+  delivery_net_sales:
+    sql: '"DELIVERY_NET_SALES_AUD"'
+    label: Delivery net sales
+    format: $#,##0
+    description: The part of net sales through Uber Eats and DoorDash.
+    aggregate_type: sum
+    synonyms: [ delivery sales, aggregator sales, Uber and DoorDash sales ]
+
+  delivery_share:
+    sql: ${se_sandbox_oscar__demo_grill_d_2_restaurant_days.delivery_net_sales} /
+      NULLIF(${se_sandbox_oscar__demo_grill_d_2_restaurant_days.net_sales}, 0)
+    label: Delivery share
+    format: PERCENT_1
+    description: Share of net sales through delivery platforms.
+    synonyms: [ delivery share, delivery mix, aggregator mix ]
+
+  nps_survey_responses:
+    sql: '"NPS_RESPONSES"'
+    label: NPS responses
+    format: "#,##0"
+    description: Guest survey responses. Read a weekly restaurant NPS with its
+      response count.
+    aggregate_type: sum
+    synonyms: [ survey responses, NPS responses, guest responses ]
+
+  nps_promoter_count:
+    sql: '"NPS_PROMOTERS"'
+    label: NPS promoters
+    format: "#,##0"
+    hidden: true
+    aggregate_type: sum
+
+  nps_detractor_count:
+    sql: '"NPS_DETRACTORS"'
+    label: NPS detractors
+    format: "#,##0"
+    hidden: true
+    aggregate_type: sum
+
+  nps:
+    sql: 100.0 *
+      (${se_sandbox_oscar__demo_grill_d_2_restaurant_days.nps_promoter_count} -
+      ${se_sandbox_oscar__demo_grill_d_2_restaurant_days.nps_detractor_count}) /
+      NULLIF(${se_sandbox_oscar__demo_grill_d_2_restaurant_days.nps_survey_responses},
+      0)
+    label: NPS
+    format: "0.0"
+    description: Net promoter score. Promoters (9 or 10) less detractors (0 to 6)
+      over responses, times 100. Never average daily scores.
+    synonyms: [ NPS, net promoter score, guest score, guest satisfaction ]

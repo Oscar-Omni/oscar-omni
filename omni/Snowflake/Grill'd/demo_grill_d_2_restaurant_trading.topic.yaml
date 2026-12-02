@@ -1,0 +1,130 @@
+base_view: se_sandbox_oscar__demo_grill_d_2_restaurant_days
+label: Restaurant trading (synthetic)
+group_label: Grill'd
+description: Synthetic Grill'd restaurant trading, one row per restaurant per
+  trading day, 1 Dec 2024 to 30 Nov 2026, money in AUD. The governed labour % of
+  net sales, net sales, labour hours, delivery share and NPS by restaurant,
+  growth coach patch and local area.
+
+joins:
+  se_sandbox_oscar__demo_grill_d_2_restaurants: {}
+  se_sandbox_oscar__demo_grill_d_2_local_areas: {}
+
+relationships:
+  - join_from_view: se_sandbox_oscar__demo_grill_d_2_restaurant_days
+    join_to_view: se_sandbox_oscar__demo_grill_d_2_restaurants
+    join_type: always_left
+    on_sql: ${se_sandbox_oscar__demo_grill_d_2_restaurant_days.restaurant_id} =
+      ${se_sandbox_oscar__demo_grill_d_2_restaurants.restaurant_id}
+    relationship_type: many_to_one
+
+  - join_from_view: se_sandbox_oscar__demo_grill_d_2_restaurant_days
+    join_to_view: se_sandbox_oscar__demo_grill_d_2_local_areas
+    join_type: always_left
+    on_sql: ${se_sandbox_oscar__demo_grill_d_2_restaurant_days.lga_code} =
+      ${se_sandbox_oscar__demo_grill_d_2_local_areas.code}
+    relationship_type: many_to_one
+
+ai_context: |-
+  Synthetic sample of 175 Grill'd restaurants on real Australian LGAs, 1 Dec 2024 to 30 Nov 2026, money in AUD. One row per restaurant per trading day. Restaurant names, growth coach patches, the delivery packer roster, the 28% labour band and every number are invented; say once that the data is synthetic.
+
+  Labour % means restaurant_days.labour_pct: labour cost over net sales ex GST, before delivery commission. Never divide by gross_sales_inc_gst and never compute labour % yourself; always select the labour_pct field. Net sales is ex GST. Gross sales inc GST is what tills report and is never a denominator. NPS means restaurant_days.nps, promoters less detractors over responses; never average daily scores, and read a weekly restaurant NPS with nps_survey_responses. Sales per labour hour is not in this model.
+
+  A growth coach patch is restaurants.coach_patch (ten patches, for example VIC North & West); a patch is a group of restaurants, never a person. Restaurants on the Delivery packer roster template have restaurants.packer_start_date set (31 Aug 2026); the rest are Standard. The labour band is 28% of net sales (synthetic). Local area or LGA is local_areas.name.
+
+  Use restaurant_days.trade_date for every date filter with an exclusive end: 1 September to 30 November 2026 is trade_date between 2026-09-01 and 2026-12-01. Weeks run Monday to Sunday. The data ends on Monday 30 Nov 2026, so last week means 23 to 29 Nov 2026, the prior four weeks mean 26 Oct to 22 Nov 2026 and the same week last year means 24 to 30 Nov 2025. When asked to compare periods, use the exact dates given, run the same query for each period and name both periods with the change.
+
+sample_queries:
+  labour_pct_by_patch_spring_2026:
+    query:
+      fields:
+        [
+          se_sandbox_oscar__demo_grill_d_2_restaurants.coach_patch,
+          se_sandbox_oscar__demo_grill_d_2_restaurant_days.labour_pct,
+          se_sandbox_oscar__demo_grill_d_2_restaurant_days.net_sales,
+          se_sandbox_oscar__demo_grill_d_2_restaurant_days.labour_cost
+        ]
+      base_view: se_sandbox_oscar__demo_grill_d_2_restaurant_days
+      filters:
+        se_sandbox_oscar__demo_grill_d_2_restaurant_days.trade_date:
+          between_dates: [ 2026-09-01, 2026-12-01 ]
+      sorts:
+        - field: se_sandbox_oscar__demo_grill_d_2_restaurant_days.labour_pct
+          desc: true
+      topic: demo_grill_d_2_restaurant_trading
+    prompt: What was labour % of net sales by growth coach patch from 1 September to
+      30 November 2026?
+  vic_nw_last_week:
+    query:
+      fields:
+        [
+          se_sandbox_oscar__demo_grill_d_2_restaurants.restaurant_name,
+          se_sandbox_oscar__demo_grill_d_2_restaurant_days.net_sales,
+          se_sandbox_oscar__demo_grill_d_2_restaurant_days.labour_pct,
+          se_sandbox_oscar__demo_grill_d_2_restaurant_days.nps,
+          se_sandbox_oscar__demo_grill_d_2_restaurant_days.nps_survey_responses
+        ]
+      base_view: se_sandbox_oscar__demo_grill_d_2_restaurant_days
+      filters:
+        se_sandbox_oscar__demo_grill_d_2_restaurant_days.trade_date:
+          between_dates: [ 2026-11-23, 2026-11-30 ]
+        se_sandbox_oscar__demo_grill_d_2_restaurants.coach_patch:
+          is: VIC North & West
+      sorts:
+        - field: se_sandbox_oscar__demo_grill_d_2_restaurant_days.labour_pct
+          desc: true
+      topic: demo_grill_d_2_restaurant_trading
+    prompt: How much sales did each VIC North & West restaurant make last week, 23
+      to 29 November 2026, with its labour % and NPS?
+  over_band_last_week:
+    query:
+      fields:
+        [
+          se_sandbox_oscar__demo_grill_d_2_restaurants.restaurant_name,
+          se_sandbox_oscar__demo_grill_d_2_restaurants.coach_patch,
+          se_sandbox_oscar__demo_grill_d_2_restaurant_days.labour_pct
+        ]
+      base_view: se_sandbox_oscar__demo_grill_d_2_restaurant_days
+      filters:
+        se_sandbox_oscar__demo_grill_d_2_restaurant_days.trade_date:
+          between_dates: [ 2026-11-23, 2026-11-30 ]
+      limit: 20
+      sorts:
+        - field: se_sandbox_oscar__demo_grill_d_2_restaurant_days.labour_pct
+          desc: true
+      topic: demo_grill_d_2_restaurant_trading
+    prompt: Which restaurants were over the 28% labour band from 23 to 29 November
+      2026?
+  packer_hours_by_week:
+    query:
+      fields:
+        [
+          "se_sandbox_oscar__demo_grill_d_2_restaurant_days.trade_date[week]",
+          se_sandbox_oscar__demo_grill_d_2_restaurants.roster_template,
+          se_sandbox_oscar__demo_grill_d_2_restaurant_days.labour_hours,
+          se_sandbox_oscar__demo_grill_d_2_restaurant_days.net_sales,
+          se_sandbox_oscar__demo_grill_d_2_restaurant_days.labour_pct
+        ]
+      base_view: se_sandbox_oscar__demo_grill_d_2_restaurant_days
+      filters:
+        se_sandbox_oscar__demo_grill_d_2_restaurant_days.trade_date:
+          between_dates: [ 2026-06-01, 2026-11-30 ]
+      sorts:
+        - field: se_sandbox_oscar__demo_grill_d_2_restaurant_days.trade_date[week]
+      topic: demo_grill_d_2_restaurant_trading
+    prompt: How did labour hours, net sales and labour % move week by week for
+      Delivery packer and Standard restaurants from 1 June to 29 November 2026?
+  nps_by_patch_spring_2026:
+    query:
+      fields:
+        [
+          se_sandbox_oscar__demo_grill_d_2_restaurants.coach_patch,
+          se_sandbox_oscar__demo_grill_d_2_restaurant_days.nps,
+          se_sandbox_oscar__demo_grill_d_2_restaurant_days.nps_survey_responses
+        ]
+      base_view: se_sandbox_oscar__demo_grill_d_2_restaurant_days
+      filters:
+        se_sandbox_oscar__demo_grill_d_2_restaurant_days.trade_date:
+          between_dates: [ 2026-09-01, 2026-12-01 ]
+      topic: demo_grill_d_2_restaurant_trading
+    prompt: What was NPS by growth coach patch from 1 September to 30 November 2026?

@@ -1,4 +1,9 @@
 # Reference this view as se_sandbox_oscar__demo_grill_d_2_restaurants
+label: Restaurants
+description: One row per synthetic Grill'd restaurant (175). Names are invented,
+  an LGA name plus a number. Growth coach patches are groups of restaurants,
+  never named people.
+
 catalog: SE_SANDBOX
 schema: OSCAR
 table_name: DEMO_GRILL_D_2_RESTAURANTS
@@ -6,29 +11,55 @@ table_name: DEMO_GRILL_D_2_RESTAURANTS
 dimensions:
   restaurant_id:
     sql: '"RESTAURANT_ID"'
+    label: Restaurant ID
     format: ID
+    primary_key: true
 
   restaurant_name:
     sql: '"RESTAURANT_NAME"'
+    label: Restaurant
+    description: Invented restaurant name, an LGA name plus a number, for example Melton 1.
+    synonyms: [ restaurant, store, site ]
 
   state:
     sql: '"STATE"'
+    label: State
+    synonyms: [ state ]
 
   lga_code:
     sql: '"LGA_CODE"'
+    label: LGA code
+    hidden: true
 
   coach_patch:
     sql: '"COACH_PATCH"'
+    label: Growth coach patch
+    description: The growth coach patch the restaurant belongs to. Ten patches, for
+      example VIC North & West.
+    synonyms: [ growth coach, coach patch, patch, area ]
 
   format:
     sql: '"FORMAT"'
+    label: Format
+    description: CBD, High street or Shopping centre.
+    synonyms: [ format, store type, CBD, high street, shopping centre ]
 
   roster_template:
     sql: '"ROSTER_TEMPLATE"'
+    label: Roster template
+    description: Current roster template. Standard, or Delivery packer for the 13
+      VIC North & West restaurants that added a delivery packer shift from 31
+      Aug 2026.
+    synonyms: [ roster template, delivery packer, packer shift, roster ]
 
   packer_start_date:
     sql: '"PACKER_START_DATE"'
+    label: Packer start date
+    description: First day of the Delivery packer roster (31 Aug 2026); empty for
+      Standard restaurants.
+    synonyms: [ packer start, roster change date ]
 
 measures:
   count:
+    label: Restaurants
     aggregate_type: count

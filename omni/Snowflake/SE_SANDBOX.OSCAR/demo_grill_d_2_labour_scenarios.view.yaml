@@ -1,4 +1,7 @@
 # Reference this view as se_sandbox_oscar__demo_grill_d_2_labour_scenarios
+label: Labour scenarios
+description: Three fixed scenario slots for the growth coach view app. Not trading data.
+
 catalog: SE_SANDBOX
 schema: OSCAR
 table_name: DEMO_GRILL_D_2_LABOUR_SCENARIOS
@@ -6,20 +9,28 @@ table_name: DEMO_GRILL_D_2_LABOUR_SCENARIOS
 dimensions:
   scenario_id:
     sql: '"SCENARIO_ID"'
+    label: Scenario ID
     format: ID
+    primary_key: true
+    synonyms: [ scenario, slot, plan ]
 
   slot_order:
     sql: '"SLOT_ORDER"'
+    label: Slot order
 
   default_label:
     sql: '"DEFAULT_LABEL"'
+    label: Default label
 
   editable:
     sql: '"EDITABLE"'
+    label: Editable
 
   default_assumptions_json:
     sql: '"DEFAULT_ASSUMPTIONS_JSON"'
+    label: Default assumptions
 
 measures:
   count:
+    label: Scenarios
     aggregate_type: count

@@ -1,4 +1,8 @@
 # Reference this view as se_sandbox_oscar__demo_grill_d_2_local_areas
+label: Local areas (LGA)
+description: ABS 2024 local government areas with at least one restaurant, with
+  the catalog interior point.
+
 catalog: SE_SANDBOX
 schema: OSCAR
 table_name: DEMO_GRILL_D_2_LOCAL_AREAS
@@ -6,19 +10,29 @@ table_name: DEMO_GRILL_D_2_LOCAL_AREAS
 dimensions:
   code:
     sql: '"CODE"'
+    label: LGA code
+    description: ABS 2024 LGA code as text; the au-lga map region.
+    primary_key: true
 
   name:
     sql: '"NAME"'
+    label: Local area (LGA)
+    synonyms: [ LGA, local area, council area, suburb area ]
 
   state:
     sql: '"STATE"'
+    label: LGA state
+    hidden: true
 
   longitude:
     sql: '"LONGITUDE"'
+    label: Longitude
 
   latitude:
     sql: '"LATITUDE"'
+    label: Latitude
 
 measures:
   count:
+    label: Local areas
     aggregate_type: count
