@@ -45,12 +45,15 @@ dimensions:
 
   net_sales_aud:
     sql: '"NET_SALES_AUD"'
+    group_label: Facts
 
   gross_sales_inc_gst_aud:
     sql: '"GROSS_SALES_INC_GST_AUD"'
+    group_label: Facts
 
   delivery_net_sales_aud:
     sql: '"DELIVERY_NET_SALES_AUD"'
+    group_label: Facts
 
   crew_hours:
     sql: '"CREW_HOURS"'
