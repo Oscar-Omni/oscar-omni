@@ -184,3 +184,17 @@ measures:
     description: Net promoter score. Promoters (9 or 10) less detractors (0 to 6)
       over responses, times 100. Never average daily scores.
     synonyms: [ NPS, net promoter score, guest score, guest satisfaction ]
+
+  net_sales_aud_average:
+    sql: ${se_sandbox_oscar__demo_grill_d_2_restaurant_days.net_sales_aud}
+    aggregate_type: average
+
+  labour_hours_per_1000_net_sales:
+    sql: 1000.0 * ${se_sandbox_oscar__demo_grill_d_2_restaurant_days.labour_hours} /
+      NULLIF(${se_sandbox_oscar__demo_grill_d_2_restaurant_days.net_sales}, 0)
+    label: Labour hours per $1,000 of net sales
+    format: NUMBER_2
+    description: Paid crew labour hours per $1,000 of net sales ex GST (a ratio of
+      sums, so it rolls up correctly to any week, month or patch). Not sales per
+      labour hour.
+    synonyms: [ labour hours per 1000 sales, hours per $1k sales ]
