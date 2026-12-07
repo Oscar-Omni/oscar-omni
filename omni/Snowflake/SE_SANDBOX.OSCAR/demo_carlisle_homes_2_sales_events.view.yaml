@@ -1,0 +1,63 @@
+# Reference this view as se_sandbox_oscar__demo_carlisle_homes_2_sales_events
+catalog: SE_SANDBOX
+schema: OSCAR
+table_name: DEMO_CARLISLE_HOMES_2_SALES_EVENTS
+
+dimensions:
+  event_id:
+    sql: '"EVENT_ID"'
+    format: ID
+
+  event_date:
+    sql: '"EVENT_DATE"'
+
+  event_type:
+    sql: '"EVENT_TYPE"'
+
+  contract_id:
+    sql: '"CONTRACT_ID"'
+    format: ID
+
+  source_system:
+    sql: '"SOURCE_SYSTEM"'
+
+  source_record_status:
+    sql: '"SOURCE_RECORD_STATUS"'
+
+  deposit_date:
+    sql: '"DEPOSIT_DATE"'
+
+  days_from_deposit:
+    sql: '"DAYS_FROM_DEPOSIT"'
+
+  display_centre_id:
+    sql: '"DISPLAY_CENTRE_ID"'
+    format: ID
+
+  lga_code:
+    sql: '"LGA_CODE"'
+
+  sales_region:
+    sql: '"SALES_REGION"'
+
+  range_name:
+    sql: '"RANGE_NAME"'
+
+  finance_status:
+    sql: '"FINANCE_STATUS"'
+
+  deposit_offer:
+    sql: '"DEPOSIT_OFFER"'
+
+  deposit_units:
+    sql: '"DEPOSIT_UNITS"'
+
+  cancellation_units:
+    sql: '"CANCELLATION_UNITS"'
+
+  contract_value_aud:
+    sql: '"CONTRACT_VALUE_AUD"'
+
+measures:
+  count:
+    aggregate_type: count

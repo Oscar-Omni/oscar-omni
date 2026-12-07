@@ -1,0 +1,27 @@
+# Reference this view as se_sandbox_oscar__demo_carlisle_homes_2_local_areas
+catalog: SE_SANDBOX
+schema: OSCAR
+table_name: DEMO_CARLISLE_HOMES_2_LOCAL_AREAS
+
+dimensions:
+  code:
+    sql: '"CODE"'
+
+  name:
+    sql: '"NAME"'
+
+  state:
+    sql: '"STATE"'
+
+  longitude:
+    sql: '"LONGITUDE"'
+
+  latitude:
+    sql: '"LATITUDE"'
+
+  sales_region:
+    sql: '"SALES_REGION"'
+
+measures:
+  count:
+    aggregate_type: count
