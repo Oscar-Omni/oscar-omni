@@ -1,0 +1,22 @@
+# Reference this view as se_sandbox_oscar__demo_carlisle_homes_display_centres
+catalog: SE_SANDBOX
+schema: OSCAR
+table_name: DEMO_CARLISLE_HOMES_DISPLAY_CENTRES
+
+dimensions:
+  display_centre_id:
+    sql: '"DISPLAY_CENTRE_ID"'
+    format: ID
+
+  display_centre_name:
+    sql: '"DISPLAY_CENTRE_NAME"'
+
+  lga_code:
+    sql: '"LGA_CODE"'
+
+  sales_region:
+    sql: '"SALES_REGION"'
+
+measures:
+  count:
+    aggregate_type: count

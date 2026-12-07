@@ -1,0 +1,72 @@
+# Reference this view as se_sandbox_oscar__demo_st_john_of_god_health_care_ward_days
+catalog: SE_SANDBOX
+schema: OSCAR
+table_name: DEMO_ST_JOHN_OF_GOD_HEALTH_CARE_WARD_DAYS
+
+dimensions:
+  ward_day_id:
+    sql: '"WARD_DAY_ID"'
+    format: ID
+
+  census_date:
+    sql: '"CENSUS_DATE"'
+
+  ward_id:
+    sql: '"WARD_ID"'
+    format: ID
+
+  campus_id:
+    sql: '"CAMPUS_ID"'
+    format: ID
+
+  region:
+    sql: '"REGION"'
+
+  state:
+    sql: '"STATE"'
+
+  lga_code:
+    sql: '"LGA_CODE"'
+
+  ward_type:
+    sql: '"WARD_TYPE"'
+
+  beds_available:
+    sql: '"BEDS_AVAILABLE"'
+
+  overnight_census:
+    sql: '"OVERNIGHT_CENSUS"'
+
+  same_day_count:
+    sql: '"SAME_DAY_COUNT"'
+
+  patient_day_count:
+    sql: '"PATIENT_DAY_COUNT"'
+
+  perm_hrs:
+    sql: '"PERM_HRS"'
+
+  pool_hrs:
+    sql: '"POOL_HRS"'
+
+  agency_hrs:
+    sql: '"AGENCY_HRS"'
+
+  nursing_hrs:
+    sql: '"NURSING_HRS"'
+
+  perm_cost_aud:
+    sql: '"PERM_COST_AUD"'
+
+  pool_cost_aud:
+    sql: '"POOL_COST_AUD"'
+
+  agency_cost_aud:
+    sql: '"AGENCY_COST_AUD"'
+
+  nursing_cost_aud:
+    sql: '"NURSING_COST_AUD"'
+
+measures:
+  count:
+    aggregate_type: count

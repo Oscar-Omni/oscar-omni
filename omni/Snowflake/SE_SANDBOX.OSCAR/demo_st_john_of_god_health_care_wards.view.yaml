@@ -1,0 +1,26 @@
+# Reference this view as se_sandbox_oscar__demo_st_john_of_god_health_care_wards
+catalog: SE_SANDBOX
+schema: OSCAR
+table_name: DEMO_ST_JOHN_OF_GOD_HEALTH_CARE_WARDS
+
+dimensions:
+  ward_id:
+    sql: '"WARD_ID"'
+    format: ID
+
+  campus_id:
+    sql: '"CAMPUS_ID"'
+    format: ID
+
+  ward_name:
+    sql: '"WARD_NAME"'
+
+  ward_type:
+    sql: '"WARD_TYPE"'
+
+  beds:
+    sql: '"BEDS"'
+
+measures:
+  count:
+    aggregate_type: count

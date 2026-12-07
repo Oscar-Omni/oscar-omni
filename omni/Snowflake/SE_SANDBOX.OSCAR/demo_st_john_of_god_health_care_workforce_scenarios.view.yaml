@@ -1,0 +1,25 @@
+# Reference this view as se_sandbox_oscar__demo_st_john_of_god_health_care_workforce_scenarios
+catalog: SE_SANDBOX
+schema: OSCAR
+table_name: DEMO_ST_JOHN_OF_GOD_HEALTH_CARE_WORKFORCE_SCENARIOS
+
+dimensions:
+  scenario_id:
+    sql: '"SCENARIO_ID"'
+    format: ID
+
+  slot_order:
+    sql: '"SLOT_ORDER"'
+
+  default_label:
+    sql: '"DEFAULT_LABEL"'
+
+  editable:
+    sql: '"EDITABLE"'
+
+  default_assumptions_json:
+    sql: '"DEFAULT_ASSUMPTIONS_JSON"'
+
+measures:
+  count:
+    aggregate_type: count

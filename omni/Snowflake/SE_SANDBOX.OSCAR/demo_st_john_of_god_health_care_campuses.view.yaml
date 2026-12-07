@@ -1,0 +1,28 @@
+# Reference this view as se_sandbox_oscar__demo_st_john_of_god_health_care_campuses
+catalog: SE_SANDBOX
+schema: OSCAR
+table_name: DEMO_ST_JOHN_OF_GOD_HEALTH_CARE_CAMPUSES
+
+dimensions:
+  campus_id:
+    sql: '"CAMPUS_ID"'
+    format: ID
+
+  campus_name:
+    sql: '"CAMPUS_NAME"'
+
+  region:
+    sql: '"REGION"'
+
+  state:
+    sql: '"STATE"'
+
+  lga_code:
+    sql: '"LGA_CODE"'
+
+  campus_size:
+    sql: '"CAMPUS_SIZE"'
+
+measures:
+  count:
+    aggregate_type: count
