@@ -1,5 +1,8 @@
 ai_chat_topics:
   [
+    -demo_carlisle_homes_2_net_sales_outlook_scenarios,
+    -demo_carlisle_homes_2_source_reconciliation,
+    -demo_st_john_of_god_health_care_workforce_scenarios,
     all_topics,
     -aged_care_operations,
     -aged_care_quality,
