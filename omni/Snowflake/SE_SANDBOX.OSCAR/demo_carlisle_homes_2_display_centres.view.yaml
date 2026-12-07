@@ -1,4 +1,8 @@
 # Reference this view as se_sandbox_oscar__demo_carlisle_homes_2_display_centres
+label: Display centres
+description: The 21 invented Carlisle display centres (synthetic names, never a
+  real display centre or estate).
+
 catalog: SE_SANDBOX
 schema: OSCAR
 table_name: DEMO_CARLISLE_HOMES_2_DISPLAY_CENTRES
@@ -6,16 +10,27 @@ table_name: DEMO_CARLISLE_HOMES_2_DISPLAY_CENTRES
 dimensions:
   display_centre_id:
     sql: '"DISPLAY_CENTRE_ID"'
+    label: Display centre ID
     format: ID
+    primary_key: true
 
   display_centre_name:
     sql: '"DISPLAY_CENTRE_NAME"'
+    label: Display centre
+    description: Invented name, LGA plus display plus a number, for example Wyndham
+      display 1.
+    synonyms: [ display, display home, sales centre ]
 
   lga_code:
     sql: '"LGA_CODE"'
+    label: Display centre LGA code
+    description: The display centre's own LGA, used for app map points; not the build site.
+    hidden: true
 
   sales_region:
     sql: '"SALES_REGION"'
+    label: Display centre region
+    hidden: true
 
 measures:
   count:

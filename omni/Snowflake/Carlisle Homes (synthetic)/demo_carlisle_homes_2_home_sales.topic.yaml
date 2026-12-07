@@ -1,0 +1,98 @@
+base_view: se_sandbox_oscar__demo_carlisle_homes_2_sales_events
+label: Home sales
+group_label: Carlisle Homes (synthetic)
+description: Governed Carlisle Homes sales across AX and D365 (synthetic). Net
+  sales, deposits, cancellations and cancellation rate by region, build area,
+  display centre, range, finance status and offer.
+
+fields:
+  [
+    all_views.*,
+    -se_sandbox_oscar__demo_carlisle_homes_2_sales_events.source_deposit_rows,
+    -se_sandbox_oscar__demo_carlisle_homes_2_sales_events.sales_region,
+    -se_sandbox_oscar__demo_carlisle_homes_2_sales_events.lga_code,
+    -se_sandbox_oscar__demo_carlisle_homes_2_sales_events.deposit_units,
+    -se_sandbox_oscar__demo_carlisle_homes_2_sales_events.cancellation_units,
+    -se_sandbox_oscar__demo_carlisle_homes_2_sales_events.contract_value_aud
+  ]
+
+joins:
+  se_sandbox_oscar__demo_carlisle_homes_2_display_centres: {}
+  se_sandbox_oscar__demo_carlisle_homes_2_local_areas: {}
+
+relationships:
+  - join_from_view: se_sandbox_oscar__demo_carlisle_homes_2_sales_events
+    join_to_view: se_sandbox_oscar__demo_carlisle_homes_2_display_centres
+    join_type: always_left
+    on_sql: ${se_sandbox_oscar__demo_carlisle_homes_2_sales_events.display_centre_id}
+      =
+      ${se_sandbox_oscar__demo_carlisle_homes_2_display_centres.display_centre_id}
+    relationship_type: many_to_one
+
+  - join_from_view: se_sandbox_oscar__demo_carlisle_homes_2_sales_events
+    join_to_view: se_sandbox_oscar__demo_carlisle_homes_2_local_areas
+    join_type: always_left
+    on_sql: ${se_sandbox_oscar__demo_carlisle_homes_2_sales_events.lga_code} =
+      ${se_sandbox_oscar__demo_carlisle_homes_2_local_areas.code}
+    relationship_type: many_to_one
+
+ai_context: |
+  Synthetic sample of Carlisle Homes sales events landed from two source systems, Microsoft AX and Dynamics 365 (D365), 1 Dec 2024 to 30 Nov 2026, money in AUD ex GST.
+  Each row is one deposit or cancellation as one source system holds it. Contracts open at the fictional 1 Jul 2026 cutover appear twice for their deposit: the AX copy is Superseded by D365.
+  Never count rows and never count contract_id or event_id. Use the governed measures, which filter to Current records and count each contract once.
+  Sales means net_sales (deposits less cancellations in the period) unless the user says gross sales or deposits, which mean gross_sales.
+  Cancellation rate means cancellation_rate: cancellations recorded in the period over deposits taken in the period. Never average rates across months, regions or display centres.
+  Sales region is the Build areas sales_region and is where the home is built. Build area (LGA) is the build site.
+  When answering by region or display centre, also give the network total for each period from a query without that breakdown, so it matches the dashboard KPIs.
+  The data ends on Monday 30 Nov 2026, so the last 13 weeks means 31 Aug to 29 Nov 2026 and the same 13 weeks last year means 1 Sep to 30 Nov 2025.
+  When asked to compare periods, use the exact dates given and name both periods.
+  The West Low deposit offer, the 12% cancellation guide and every display centre name are synthetic. Do not invent a reason for the offer.
+
+sample_queries:
+  Net sales and cancellation rate by region, spring 2026:
+    query:
+      fields:
+        [
+          se_sandbox_oscar__demo_carlisle_homes_2_local_areas.sales_region,
+          se_sandbox_oscar__demo_carlisle_homes_2_sales_events.net_sales,
+          se_sandbox_oscar__demo_carlisle_homes_2_sales_events.cancellation_rate
+        ]
+      base_view: se_sandbox_oscar__demo_carlisle_homes_2_sales_events
+      filters:
+        se_sandbox_oscar__demo_carlisle_homes_2_sales_events.event_date:
+          between_dates: [ 2026-09-01, 2026-11-30 ]
+      topic: demo_carlisle_homes_2_home_sales
+    prompt: What were net sales and the cancellation rate by sales region from 1
+      September to 30 November 2026?
+  West display centres last 13 weeks:
+    query:
+      fields:
+        [
+          se_sandbox_oscar__demo_carlisle_homes_2_display_centres.display_centre_name,
+          se_sandbox_oscar__demo_carlisle_homes_2_sales_events.gross_sales,
+          se_sandbox_oscar__demo_carlisle_homes_2_sales_events.cancellations,
+          se_sandbox_oscar__demo_carlisle_homes_2_sales_events.cancellation_rate
+        ]
+      base_view: se_sandbox_oscar__demo_carlisle_homes_2_sales_events
+      filters:
+        se_sandbox_oscar__demo_carlisle_homes_2_sales_events.event_date:
+          between_dates: [ 2026-08-31, 2026-11-29 ]
+        se_sandbox_oscar__demo_carlisle_homes_2_local_areas.sales_region:
+          is: West
+      topic: demo_carlisle_homes_2_home_sales
+    prompt: How many deposits did each West display centre take from 31 August to 29
+      November 2026, and how many cancelled?
+  Cancellations by finance status:
+    query:
+      fields:
+        [
+          se_sandbox_oscar__demo_carlisle_homes_2_sales_events.finance_status,
+          se_sandbox_oscar__demo_carlisle_homes_2_sales_events.cancellations
+        ]
+      base_view: se_sandbox_oscar__demo_carlisle_homes_2_sales_events
+      filters:
+        se_sandbox_oscar__demo_carlisle_homes_2_sales_events.event_date:
+          between_dates: [ 2026-09-01, 2026-11-30 ]
+      topic: demo_carlisle_homes_2_home_sales
+    prompt: What share of cancellations from 1 September to 30 November 2026 were
+      deposits without finance pre-approval?

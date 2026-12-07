@@ -1,4 +1,8 @@
 # Reference this view as se_sandbox_oscar__demo_carlisle_homes_2_net_sales_scenarios
+label: Net sales outlook scenarios
+description: Three fixed scenario slots for the synthetic net sales outlook app.
+  Not sales data.
+
 catalog: SE_SANDBOX
 schema: OSCAR
 table_name: DEMO_CARLISLE_HOMES_2_NET_SALES_SCENARIOS
@@ -6,19 +10,26 @@ table_name: DEMO_CARLISLE_HOMES_2_NET_SALES_SCENARIOS
 dimensions:
   scenario_id:
     sql: '"SCENARIO_ID"'
+    label: Scenario
     format: ID
+    primary_key: true
+    synonyms: [ slot, outlook plan ]
 
   slot_order:
     sql: '"SLOT_ORDER"'
+    label: Slot order
 
   default_label:
     sql: '"DEFAULT_LABEL"'
+    label: Default label
 
   editable:
     sql: '"EDITABLE"'
+    label: Editable
 
   default_assumptions_json:
     sql: '"DEFAULT_ASSUMPTIONS_JSON"'
+    label: Default assumptions (JSON)
 
 measures:
   count:

@@ -1,4 +1,10 @@
 # Reference this view as se_sandbox_oscar__demo_carlisle_homes_2_sales_events
+label: Sales events
+description: Synthetic Carlisle Homes sales events landed from AX and D365. One
+  row per deposit or cancellation per source system record; contracts migrated
+  at the fictional 1 Jul 2026 cutover appear twice for their deposit (the AX
+  copy is Superseded by D365). Use the governed measures, never row counts.
+
 catalog: SE_SANDBOX
 schema: OSCAR
 table_name: DEMO_CARLISLE_HOMES_2_SALES_EVENTS
@@ -6,58 +12,198 @@ table_name: DEMO_CARLISLE_HOMES_2_SALES_EVENTS
 dimensions:
   event_id:
     sql: '"EVENT_ID"'
+    label: Event ID
     format: ID
+    description: Source system, contract and event letter. Unique per source row,
+      not per contract.
+    primary_key: true
 
   event_date:
     sql: '"EVENT_DATE"'
+    label: Event date
+    description: Date the deposit was taken or the cancellation recorded. The
+      dashboard date.
 
   event_type:
     sql: '"EVENT_TYPE"'
+    label: Event type
+    description: Deposit or Cancellation.
 
   contract_id:
     sql: '"CONTRACT_ID"'
+    label: Contract ID
     format: ID
+    description: Golden contract number carried across AX and D365. Repeats for
+      migrated contracts, so never count it.
 
   source_system:
     sql: '"SOURCE_SYSTEM"'
+    label: Source system
+    description: AX or D365, the system the row was landed from.
+    synonyms: [ system of record, ERP, Dynamics, Dynamics 365, AX ]
 
   source_record_status:
     sql: '"SOURCE_RECORD_STATUS"'
+    label: Record status
+    description: Current, or Superseded by D365 for the AX copy of a migrated
+      contract. Every governed measure counts Current rows only.
+    synonyms: [ superseded, migrated record, duplicate ]
 
   deposit_date:
     sql: '"DEPOSIT_DATE"'
+    label: Deposit date
+    description: Deposit date of the contract, copied onto its cancellation row. Use
+      it for deposit cohorts.
+    synonyms: [ sold date, deposit cohort ]
 
   days_from_deposit:
     sql: '"DAYS_FROM_DEPOSIT"'
+    label: Days from deposit
+    description: Days between deposit and this event; 0 on deposit rows.
+    synonyms: [ days to cancel, time to cancellation, cancellation lag ]
 
   display_centre_id:
     sql: '"DISPLAY_CENTRE_ID"'
+    label: Display centre ID
     format: ID
 
   lga_code:
     sql: '"LGA_CODE"'
+    label: Build LGA code
 
   sales_region:
     sql: '"SALES_REGION"'
+    label: Sales region (row copy)
 
   range_name:
     sql: '"RANGE_NAME"'
+    label: Home range
+    description: Inspire, Affinity, EasyLiving, Home Now or Townhome. Range names
+      are Carlisle's; the mix is synthetic.
+    synonyms: [ range, product range ]
 
   finance_status:
     sql: '"FINANCE_STATUS"'
+    label: Finance status
+    description: Finance status at deposit, Pre-approved or Not pre-approved, copied
+      onto the cancellation row.
+    synonyms: [ finance approval, pre-approval, pre-approved ]
 
   deposit_offer:
     sql: '"DEPOSIT_OFFER"'
+    label: Deposit offer
+    description: Standard deposit, or the synthetic West Low deposit offer from 1
+      Aug 2026, copied onto the cancellation row.
+    synonyms: [ offer, low deposit, promotion, promo ]
 
   deposit_units:
     sql: '"DEPOSIT_UNITS"'
+    label: Deposit units
 
   cancellation_units:
     sql: '"CANCELLATION_UNITS"'
+    label: Cancellation units
 
   contract_value_aud:
     sql: '"CONTRACT_VALUE_AUD"'
+    label: Contract value (AUD)
 
 measures:
   count:
     aggregate_type: count
+
+  gross_sales:
+    sql: ${deposit_units}
+    label: Gross sales (deposits)
+    format: number_0
+    description: Homes with a deposit taken in the period, each contract once across
+      AX and D365 (Current records only).
+    aggregate_type: sum
+    filters:
+      source_record_status:
+        is: Current
+    synonyms:
+      [
+        gross sales,
+        deposits,
+        deposits taken,
+        sold,
+        sales written,
+        sales before cancellations
+      ]
+
+  cancellations:
+    sql: ${cancellation_units}
+    label: Cancellations
+    format: number_0
+    description: Contracts cancelled in the period, by cancellation date, each
+      contract once.
+    aggregate_type: sum
+    filters:
+      source_record_status:
+        is: Current
+    synonyms: [ cancels, fall overs, fallen sales, cancelled contracts ]
+
+  net_sales:
+    sql: ${deposit_units} - ${cancellation_units}
+    label: Net sales
+    format: number_0
+    description: The governed definition of a sale. Deposits taken less
+      cancellations recorded in the same period, each contract once across AX
+      and D365, never a count of rows. Sales without qualification means this
+      field.
+    aggregate_type: sum
+    filters:
+      source_record_status:
+        is: Current
+    synonyms: [ sales, net sales count, homes sold net, sales after cancellations ]
+
+  cancellation_rate:
+    sql: ${cancellations} / NULLIF(${gross_sales}, 0)
+    label: Cancellation rate
+    format: percent_1
+    description: Cancellations recorded in the period over deposits taken in the
+      period. Never average monthly or display centre rates.
+    synonyms: [ cancel rate, fall over rate ]
+
+  net_sales_value:
+    sql: ${contract_value_aud}
+    label: Net sales value
+    format: $#,##0
+    description: Contract value ex GST (AUD) of deposits taken less contract value
+      of cancellations recorded in the period, each contract once.
+    aggregate_type: sum
+    filters:
+      source_record_status:
+        is: Current
+    synonyms: [ sales value, contract value sold, dollars sold ]
+
+  deposit_value:
+    sql: ${contract_value_aud}
+    label: Deposit contract value
+    format: $#,##0
+    description: Contract value ex GST (AUD) of deposits taken, Current records
+      only. Helper for average contract value.
+    hidden: true
+    aggregate_type: sum
+    filters:
+      source_record_status:
+        is: Current
+      event_type:
+        is: Deposit
+
+  average_contract_value:
+    sql: ${deposit_value} / NULLIF(${gross_sales}, 0)
+    label: Average contract value
+    format: $#,##0
+    description: Average build contract value ex GST (AUD) of deposits taken in the period.
+    synonyms: [ average price, average build value ]
+
+  source_deposit_rows:
+    sql: ${deposit_units}
+    label: Source deposit rows
+    format: number_0
+    description: Deposit rows as landed from AX and D365, superseded copies
+      included. Data team reconciliation only; not a sales number.
+    aggregate_type: sum
+    synonyms: [ source rows, landed rows, raw deposit rows, all source rows ]

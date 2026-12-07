@@ -1,4 +1,8 @@
 # Reference this view as se_sandbox_oscar__demo_carlisle_homes_2_local_areas
+label: Build areas
+description: The 17 real Victorian LGAs (ABS 2024) where homes in this synthetic
+  sample are built, with invented sales regions.
+
 catalog: SE_SANDBOX
 schema: OSCAR
 table_name: DEMO_CARLISLE_HOMES_2_LOCAL_AREAS
@@ -6,21 +10,36 @@ table_name: DEMO_CARLISLE_HOMES_2_LOCAL_AREAS
 dimensions:
   code:
     sql: '"CODE"'
+    label: LGA code
+    description: ABS 2024 LGA code as text, for example 27260.
+    primary_key: true
 
   name:
     sql: '"NAME"'
+    label: Build area (LGA)
+    description: LGA where the home is built, for example Wyndham.
+    synonyms: [ LGA, council, local area, build area, growth area ]
 
   state:
     sql: '"STATE"'
+    label: State
 
   longitude:
     sql: '"LONGITUDE"'
+    label: Longitude
+    hidden: true
 
   latitude:
     sql: '"LATITUDE"'
+    label: Latitude
+    hidden: true
 
   sales_region:
     sql: '"SALES_REGION"'
+    label: Sales region
+    description: Invented sales region where the home is built, West, North, South
+      East, Geelong or Regional.
+    synonyms: [ region, corridor, growth corridor ]
 
 measures:
   count:

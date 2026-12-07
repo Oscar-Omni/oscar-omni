@@ -1,0 +1,11 @@
+base_view: se_sandbox_oscar__demo_carlisle_homes_2_net_sales_scenarios
+label: Net sales outlook scenarios
+group_label: Carlisle Homes (synthetic)
+description: Three fixed scenario slots behind the synthetic net sales outlook
+  app. Not sales data.
+
+joins: {}
+
+ai_context: |
+  Three fixed scenario slots (baseline, gate_offer, end_offer) for the synthetic net sales outlook app.
+  Saved values live in the input columns saved_label and saved_assumptions keyed on scenario_id. Not sales data.
