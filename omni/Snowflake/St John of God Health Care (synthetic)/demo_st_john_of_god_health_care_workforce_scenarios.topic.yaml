@@ -1,0 +1,26 @@
+base_view: se_sandbox_oscar__demo_st_john_of_god_health_care_workforce_scenarios
+label: Nursing agency plan scenarios (synthetic)
+group_label: St John of God Health Care (synthetic)
+description: Three fixed scenario slots for the synthetic Nursing agency plan app.
+
+joins: {}
+
+ai_context: "Three fixed scenario slots for the synthetic Nursing agency plan
+  app: baseline, recruit_20 and recruit_30_cap. Saved values live in the app's
+  input columns keyed on scenario_id. This is not workforce data; for nursing
+  cost and staffing use the Nursing workforce topic."
+
+sample_queries:
+  saved_scenarios:
+    query:
+      fields:
+        [
+          se_sandbox_oscar__demo_st_john_of_god_health_care_workforce_scenarios.scenario_id,
+          se_sandbox_oscar__demo_st_john_of_god_health_care_workforce_scenarios.default_label,
+          se_sandbox_oscar__demo_st_john_of_god_health_care_workforce_scenarios.editable
+        ]
+      base_view: se_sandbox_oscar__demo_st_john_of_god_health_care_workforce_scenarios
+      sorts:
+        - field: se_sandbox_oscar__demo_st_john_of_god_health_care_workforce_scenarios.slot_order
+      topic: demo_st_john_of_god_health_care_workforce_scenarios
+    prompt: Which agency plan scenarios are saved?

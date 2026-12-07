@@ -1,4 +1,8 @@
 # Reference this view as se_sandbox_oscar__demo_st_john_of_god_health_care_workforce_scenarios
+label: Agency plan scenarios
+description: Three fixed scenario slots for the synthetic Nursing agency plan
+  app. Not workforce data.
+
 catalog: SE_SANDBOX
 schema: OSCAR
 table_name: DEMO_ST_JOHN_OF_GOD_HEALTH_CARE_WORKFORCE_SCENARIOS
@@ -6,20 +10,28 @@ table_name: DEMO_ST_JOHN_OF_GOD_HEALTH_CARE_WORKFORCE_SCENARIOS
 dimensions:
   scenario_id:
     sql: '"SCENARIO_ID"'
+    label: Scenario ID
     format: ID
+    primary_key: true
+    synonyms: [ scenario, slot, plan ]
 
   slot_order:
     sql: '"SLOT_ORDER"'
+    label: Slot order
 
   default_label:
     sql: '"DEFAULT_LABEL"'
+    label: Default label
 
   editable:
     sql: '"EDITABLE"'
+    label: Editable
 
   default_assumptions_json:
     sql: '"DEFAULT_ASSUMPTIONS_JSON"'
+    label: Default assumptions (JSON)
 
 measures:
   count:
+    label: Scenarios
     aggregate_type: count

@@ -1,0 +1,126 @@
+base_view: se_sandbox_oscar__demo_st_john_of_god_health_care_ward_days
+label: Nursing workforce (synthetic)
+group_label: St John of God Health Care (synthetic)
+description: Synthetic nursing cost, staffing and activity for 19 invented
+  hospital campuses on real Australian LGAs, one row per ward per census day, 1
+  Sep 2024 to 30 Nov 2026, money in AUD.
+
+joins:
+  se_sandbox_oscar__demo_st_john_of_god_health_care_wards: {}
+  se_sandbox_oscar__demo_st_john_of_god_health_care_campuses: {}
+  se_sandbox_oscar__demo_st_john_of_god_health_care_local_areas: {}
+
+relationships:
+  - join_from_view: se_sandbox_oscar__demo_st_john_of_god_health_care_ward_days
+    join_to_view: se_sandbox_oscar__demo_st_john_of_god_health_care_wards
+    join_type: always_left
+    on_sql: ${se_sandbox_oscar__demo_st_john_of_god_health_care_ward_days.ward_id} =
+      ${se_sandbox_oscar__demo_st_john_of_god_health_care_wards.ward_id}
+    relationship_type: many_to_one
+
+  - join_from_view: se_sandbox_oscar__demo_st_john_of_god_health_care_ward_days
+    join_to_view: se_sandbox_oscar__demo_st_john_of_god_health_care_campuses
+    join_type: always_left
+    on_sql: ${se_sandbox_oscar__demo_st_john_of_god_health_care_ward_days.campus_id}
+      = ${se_sandbox_oscar__demo_st_john_of_god_health_care_campuses.campus_id}
+    relationship_type: many_to_one
+
+  - join_from_view: se_sandbox_oscar__demo_st_john_of_god_health_care_ward_days
+    join_to_view: se_sandbox_oscar__demo_st_john_of_god_health_care_local_areas
+    join_type: always_left
+    on_sql: ${se_sandbox_oscar__demo_st_john_of_god_health_care_ward_days.lga_code}
+      = ${se_sandbox_oscar__demo_st_john_of_god_health_care_local_areas.code}
+    relationship_type: many_to_one
+
+ai_context: |-
+  Synthetic sample of 19 invented hospital campuses (bird names) on real Australian LGAs, 1 Sep 2024 to 30 Nov 2026, money in AUD. One row per ward per census day. Campus names are not real hospitals and every number is invented; say once that the data is synthetic.
+
+  Cost per patient day means ward_days.nursing_cost_per_patient_day: nursing cost over patient days, where a same day patient counts as one patient day. Never divide by occupied_bed_days and never compute the ratio yourself; always select the field. NHPPD means ward_days.nursing_hours_per_patient_day. Ratios are ratios of sums; never average a daily or ward level ratio. Agency means external agency nurses (agency_hours, agency_cost); casual pool is the internal pool and is not agency. Patient days count same day patients; occupied bed days are the midnight census only.
+
+  Large campuses (Lorikeet, Magpie, Osprey, Pelican) run critical care, so they sit high on cost per patient day every month. Compare like ward types and look at change on last year, not level, before calling a campus a driver. When asked whether a change came from activity or staffing, show patient days, nursing hours and agency hours for both periods side by side.
+
+  Use ward_days.census_date for every date filter with an exclusive end: 1 July to 30 November 2026 is census_date between 2026-07-01 and 2026-12-01. The Australian financial year runs 1 Jul to 30 Jun; FY27 is 1 Jul 2026 to 30 Jun 2027 and FY27 to date ends 30 Nov 2026. Last year means the same dates a year earlier. Weeks run Monday to Sunday; the data ends on Monday 30 Nov 2026, so last week means 23 to 29 Nov 2026. When asked to compare periods, run the same query for each period, name both periods and give the change.
+
+sample_queries:
+  cppd_fy27_to_date:
+    query:
+      fields:
+        [
+          se_sandbox_oscar__demo_st_john_of_god_health_care_ward_days.nursing_cost_per_patient_day,
+          se_sandbox_oscar__demo_st_john_of_god_health_care_ward_days.patient_days,
+          se_sandbox_oscar__demo_st_john_of_god_health_care_ward_days.nursing_cost
+        ]
+      base_view: se_sandbox_oscar__demo_st_john_of_god_health_care_ward_days
+      filters:
+        se_sandbox_oscar__demo_st_john_of_god_health_care_ward_days.census_date:
+          between_dates: [ 2026-07-01, 2026-12-01 ]
+      topic: demo_st_john_of_god_health_care_nursing_workforce
+    prompt: What was nursing cost per patient day from 1 July to 30 November 2026?
+  campus_cppd_aug_nov_2026:
+    query:
+      fields:
+        [
+          se_sandbox_oscar__demo_st_john_of_god_health_care_campuses.campus_name,
+          se_sandbox_oscar__demo_st_john_of_god_health_care_campuses.region,
+          se_sandbox_oscar__demo_st_john_of_god_health_care_ward_days.nursing_cost_per_patient_day,
+          se_sandbox_oscar__demo_st_john_of_god_health_care_ward_days.patient_days,
+          se_sandbox_oscar__demo_st_john_of_god_health_care_ward_days.agency_hours
+        ]
+      base_view: se_sandbox_oscar__demo_st_john_of_god_health_care_ward_days
+      filters:
+        se_sandbox_oscar__demo_st_john_of_god_health_care_ward_days.census_date:
+          between_dates: [ 2026-08-01, 2026-12-01 ]
+      sorts:
+        - field: se_sandbox_oscar__demo_st_john_of_god_health_care_ward_days.nursing_cost_per_patient_day
+          desc: true
+      topic: demo_st_john_of_god_health_care_nursing_workforce
+    prompt: Which campuses had the highest nursing cost per patient day from 1
+      August to 30 November 2026, and what were their patient days and agency
+      hours?
+  agency_hours_by_region_aug_nov_2026:
+    query:
+      fields:
+        [
+          se_sandbox_oscar__demo_st_john_of_god_health_care_campuses.region,
+          se_sandbox_oscar__demo_st_john_of_god_health_care_ward_days.agency_hours,
+          se_sandbox_oscar__demo_st_john_of_god_health_care_ward_days.nursing_hours
+        ]
+      base_view: se_sandbox_oscar__demo_st_john_of_god_health_care_ward_days
+      filters:
+        se_sandbox_oscar__demo_st_john_of_god_health_care_ward_days.census_date:
+          between_dates: [ 2026-08-01, 2026-12-01 ]
+      topic: demo_st_john_of_god_health_care_nursing_workforce
+    prompt: How many agency hours did each region use from 1 August to 30 November
+      2026?
+  nhppd_wa_regional_by_ward_type:
+    query:
+      fields:
+        [
+          se_sandbox_oscar__demo_st_john_of_god_health_care_wards.ward_type,
+          se_sandbox_oscar__demo_st_john_of_god_health_care_ward_days.nursing_hours_per_patient_day
+        ]
+      base_view: se_sandbox_oscar__demo_st_john_of_god_health_care_ward_days
+      filters:
+        se_sandbox_oscar__demo_st_john_of_god_health_care_ward_days.census_date:
+          between_dates: [ 2026-07-01, 2026-12-01 ]
+        se_sandbox_oscar__demo_st_john_of_god_health_care_campuses.region:
+          is: WA Regional
+      topic: demo_st_john_of_god_health_care_nursing_workforce
+    prompt: What was NHPPD by ward type in WA Regional from 1 July to 30 November 2026?
+  agency_cost_by_month_by_region:
+    query:
+      fields:
+        [
+          "se_sandbox_oscar__demo_st_john_of_god_health_care_ward_days.census\
+            _date[month]",
+          se_sandbox_oscar__demo_st_john_of_god_health_care_campuses.region,
+          se_sandbox_oscar__demo_st_john_of_god_health_care_ward_days.agency_cost
+        ]
+      base_view: se_sandbox_oscar__demo_st_john_of_god_health_care_ward_days
+      filters:
+        se_sandbox_oscar__demo_st_john_of_god_health_care_ward_days.census_date:
+          between_dates: [ 2024-09-01, 2026-12-01 ]
+      sorts:
+        - field: se_sandbox_oscar__demo_st_john_of_god_health_care_ward_days.census_date[month]
+      topic: demo_st_john_of_god_health_care_nursing_workforce
+    prompt: Show agency cost by month by region from September 2024 to November 2026

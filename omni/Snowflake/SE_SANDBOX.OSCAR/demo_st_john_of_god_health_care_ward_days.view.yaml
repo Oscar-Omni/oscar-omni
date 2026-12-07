@@ -1,4 +1,9 @@
 # Reference this view as se_sandbox_oscar__demo_st_john_of_god_health_care_ward_days
+label: Ward days
+description: Synthetic nursing workforce fact, one row per ward per census day,
+  1 Sep 2024 to 30 Nov 2026, money in AUD. Invented campuses on real Australian
+  LGAs.
+
 catalog: SE_SANDBOX
 schema: OSCAR
 table_name: DEMO_ST_JOHN_OF_GOD_HEALTH_CARE_WARD_DAYS
@@ -6,67 +11,227 @@ table_name: DEMO_ST_JOHN_OF_GOD_HEALTH_CARE_WARD_DAYS
 dimensions:
   ward_day_id:
     sql: '"WARD_DAY_ID"'
+    label: Ward day ID
     format: ID
+    hidden: true
+    primary_key: true
 
   census_date:
     sql: '"CENSUS_DATE"'
+    label: Census date
+    description: Census day. The Australian financial year runs 1 Jul to 30 Jun;
+      FY27 starts 1 Jul 2026.
+    synonyms: [ date, day, month, week ]
 
   ward_id:
     sql: '"WARD_ID"'
+    label: Ward ID
     format: ID
+    hidden: true
 
   campus_id:
     sql: '"CAMPUS_ID"'
     format: ID
+    hidden: true
 
   region:
     sql: '"REGION"'
+    hidden: true
 
   state:
     sql: '"STATE"'
+    hidden: true
 
   lga_code:
     sql: '"LGA_CODE"'
+    hidden: true
 
   ward_type:
     sql: '"WARD_TYPE"'
+    hidden: true
 
   beds_available:
     sql: '"BEDS_AVAILABLE"'
+    hidden: true
 
   overnight_census:
     sql: '"OVERNIGHT_CENSUS"'
+    hidden: true
 
   same_day_count:
     sql: '"SAME_DAY_COUNT"'
+    hidden: true
 
   patient_day_count:
     sql: '"PATIENT_DAY_COUNT"'
+    hidden: true
 
   perm_hrs:
     sql: '"PERM_HRS"'
+    hidden: true
 
   pool_hrs:
     sql: '"POOL_HRS"'
+    hidden: true
 
   agency_hrs:
     sql: '"AGENCY_HRS"'
+    hidden: true
 
   nursing_hrs:
     sql: '"NURSING_HRS"'
+    hidden: true
 
   perm_cost_aud:
     sql: '"PERM_COST_AUD"'
+    hidden: true
 
   pool_cost_aud:
     sql: '"POOL_COST_AUD"'
+    hidden: true
 
   agency_cost_aud:
     sql: '"AGENCY_COST_AUD"'
+    hidden: true
 
   nursing_cost_aud:
     sql: '"NURSING_COST_AUD"'
+    hidden: true
 
 measures:
   count:
+    label: Ward days
+    hidden: true
     aggregate_type: count
+
+  patient_days:
+    sql: '"PATIENT_DAY_COUNT"'
+    label: Patient days
+    format: "#,##0"
+    description: Overnight patients at the midnight census plus same day patients,
+      each same day patient counted as one patient day.
+    aggregate_type: sum
+    synonyms: [ bed days, activity, patient day count ]
+
+  occupied_bed_days:
+    sql: '"OVERNIGHT_CENSUS"'
+    label: Occupied bed days
+    format: "#,##0"
+    description: Midnight census only; excludes same day patients. Never the
+      denominator for a governed cost ratio.
+    aggregate_type: sum
+    synonyms: [ midnight census, overnight patients ]
+
+  same_day_patients:
+    sql: '"SAME_DAY_COUNT"'
+    label: Same day patients
+    format: "#,##0"
+    description: Patients admitted and discharged the same day.
+    aggregate_type: sum
+    synonyms: [ day only, day cases ]
+
+  available_bed_days:
+    sql: '"BEDS_AVAILABLE"'
+    label: Available bed days
+    format: "#,##0"
+    description: Overnight beds open, summed over days.
+    aggregate_type: sum
+
+  occupancy_rate:
+    sql: ${occupied_bed_days} / NULLIF(${available_bed_days}, 0)
+    label: Occupancy
+    format: 0.0%
+    description: Overnight bed occupancy, midnight census over beds open.
+    synonyms: [ occupancy, bed occupancy ]
+
+  nursing_hours:
+    sql: '"NURSING_HRS"'
+    label: Nursing hours
+    format: "#,##0"
+    description: All nursing hours worked, permanent, casual pool and agency.
+    aggregate_type: sum
+    synonyms: [ hours worked ]
+
+  permanent_hours:
+    sql: '"PERM_HRS"'
+    label: Permanent hours
+    format: "#,##0"
+    description: Hours worked by permanent employed nurses.
+    aggregate_type: sum
+    synonyms: [ employed nurse hours ]
+
+  casual_pool_hours:
+    sql: '"POOL_HRS"'
+    label: Casual pool hours
+    format: "#,##0"
+    description: Hours from the internal casual pool. Not agency.
+    aggregate_type: sum
+    synonyms: [ casual pool, nursing pool, pool hours ]
+
+  agency_hours:
+    sql: '"AGENCY_HRS"'
+    label: Agency hours
+    format: "#,##0"
+    description: Hours from external agency nurses.
+    aggregate_type: sum
+    synonyms: [ agency shifts ]
+
+  nursing_cost:
+    sql: '"NURSING_COST_AUD"'
+    label: Nursing cost
+    format: $#,##0
+    description: Permanent, casual pool and agency nursing cost including on costs
+      and agency fees, AUD.
+    aggregate_type: sum
+    synonyms: [ nursing labour cost, nursing wages ]
+
+  permanent_cost:
+    sql: '"PERM_COST_AUD"'
+    label: Permanent cost
+    format: $#,##0
+    description: Permanent nursing cost including on costs, AUD.
+    aggregate_type: sum
+
+  casual_pool_cost:
+    sql: '"POOL_COST_AUD"'
+    label: Casual pool cost
+    format: $#,##0
+    description: Casual pool nursing cost including on costs, AUD.
+    aggregate_type: sum
+
+  agency_cost:
+    sql: '"AGENCY_COST_AUD"'
+    label: Agency nursing cost
+    format: $#,##0
+    description: Agency nursing invoices including fees, AUD.
+    aggregate_type: sum
+    synonyms: [ agency spend, agency cost ]
+
+  nursing_cost_per_patient_day:
+    sql: ${nursing_cost} / NULLIF(${patient_days}, 0)
+    label: Nursing cost per patient day
+    format: $#,##0
+    description: The governed definition. Nursing cost over patient days, where a
+      same day patient counts as one patient day. Never over occupied bed days.
+    synonyms: [ cost per patient day, CPPD, cost per bed day, nursing cost per bed day ]
+
+  nursing_hours_per_patient_day:
+    sql: ${nursing_hours} / NULLIF(${patient_days}, 0)
+    label: NHPPD
+    format: "0.00"
+    description: Nursing hours per patient day, all nursing hours over patient days.
+      Synthetic; not a published NHPPD category or target.
+    synonyms: [ NHPPD, nursing hours per patient day, hours per patient day ]
+
+  agency_hourly_rate:
+    sql: ${agency_cost} / NULLIF(${agency_hours}, 0)
+    label: Agency hourly rate
+    format: $#,##0.00
+    description: Average agency cost per agency hour, fees included, AUD.
+    synonyms: [ agency rate ]
+
+  permanent_hourly_rate:
+    sql: ${permanent_cost} / NULLIF(${permanent_hours}, 0)
+    label: Permanent hourly rate
+    format: $#,##0.00
+    description: Average permanent cost per hour including on costs, AUD.

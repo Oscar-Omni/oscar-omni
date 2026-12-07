@@ -1,4 +1,7 @@
 # Reference this view as se_sandbox_oscar__demo_st_john_of_god_health_care_wards
+label: Wards
+description: Synthetic wards and units, 110 across 19 invented campuses.
+
 catalog: SE_SANDBOX
 schema: OSCAR
 table_name: DEMO_ST_JOHN_OF_GOD_HEALTH_CARE_WARDS
@@ -6,21 +9,33 @@ table_name: DEMO_ST_JOHN_OF_GOD_HEALTH_CARE_WARDS
 dimensions:
   ward_id:
     sql: '"WARD_ID"'
+    label: Ward ID
     format: ID
+    primary_key: true
 
   campus_id:
     sql: '"CAMPUS_ID"'
     format: ID
+    hidden: true
 
   ward_name:
     sql: '"WARD_NAME"'
+    label: Ward
+    synonyms: [ ward, unit ]
 
   ward_type:
     sql: '"WARD_TYPE"'
+    label: Ward type
+    description: Surgical, Medical, Critical care, Maternity, Day surgery,
+      Rehabilitation or Mental health.
+    synonyms: [ specialty, unit type, service ]
 
   beds:
     sql: '"BEDS"'
+    label: Beds
+    description: Overnight beds; 0 for Day surgery.
 
 measures:
   count:
+    label: Wards
     aggregate_type: count

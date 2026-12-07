@@ -1,4 +1,8 @@
 # Reference this view as se_sandbox_oscar__demo_st_john_of_god_health_care_campuses
+label: Campuses
+description: Nineteen invented hospital campuses named after birds, on real
+  Australian LGAs. Not real hospitals.
+
 catalog: SE_SANDBOX
 schema: OSCAR
 table_name: DEMO_ST_JOHN_OF_GOD_HEALTH_CARE_CAMPUSES
@@ -6,23 +10,37 @@ table_name: DEMO_ST_JOHN_OF_GOD_HEALTH_CARE_CAMPUSES
 dimensions:
   campus_id:
     sql: '"CAMPUS_ID"'
+    label: Campus ID
     format: ID
+    primary_key: true
 
   campus_name:
     sql: '"CAMPUS_NAME"'
+    label: Campus
+    synonyms: [ campus, hospital, site ]
 
   region:
     sql: '"REGION"'
+    label: Region
+    description: Perth North, Perth South, WA Regional, Victoria or New South Wales
+      (invented regions).
 
   state:
     sql: '"STATE"'
+    label: Campus state
+    hidden: true
 
   lga_code:
     sql: '"LGA_CODE"'
+    hidden: true
 
   campus_size:
     sql: '"CAMPUS_SIZE"'
+    label: Campus size
+    description: Large campuses run critical care; Medium and Small do not.
+    synonyms: [ large campus ]
 
 measures:
   count:
+    label: Campuses
     aggregate_type: count
