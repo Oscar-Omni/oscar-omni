@@ -1,3 +1,5 @@
+hidden: true
+
 base_view: se_sandbox_oscar__demo_carlisle_homes_2_net_sales_scenarios
 label: Net sales outlook scenarios
 group_label: Carlisle Homes (synthetic)
