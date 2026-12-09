@@ -1,0 +1,48 @@
+# Reference this view as se_sandbox_oscar__demo_north_melbourne_fc_renewals
+catalog: SE_SANDBOX
+schema: OSCAR
+table_name: DEMO_NORTH_MELBOURNE_FC_RENEWALS
+
+dimensions:
+  renewal_id:
+    sql: '"RENEWAL_ID"'
+    format: ID
+
+  member_id:
+    sql: '"MEMBER_ID"'
+    format: ID
+
+  financial_year:
+    sql: '"FINANCIAL_YEAR"'
+
+  campaign_open_date:
+    sql: '"CAMPAIGN_OPEN_DATE"'
+
+  prior_tier_id:
+    sql: '"PRIOR_TIER_ID"'
+    format: ID
+
+  prior_tier_name:
+    sql: '"PRIOR_TIER_NAME"'
+
+  lga_code:
+    sql: '"LGA_CODE"'
+
+  home_region:
+    sql: '"HOME_REGION"'
+
+  prior_revenue_aud:
+    sql: '"PRIOR_REVENUE_AUD"'
+
+  renewed_flag:
+    sql: '"RENEWED_FLAG"'
+
+  renewed_by_30_nov_flag:
+    sql: '"RENEWED_BY_30_NOV_FLAG"'
+
+  renewal_week:
+    sql: '"RENEWAL_WEEK"'
+
+measures:
+  count:
+    aggregate_type: count

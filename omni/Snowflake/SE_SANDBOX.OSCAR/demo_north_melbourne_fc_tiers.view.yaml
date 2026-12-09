@@ -1,0 +1,31 @@
+# Reference this view as se_sandbox_oscar__demo_north_melbourne_fc_tiers
+catalog: SE_SANDBOX
+schema: OSCAR
+table_name: DEMO_NORTH_MELBOURNE_FC_TIERS
+
+dimensions:
+  tier_id:
+    sql: '"TIER_ID"'
+    format: ID
+
+  tier_name:
+    sql: '"TIER_NAME"'
+
+  tier_order:
+    sql: '"TIER_ORDER"'
+
+  tier_group:
+    sql: '"TIER_GROUP"'
+
+  price_2026_aud:
+    sql: '"PRICE_2026_AUD"'
+
+  price_2027_aud:
+    sql: '"PRICE_2027_AUD"'
+
+  price_change_2027_pct:
+    sql: '"PRICE_CHANGE_2027_PCT"'
+
+measures:
+  count:
+    aggregate_type: count

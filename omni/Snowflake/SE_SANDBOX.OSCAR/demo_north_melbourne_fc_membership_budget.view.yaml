@@ -1,0 +1,32 @@
+# Reference this view as se_sandbox_oscar__demo_north_melbourne_fc_membership_budget
+catalog: SE_SANDBOX
+schema: OSCAR
+table_name: DEMO_NORTH_MELBOURNE_FC_MEMBERSHIP_BUDGET
+
+dimensions:
+  budget_id:
+    sql: '"BUDGET_ID"'
+    format: ID
+
+  financial_year:
+    sql: '"FINANCIAL_YEAR"'
+
+  budget_month:
+    sql: '"BUDGET_MONTH"'
+
+  fy_month:
+    sql: '"FY_MONTH"'
+
+  tier_id:
+    sql: '"TIER_ID"'
+    format: ID
+
+  budget_revenue_aud:
+    sql: '"BUDGET_REVENUE_AUD"'
+
+  budget_active_members:
+    sql: '"BUDGET_ACTIVE_MEMBERS"'
+
+measures:
+  count:
+    aggregate_type: count

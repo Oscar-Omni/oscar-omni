@@ -1,0 +1,35 @@
+# Reference this view as se_sandbox_oscar__demo_north_melbourne_fc_members
+catalog: SE_SANDBOX
+schema: OSCAR
+table_name: DEMO_NORTH_MELBOURNE_FC_MEMBERS
+
+dimensions:
+  member_id:
+    sql: '"MEMBER_ID"'
+    format: ID
+
+  salesforce_contact_id:
+    sql: '"SALESFORCE_CONTACT_ID"'
+    format: ID
+
+  lga_code:
+    sql: '"LGA_CODE"'
+
+  home_state:
+    sql: '"HOME_STATE"'
+
+  home_region:
+    sql: '"HOME_REGION"'
+
+  tenure_years:
+    sql: '"TENURE_YEARS"'
+
+  renewal_propensity:
+    sql: '"RENEWAL_PROPENSITY"'
+
+  propensity_band:
+    sql: '"PROPENSITY_BAND"'
+
+measures:
+  count:
+    aggregate_type: count

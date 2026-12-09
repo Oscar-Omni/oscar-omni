@@ -1,0 +1,63 @@
+# Reference this view as se_sandbox_oscar__demo_north_melbourne_fc_memberships
+catalog: SE_SANDBOX
+schema: OSCAR
+table_name: DEMO_NORTH_MELBOURNE_FC_MEMBERSHIPS
+
+dimensions:
+  membership_id:
+    sql: '"MEMBERSHIP_ID"'
+    format: ID
+
+  member_id:
+    sql: '"MEMBER_ID"'
+    format: ID
+
+  financial_year:
+    sql: '"FINANCIAL_YEAR"'
+
+  fy_month:
+    sql: '"FY_MONTH"'
+
+  sale_date:
+    sql: '"SALE_DATE"'
+
+  tier_id:
+    sql: '"TIER_ID"'
+    format: ID
+
+  tier_name:
+    sql: '"TIER_NAME"'
+
+  lga_code:
+    sql: '"LGA_CODE"'
+
+  home_region:
+    sql: '"HOME_REGION"'
+
+  member_type:
+    sql: '"MEMBER_TYPE"'
+
+  comp_flag:
+    sql: '"COMP_FLAG"'
+
+  refunded_flag:
+    sql: '"REFUNDED_FLAG"'
+
+  list_price_aud:
+    sql: '"LIST_PRICE_AUD"'
+
+  paid_aud:
+    sql: '"PAID_AUD"'
+
+  refund_aud:
+    sql: '"REFUND_AUD"'
+
+  net_revenue_aud:
+    sql: '"NET_REVENUE_AUD"'
+
+  active_flag:
+    sql: '"ACTIVE_FLAG"'
+
+measures:
+  count:
+    aggregate_type: count
