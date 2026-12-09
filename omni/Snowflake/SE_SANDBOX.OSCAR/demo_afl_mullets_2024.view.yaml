@@ -1,0 +1,34 @@
+# Reference this view as se_sandbox_oscar__demo_afl_mullets_2024
+catalog: SE_SANDBOX
+schema: OSCAR
+table_name: DEMO_AFL_MULLETS_2024
+
+dimensions:
+  player_id:
+    sql: '"PLAYER_ID"'
+    format: ID
+
+  player_name:
+    sql: '"PLAYER_NAME"'
+
+  club:
+    sql: '"CLUB"'
+
+  guernsey_number:
+    sql: '"GUERNSEY_NUMBER"'
+
+  age:
+    sql: '"AGE"'
+
+  position:
+    sql: '"POSITION"'
+
+  is_mullet:
+    sql: '"IS_MULLET"'
+
+  hair_height_px:
+    sql: '"HAIR_HEIGHT_PX"'
+
+measures:
+  count:
+    aggregate_type: count
