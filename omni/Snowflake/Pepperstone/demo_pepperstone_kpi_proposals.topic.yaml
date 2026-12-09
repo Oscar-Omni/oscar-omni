@@ -1,0 +1,9 @@
+base_view: se_sandbox_oscar__demo_pepperstone_kpi_proposals
+label: Pepperstone KPI proposals (synthetic)
+group_label: Pepperstone
+description: The four fixed slots of the KPI definition workbench app. Not trading data.
+
+joins: {}
+
+ai_context: |
+  Four fixed slots for the synthetic KPI definition workbench: governed (the governed active trader definition, 1 trade and any notional) and three department proposals (dealing_engaged, growth_marketing, finance_strict) with minimum trades and minimum notional in a month. Saved values live in the app's input columns keyed on scenario_id. Not trading data.

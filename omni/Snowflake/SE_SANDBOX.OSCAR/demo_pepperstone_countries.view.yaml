@@ -1,4 +1,7 @@
 # Reference this view as se_sandbox_oscar__demo_pepperstone_countries
+label: Countries
+description: Client country of residence and the invented reporting region it belongs to.
+
 catalog: SE_SANDBOX
 schema: OSCAR
 table_name: DEMO_PEPPERSTONE_COUNTRIES
@@ -6,13 +9,24 @@ table_name: DEMO_PEPPERSTONE_COUNTRIES
 dimensions:
   country_name:
     sql: '"COUNTRY_NAME"'
+    label: Country
+    description: Client country of residence, English name as the countries map spells it.
+    primary_key: true
+    synonyms: [ market, country ]
 
   region:
     sql: '"REGION"'
+    label: Region
+    description: Reporting region (invented grouping) - Australia and New Zealand,
+      Europe, Asia, Middle East and Africa, Latin America.
+    order_by_field: region_order
+    synonyms: [ reporting region ]
 
   region_order:
     sql: '"REGION_ORDER"'
+    hidden: true
 
 measures:
   count:
+    hidden: true
     aggregate_type: count

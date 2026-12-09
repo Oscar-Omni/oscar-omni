@@ -1,0 +1,39 @@
+base_view: se_sandbox_oscar__demo_pepperstone_instrument_months
+label: Pepperstone instrument mix (synthetic)
+group_label: Pepperstone
+description: Net trading revenue, notional and revenue per million by instrument
+  class, month and region. Dealing and Finance view of the same governed book.
+
+joins:
+  se_sandbox_oscar__demo_pepperstone_countries: {}
+
+relationships:
+  - join_from_view: se_sandbox_oscar__demo_pepperstone_instrument_months
+    join_to_view: se_sandbox_oscar__demo_pepperstone_countries
+    join_type: always_left
+    on_sql: ${se_sandbox_oscar__demo_pepperstone_instrument_months.country_name} =
+      ${se_sandbox_oscar__demo_pepperstone_countries.country_name}
+    relationship_type: many_to_one
+
+ai_context: |
+  Synthetic book by instrument class: one row per month per country per instrument class, 1 Jul 2024 to 30 Nov 2026, money in AUD. Say once that the data is synthetic.
+  It carries the same governed revenue and notional as the trading topic, split by Forex, Indices, Commodities, Shares and Crypto, and ties out to it by month and country.
+  There is no client grain here: active traders and other client counts live in the trading topic.
+  Financial years run July to June and are named by the year they end; FY2026 is Jul 2025 to Jun 2026.
+
+sample_queries:
+  revenue_by_class_fy2026:
+    query:
+      fields:
+        [
+          se_sandbox_oscar__demo_pepperstone_instrument_months.instrument_class,
+          se_sandbox_oscar__demo_pepperstone_instrument_months.class_net_trading_revenue,
+          se_sandbox_oscar__demo_pepperstone_instrument_months.class_revenue_per_million_traded
+        ]
+      base_view: se_sandbox_oscar__demo_pepperstone_instrument_months
+      filters:
+        se_sandbox_oscar__demo_pepperstone_instrument_months.fiscal_year:
+          is: FY2026
+      topic: demo_pepperstone_instrument_mix
+    prompt: What was net trading revenue and revenue per million traded by
+      instrument class in FY2026?

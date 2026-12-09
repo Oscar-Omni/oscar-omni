@@ -1,4 +1,9 @@
 # Reference this view as se_sandbox_oscar__demo_pepperstone_instrument_months
+label: Instrument months
+description: Synthetic book by instrument class, one row per month per country
+  per instrument class, 1 Jul 2024 to 30 Nov 2026, AUD. Ties out to client
+  months by month and country.
+
 catalog: SE_SANDBOX
 schema: OSCAR
 table_name: DEMO_PEPPERSTONE_INSTRUMENT_MONTHS
@@ -7,34 +12,90 @@ dimensions:
   instrument_month_id:
     sql: '"INSTRUMENT_MONTH_ID"'
     format: ID
+    hidden: true
+    primary_key: true
 
   activity_month:
     sql: '"ACTIVITY_MONTH"'
+    label: Activity month
+    synonyms: [ month ]
 
   fiscal_year:
     sql: '"FISCAL_YEAR"'
+    label: Financial year
+    description: July to June financial year named by the year it ends.
+    synonyms: [ FY, financial year ]
 
   fiscal_month:
     sql: '"FISCAL_MONTH"'
+    label: Month of financial year
+    description: 1 = July to 12 = June.
 
   country_name:
     sql: '"COUNTRY_NAME"'
+    hidden: true
 
   region:
     sql: '"REGION"'
+    hidden: true
 
   instrument_class:
     sql: '"INSTRUMENT_CLASS"'
+    label: Instrument class
+    description: Forex, Indices, Commodities, Shares or Crypto.
+    synonyms: [ asset class, product, FX, indices, commodities, shares, crypto ]
 
   trade_count:
     sql: '"TRADE_COUNT"'
+    hidden: true
 
   notional_aud:
     sql: '"NOTIONAL_AUD"'
+    hidden: true
 
   net_trading_revenue_aud:
     sql: '"NET_TRADING_REVENUE_AUD"'
+    hidden: true
 
 measures:
   count:
+    hidden: true
     aggregate_type: count
+
+  class_net_trading_revenue:
+    sql: '"NET_TRADING_REVENUE_AUD"'
+    label: Net trading revenue by class
+    format: $#,##0
+    description: Net trading revenue split by instrument class, AUD. Ties out to the
+      trading topic's net trading revenue by month and country. Owner Finance
+      (synthetic).
+    aggregate_type: sum
+    synonyms:
+      [
+        revenue by instrument,
+        revenue by asset class,
+        net trading revenue by product
+      ]
+
+  class_notional_volume:
+    sql: '"NOTIONAL_AUD"'
+    label: Notional volume by class
+    format: $#,##0
+    description: Notional volume split by instrument class, AUD. Owner Dealing (synthetic).
+    aggregate_type: sum
+    synonyms: [ notional by instrument, volume by asset class ]
+
+  class_revenue_per_million_traded:
+    sql: ${class_net_trading_revenue} / NULLIF(${class_notional_volume} / 1000000,
+      0)
+    label: Revenue per million traded by class
+    format: $#,##0.00
+    description: Net trading revenue per A$1M of notional by instrument class. Owner
+      Dealing (synthetic).
+    synonyms: [ revenue per million by instrument, RPM by asset class ]
+
+  class_trades:
+    sql: '"TRADE_COUNT"'
+    label: Trades by class
+    format: "#,##0"
+    aggregate_type: sum

@@ -1,4 +1,9 @@
 # Reference this view as se_sandbox_oscar__demo_pepperstone_client_months
+label: Client months
+description: Synthetic Pepperstone style forex and CFD book. One row per client
+  per calendar month with at least one closed trade or a deposit or withdrawal,
+  1 Jul 2024 to 30 Nov 2026, money in AUD.
+
 catalog: SE_SANDBOX
 schema: OSCAR
 table_name: DEMO_PEPPERSTONE_CLIENT_MONTHS
@@ -6,69 +11,218 @@ table_name: DEMO_PEPPERSTONE_CLIENT_MONTHS
 dimensions:
   client_month_id:
     sql: '"CLIENT_MONTH_ID"'
+    label: Client month ID
     format: ID
+    hidden: true
+    primary_key: true
 
   client_id:
     sql: '"CLIENT_ID"'
+    label: Client ID
     format: ID
+    description: Synthetic client account id (C-0000001 style). Never a real account.
+    synonyms: [ account, client, account id ]
 
   activity_month:
     sql: '"ACTIVITY_MONTH"'
+    label: Activity month
+    description: First day of the calendar month the activity happened in. The
+      dashboard date.
+    synonyms: [ month, trading month ]
 
   fiscal_year:
     sql: '"FISCAL_YEAR"'
+    label: Financial year
+    description: July to June financial year named by the year it ends. FY2026 is 1
+      Jul 2025 to 30 Jun 2026; FY2027 is 1 Jul 2026 to 30 Jun 2027 (this
+      financial year).
+    synonyms: [ FY, FY26, FY27, this financial year, last financial year ]
 
   fiscal_month:
     sql: '"FISCAL_MONTH"'
+    label: Month of financial year
+    description: Month of the financial year, 1 = July to 12 = June. Financial year
+      to date (Jul to Nov) is fiscal_month 1 to 5.
+    synonyms: [ financial year to date, FY month ]
 
   country_name:
     sql: '"COUNTRY_NAME"'
+    hidden: true
 
   region:
     sql: '"REGION"'
+    hidden: true
 
   lga_code:
     sql: '"LGA_CODE"'
+    hidden: true
 
   au_state:
     sql: '"AU_STATE"'
+    hidden: true
 
   acquisition_channel:
     sql: '"ACQUISITION_CHANNEL"'
+    hidden: true
 
   trade_count:
     sql: '"TRADE_COUNT"'
+    label: Trades in month
+    format: "#,##0"
+    description: Trades the client closed in the month across every instrument
+      class; 0 in a funding only month.
 
   notional_aud:
     sql: '"NOTIONAL_AUD"'
+    label: Notional in month
+    format: $#,##0
+    description: Notional value of the client's trades in the month, AUD.
 
   net_trading_revenue_aud:
     sql: '"NET_TRADING_REVENUE_AUD"'
+    label: Revenue in month
+    format: $#,##0.00
+    description: Net trading revenue from the client in the month, AUD.
 
   active_flag:
     sql: '"ACTIVE_FLAG"'
+    hidden: true
 
   trade_band:
     sql: '"TRADE_BAND"'
+    label: Trade count band
+    description: Trades in the month as a band (1, 2, 3 to 4, 5 to 9, 10 to 19, 20
+      to 49, 50 or more); empty in a funding only month. Count trader_months by
+      band.
+    order_by_field: trade_band_min
+    synonyms: [ trades a month, one trade a month, trade band ]
 
   trade_band_min:
     sql: '"TRADE_BAND_MIN"'
+    label: Trade band minimum
+    description: Lower edge of the trade count band (1, 2, 3, 5, 10, 20, 50).
 
   notional_band_min_aud:
     sql: '"NOTIONAL_BAND_MIN_AUD"'
+    label: Notional band minimum
+    format: $#,##0
+    description: Lower edge of the month's notional band (0, 10k, 25k, 50k, 100k,
+      250k, 500k, 1M AUD).
+    synonyms: [ notional band, notional a month ]
 
   deposits_aud:
     sql: '"DEPOSITS_AUD"'
+    hidden: true
 
   withdrawals_aud:
     sql: '"WITHDRAWALS_AUD"'
+    hidden: true
 
   net_deposits_aud:
     sql: '"NET_DEPOSITS_AUD"'
+    hidden: true
 
   first_deposit_flag:
     sql: '"FIRST_DEPOSIT_FLAG"'
+    hidden: true
 
 measures:
   count:
+    hidden: true
     aggregate_type: count
+
+  net_trading_revenue:
+    sql: '"NET_TRADING_REVENUE_AUD"'
+    label: Net trading revenue
+    format: $#,##0
+    description: Governed KPI, owner Finance (synthetic). Spread, commission and
+      swap income net of rebates, AUD, by calendar month of the trade.
+    aggregate_type: sum
+    synonyms: [ trading revenue, revenue, NTR ]
+
+  active_traders:
+    sql: CASE WHEN "TRADE_COUNT" > 0 THEN "CLIENT_ID" END
+    label: Active traders
+    format: "#,##0"
+    description: Governed KPI, owner Growth Marketing (synthetic). Distinct clients
+      with at least one closed trade in the period, each counted once however
+      long the period. Never sum monthly counts.
+    aggregate_type: count_distinct
+    synonyms: [ active clients, traders, how many people traded ]
+
+  revenue_per_active_trader:
+    sql: ${net_trading_revenue} / NULLIF(${active_traders}, 0)
+    label: Revenue per active trader
+    format: $#,##0
+    description: Governed KPI, owner Finance (synthetic). Net trading revenue over
+      active traders for the same period.
+    synonyms: [ revenue per trader, ARPU, revenue per active client ]
+
+  trader_months:
+    sql: '"ACTIVE_FLAG"'
+    label: Trader months
+    format: "#,##0"
+    description: Each client counted once for each month they traded. Adds across
+      months and bands; equals active traders for a single month. Use for trade
+      bands and monthly basis comparisons, never as a client count for a multi
+      month period.
+    aggregate_type: sum
+    synonyms: [ monthly traders ]
+
+  trades:
+    sql: '"TRADE_COUNT"'
+    label: Trades
+    format: "#,##0"
+    description: Closed trades. Owner Dealing (synthetic).
+    aggregate_type: sum
+    synonyms: [ tickets, deal count ]
+
+  notional_volume:
+    sql: '"NOTIONAL_AUD"'
+    label: Notional volume
+    format: $#,##0
+    description: Governed KPI, owner Dealing (synthetic). Notional value of closed
+      trades, AUD.
+    aggregate_type: sum
+    synonyms: [ notional, volume, turnover traded ]
+
+  revenue_per_million_traded:
+    sql: ${net_trading_revenue} / NULLIF(${notional_volume} / 1000000, 0)
+    label: Revenue per million traded
+    format: $#,##0.00
+    description: Governed KPI, owner Dealing (synthetic). Net trading revenue per
+      A$1M of notional.
+    synonyms: [ revenue per million, RPM, yield per million ]
+
+  new_funded_accounts:
+    sql: '"FIRST_DEPOSIT_FLAG"'
+    label: New funded accounts
+    format: "#,##0"
+    description: Governed KPI, owner Growth Marketing (synthetic). Clients whose
+      first ever deposit landed in the period.
+    aggregate_type: sum
+    synonyms: [ NFAs, new clients, first time depositors, FTDs ]
+
+  deposits:
+    sql: '"DEPOSITS_AUD"'
+    label: Deposits
+    format: $#,##0
+    description: Deposits received, AUD. Owner Finance (synthetic).
+    aggregate_type: sum
+    synonyms: [ money in ]
+
+  withdrawals:
+    sql: '"WITHDRAWALS_AUD"'
+    label: Withdrawals
+    format: $#,##0
+    description: Withdrawals paid, AUD. Owner Finance (synthetic).
+    aggregate_type: sum
+    synonyms: [ money out ]
+
+  net_deposits:
+    sql: '"NET_DEPOSITS_AUD"'
+    label: Net deposits
+    format: $#,##0
+    description: Governed KPI, owner Finance (synthetic). Deposits minus withdrawals, AUD.
+    aggregate_type: sum
+    synonyms: [ net funding, net flows, net new money ]

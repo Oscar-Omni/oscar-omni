@@ -1,4 +1,8 @@
 # Reference this view as se_sandbox_oscar__demo_pepperstone_clients
+label: Clients
+description: One row per synthetic funded client account. No real client names
+  or account numbers.
+
 catalog: SE_SANDBOX
 schema: OSCAR
 table_name: DEMO_PEPPERSTONE_CLIENTS
@@ -6,23 +10,41 @@ table_name: DEMO_PEPPERSTONE_CLIENTS
 dimensions:
   client_id:
     sql: '"CLIENT_ID"'
+    label: Client ID
     format: ID
+    hidden: true
+    primary_key: true
 
   country_name:
     sql: '"COUNTRY_NAME"'
+    hidden: true
 
   lga_code:
     sql: '"LGA_CODE"'
+    hidden: true
 
   acquisition_channel:
     sql: '"ACQUISITION_CHANNEL"'
+    label: Acquisition channel
+    description: Direct, Introducing broker, Affiliate or Trade Starter campaign.
+      Trade Starter campaign is an invented Latin America acquisition campaign,
+      1 Jul to 31 Oct 2026.
+    synonyms: [ channel, source, campaign, Trade Starter ]
 
   client_segment:
     sql: '"CLIENT_SEGMENT"'
+    label: Client segment
+    description: Retail or Professional.
+    synonyms: [ segment, retail or professional, client type ]
 
   first_funded_month:
     sql: '"FIRST_FUNDED_MONTH"'
+    label: First funded month
+    description: Month of the client's first deposit; before Jul 2024 for clients
+      funded before the data window.
+    synonyms: [ cohort, when they joined ]
 
 measures:
   count:
+    hidden: true
     aggregate_type: count

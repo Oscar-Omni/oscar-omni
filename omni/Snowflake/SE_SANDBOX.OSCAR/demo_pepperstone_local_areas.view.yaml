@@ -1,4 +1,8 @@
 # Reference this view as se_sandbox_oscar__demo_pepperstone_local_areas
+label: Australian LGAs
+description: ABS 2024 local government areas. Australian clients carry their
+  home LGA; real geography, invented performance.
+
 catalog: SE_SANDBOX
 schema: OSCAR
 table_name: DEMO_PEPPERSTONE_LOCAL_AREAS
@@ -6,19 +10,30 @@ table_name: DEMO_PEPPERSTONE_LOCAL_AREAS
 dimensions:
   code:
     sql: '"CODE"'
+    label: LGA code
+    description: ABS 2024 LGA code as text.
+    primary_key: true
 
   name:
     sql: '"NAME"'
+    label: LGA
+    description: Local government area name.
+    synonyms: [ council area, local area, LGA ]
 
   state:
     sql: '"STATE"'
+    label: Australian state
+    description: State or territory of the LGA.
 
   longitude:
     sql: '"LONGITUDE"'
+    label: Longitude
 
   latitude:
     sql: '"LATITUDE"'
+    label: Latitude
 
 measures:
   count:
+    hidden: true
     aggregate_type: count

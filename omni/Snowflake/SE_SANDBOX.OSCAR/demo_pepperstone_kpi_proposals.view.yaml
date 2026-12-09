@@ -1,4 +1,8 @@
 # Reference this view as se_sandbox_oscar__demo_pepperstone_kpi_proposals
+label: KPI proposals
+description: Four fixed slots for the synthetic KPI definition workbench app -
+  the governed active trader definition and three department proposals.
+
 catalog: SE_SANDBOX
 schema: OSCAR
 table_name: DEMO_PEPPERSTONE_KPI_PROPOSALS
@@ -6,26 +10,37 @@ table_name: DEMO_PEPPERSTONE_KPI_PROPOSALS
 dimensions:
   scenario_id:
     sql: '"SCENARIO_ID"'
+    label: Proposal slot
     format: ID
+    primary_key: true
+    synonyms: [ proposal, slot, scenario ]
 
   slot_order:
     sql: '"SLOT_ORDER"'
+    label: Slot order
 
   department:
     sql: '"DEPARTMENT"'
+    label: Department
 
   default_label:
     sql: '"DEFAULT_LABEL"'
+    label: Default label
 
   editable:
     sql: '"EDITABLE"'
+    label: Editable
 
   default_min_trades:
     sql: '"DEFAULT_MIN_TRADES"'
+    label: Default minimum trades
 
   default_min_notional_aud:
     sql: '"DEFAULT_MIN_NOTIONAL_AUD"'
+    label: Default minimum notional
+    format: $#,##0
 
 measures:
   count:
+    hidden: true
     aggregate_type: count
