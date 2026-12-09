@@ -1,0 +1,43 @@
+# Reference this view as se_sandbox_oscar__demo_afl_hair_roster
+catalog: SE_SANDBOX
+schema: OSCAR
+table_name: DEMO_AFL_HAIR_ROSTER
+
+dimensions:
+  player_id:
+    sql: '"PLAYER_ID"'
+    format: ID
+
+  player_name:
+    sql: '"PLAYER_NAME"'
+
+  club:
+    sql: '"CLUB"'
+
+  guernsey_number:
+    sql: '"GUERNSEY_NUMBER"'
+
+  age:
+    sql: '"AGE"'
+
+  draft_year:
+    sql: '"DRAFT_YEAR"'
+
+  position:
+    sql: '"POSITION"'
+
+  hair_style:
+    sql: '"HAIR_STYLE"'
+
+  is_mullet:
+    sql: '"IS_MULLET"'
+
+  mullet_length_cm:
+    sql: '"MULLET_LENGTH_CM"'
+
+  home_state:
+    sql: '"HOME_STATE"'
+
+measures:
+  count:
+    aggregate_type: count
