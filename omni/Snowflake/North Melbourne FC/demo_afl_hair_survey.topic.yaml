@@ -1,0 +1,29 @@
+base_view: se_sandbox_oscar__demo_afl_hair_roster
+label: AFL hair survey (synthetic)
+group_label: North Melbourne FC
+description: Every player on a 2026 AFL list and their haircut, for the mullet
+  count story app. Synthetic players.
+
+joins: {}
+
+ai_context: Synthetic survey of every 2026 AFL list player's haircut, one row
+  per player, built for the North Melbourne FC demo. Club names are real; every
+  player, number and haircut is made up, so say "synthetic" when quoting
+  numbers. A mullet is is_mullet true; mullet share is mullets over players.
+  "North" or "the Roos" means North Melbourne.
+
+sample_queries:
+  Mullets by club:
+    query:
+      fields:
+        [
+          se_sandbox_oscar__demo_afl_hair_roster.club,
+          se_sandbox_oscar__demo_afl_hair_roster.mullets
+        ]
+      base_view: se_sandbox_oscar__demo_afl_hair_roster
+      limit: 18
+      sorts:
+        - field: se_sandbox_oscar__demo_afl_hair_roster.mullets
+          desc: true
+      topic: demo_afl_hair_survey
+    prompt: Which club has the most mullets?

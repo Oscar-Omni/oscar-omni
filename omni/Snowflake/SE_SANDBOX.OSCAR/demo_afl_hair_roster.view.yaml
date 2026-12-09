@@ -1,4 +1,9 @@
 # Reference this view as se_sandbox_oscar__demo_afl_hair_roster
+label: AFL hair survey (synthetic)
+description: One row per player on a 2026 AFL list with their haircut. Synthetic
+  players for the North Melbourne FC demo; club names are real, every player and
+  haircut is made up.
+
 catalog: SE_SANDBOX
 schema: OSCAR
 table_name: DEMO_AFL_HAIR_ROSTER
@@ -6,38 +11,84 @@ table_name: DEMO_AFL_HAIR_ROSTER
 dimensions:
   player_id:
     sql: '"PLAYER_ID"'
+    label: Player ID
     format: ID
+    primary_key: true
 
   player_name:
     sql: '"PLAYER_NAME"'
+    label: Player
+    synonyms: [ name, footballer ]
 
   club:
     sql: '"CLUB"'
+    label: Club
+    synonyms: [ team, side ]
 
   guernsey_number:
     sql: '"GUERNSEY_NUMBER"'
+    label: Guernsey number
+    format: ID
+    synonyms: [ jumper number, number ]
 
   age:
     sql: '"AGE"'
+    label: Age
 
   draft_year:
     sql: '"DRAFT_YEAR"'
+    label: Draft year
+    format: ID
 
   position:
     sql: '"POSITION"'
+    label: Position
 
   hair_style:
     sql: '"HAIR_STYLE"'
+    label: Hair style
+    synonyms: [ haircut, hairstyle, hair ]
 
   is_mullet:
     sql: '"IS_MULLET"'
+    label: Has a mullet
+    synonyms: [ mullet, party at the back ]
 
   mullet_length_cm:
     sql: '"MULLET_LENGTH_CM"'
+    label: Mullet length (cm)
+    description: Length of the back section, measured from the collar. Empty for
+      anyone without a mullet.
 
   home_state:
     sql: '"HOME_STATE"'
+    label: Home state
+    description: Where the player grew up; Ireland and NZ for players recruited from
+      overseas.
 
 measures:
+  players:
+    label: Players
+    aggregate_type: count
+
+  mullets:
+    label: Mullets
+    aggregate_type: count
+    filters:
+      is_mullet:
+        is: true
+
+  mullet_share:
+    sql: ${mullets} / NULLIF(${players}, 0)
+    label: Mullet share
+    format: PERCENT_1
+    description: Mullets as a share of players on the list.
+
+  median_age:
+    sql: ${age}
+    label: Median age
+    format: NUMBER_1
+    aggregate_type: median
+
   count:
     aggregate_type: count
