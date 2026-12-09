@@ -1,4 +1,9 @@
 # Reference this view as se_sandbox_oscar__demo_afl_mullets_2024
+label: AFL mullet count 2024
+description: Every player on an AFL list at Round 8 2024 with ABC News' mullet
+  call. Mullet call and hair height from ABC News' May 2024 survey; age and
+  position from Footywire's 2024 lists.
+
 catalog: SE_SANDBOX
 schema: OSCAR
 table_name: DEMO_AFL_MULLETS_2024
@@ -6,29 +11,70 @@ table_name: DEMO_AFL_MULLETS_2024
 dimensions:
   player_id:
     sql: '"PLAYER_ID"'
+    label: Player ID
     format: ID
+    primary_key: true
 
   player_name:
     sql: '"PLAYER_NAME"'
+    label: Player
+    synonyms: [ name, footballer ]
 
   club:
     sql: '"CLUB"'
+    label: Club
+    synonyms: [ team, side ]
 
   guernsey_number:
     sql: '"GUERNSEY_NUMBER"'
+    label: Guernsey number
+    format: ID
+    synonyms: [ jumper number, number ]
 
   age:
     sql: '"AGE"'
+    label: Age
+    description: Age at 3 May 2024, the round the ABC counted.
 
   position:
     sql: '"POSITION"'
+    label: Position
 
   is_mullet:
     sql: '"IS_MULLET"'
+    label: Has a mullet
+    description: ABC News' call from the club headshot.
+    synonyms: [ mullet, party at the back ]
 
   hair_height_px:
     sql: '"HAIR_HEIGHT_PX"'
+    label: Hair height (px)
+    description: Height of the hair cut out of the club headshot, in pixels. ABC
+      News' length measure; it misses hair tied back.
 
 measures:
+  players:
+    label: Players
+    aggregate_type: count
+
+  mullets:
+    label: Mullets
+    aggregate_type: count
+    filters:
+      is_mullet:
+        is: true
+
+  mullet_share:
+    sql: ${mullets} / NULLIF(${players}, 0)
+    label: Mullet share
+    format: PERCENT_1
+    description: Mullets as a share of players on the list.
+
+  median_age:
+    sql: ${age}
+    label: Median age
+    format: NUMBER_1
+    aggregate_type: median
+
   count:
     aggregate_type: count

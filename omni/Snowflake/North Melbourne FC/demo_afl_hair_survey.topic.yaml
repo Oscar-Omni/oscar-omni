@@ -1,29 +1,30 @@
-base_view: se_sandbox_oscar__demo_afl_hair_roster
-label: AFL hair survey (synthetic)
+base_view: se_sandbox_oscar__demo_afl_mullets_2024
+label: AFL mullet count 2024
 group_label: North Melbourne FC
-description: Every player on a 2026 AFL list and their haircut, for the mullet
-  count story app. Synthetic players.
+description: Every player on an AFL list in May 2024 and whether they had a
+  mullet, from ABC News' survey. Used by the mullet story app.
 
 joins: {}
 
-ai_context: Synthetic survey of every 2026 AFL list player's haircut, one row
-  per player, built for the North Melbourne FC demo. Club names are real; every
-  player, number and haircut is made up, so say "synthetic" when quoting
-  numbers. A mullet is is_mullet true; mullet share is mullets over players.
-  "North" or "the Roos" means North Melbourne.
+ai_context: Real AFL players at Round 8 2024 (788 players, 18 clubs) with ABC
+  News' May 2024 mullet call, judged from club headshots. Ages are at 3 May 2024
+  and positions come from Footywire's 2024 lists. A mullet is is_mullet true;
+  mullet share is mullets over players. "North" or "the Roos" means North
+  Melbourne. Hair height is pixels in the headshot, not centimetres. Credit ABC
+  News when quoting mullet numbers.
 
 sample_queries:
   Mullets by club:
     query:
       fields:
         [
-          se_sandbox_oscar__demo_afl_hair_roster.club,
-          se_sandbox_oscar__demo_afl_hair_roster.mullets
+          se_sandbox_oscar__demo_afl_mullets_2024.club,
+          se_sandbox_oscar__demo_afl_mullets_2024.mullets
         ]
-      base_view: se_sandbox_oscar__demo_afl_hair_roster
+      base_view: se_sandbox_oscar__demo_afl_mullets_2024
       limit: 18
       sorts:
-        - field: se_sandbox_oscar__demo_afl_hair_roster.mullets
+        - field: se_sandbox_oscar__demo_afl_mullets_2024.mullets
           desc: true
       topic: demo_afl_hair_survey
     prompt: Which club has the most mullets?
