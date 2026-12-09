@@ -1,0 +1,18 @@
+# Reference this view as se_sandbox_oscar__demo_pepperstone_countries
+catalog: SE_SANDBOX
+schema: OSCAR
+table_name: DEMO_PEPPERSTONE_COUNTRIES
+
+dimensions:
+  country_name:
+    sql: '"COUNTRY_NAME"'
+
+  region:
+    sql: '"REGION"'
+
+  region_order:
+    sql: '"REGION_ORDER"'
+
+measures:
+  count:
+    aggregate_type: count

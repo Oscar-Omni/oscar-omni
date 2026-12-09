@@ -1,0 +1,24 @@
+# Reference this view as se_sandbox_oscar__demo_pepperstone_local_areas
+catalog: SE_SANDBOX
+schema: OSCAR
+table_name: DEMO_PEPPERSTONE_LOCAL_AREAS
+
+dimensions:
+  code:
+    sql: '"CODE"'
+
+  name:
+    sql: '"NAME"'
+
+  state:
+    sql: '"STATE"'
+
+  longitude:
+    sql: '"LONGITUDE"'
+
+  latitude:
+    sql: '"LATITUDE"'
+
+measures:
+  count:
+    aggregate_type: count

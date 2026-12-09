@@ -1,0 +1,31 @@
+# Reference this view as se_sandbox_oscar__demo_pepperstone_kpi_proposals
+catalog: SE_SANDBOX
+schema: OSCAR
+table_name: DEMO_PEPPERSTONE_KPI_PROPOSALS
+
+dimensions:
+  scenario_id:
+    sql: '"SCENARIO_ID"'
+    format: ID
+
+  slot_order:
+    sql: '"SLOT_ORDER"'
+
+  department:
+    sql: '"DEPARTMENT"'
+
+  default_label:
+    sql: '"DEFAULT_LABEL"'
+
+  editable:
+    sql: '"EDITABLE"'
+
+  default_min_trades:
+    sql: '"DEFAULT_MIN_TRADES"'
+
+  default_min_notional_aud:
+    sql: '"DEFAULT_MIN_NOTIONAL_AUD"'
+
+measures:
+  count:
+    aggregate_type: count

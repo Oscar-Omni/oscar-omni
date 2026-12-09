@@ -1,0 +1,28 @@
+# Reference this view as se_sandbox_oscar__demo_pepperstone_clients
+catalog: SE_SANDBOX
+schema: OSCAR
+table_name: DEMO_PEPPERSTONE_CLIENTS
+
+dimensions:
+  client_id:
+    sql: '"CLIENT_ID"'
+    format: ID
+
+  country_name:
+    sql: '"COUNTRY_NAME"'
+
+  lga_code:
+    sql: '"LGA_CODE"'
+
+  acquisition_channel:
+    sql: '"ACQUISITION_CHANNEL"'
+
+  client_segment:
+    sql: '"CLIENT_SEGMENT"'
+
+  first_funded_month:
+    sql: '"FIRST_FUNDED_MONTH"'
+
+measures:
+  count:
+    aggregate_type: count
