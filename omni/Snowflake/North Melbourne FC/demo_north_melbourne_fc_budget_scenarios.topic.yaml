@@ -1,0 +1,10 @@
+base_view: se_sandbox_oscar__demo_north_melbourne_fc_budget_scenarios
+label: North Melbourne budget scenarios (synthetic)
+group_label: North Melbourne FC
+description: Three fixed scenario slots for the FY2027 membership budget planner
+  app. Not membership data.
+
+joins: {}
+
+ai_context: |
+  Three fixed scenario slots for the synthetic FY2027 membership budget planner app. Saved values live in the input columns saved_label and saved_assumptions keyed on scenario_id. Not membership data.

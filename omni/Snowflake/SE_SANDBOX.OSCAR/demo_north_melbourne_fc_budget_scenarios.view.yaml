@@ -1,4 +1,8 @@
 # Reference this view as se_sandbox_oscar__demo_north_melbourne_fc_budget_scenarios
+label: Budget scenarios
+description: Three fixed scenario slots for the synthetic FY2027 membership
+  budget planner app.
+
 catalog: SE_SANDBOX
 schema: OSCAR
 table_name: DEMO_NORTH_MELBOURNE_FC_BUDGET_SCENARIOS
@@ -6,20 +10,29 @@ table_name: DEMO_NORTH_MELBOURNE_FC_BUDGET_SCENARIOS
 dimensions:
   scenario_id:
     sql: '"SCENARIO_ID"'
+    label: Scenario
     format: ID
+    primary_key: true
+    synonyms: [ slot, plan ]
 
   slot_order:
     sql: '"SLOT_ORDER"'
+    label: Slot order
+    format: "0"
 
   default_label:
     sql: '"DEFAULT_LABEL"'
+    label: Default label
 
   editable:
     sql: '"EDITABLE"'
+    label: Editable
 
   default_assumptions_json:
     sql: '"DEFAULT_ASSUMPTIONS_JSON"'
+    label: Default assumptions
 
 measures:
   count:
+    label: Slots
     aggregate_type: count

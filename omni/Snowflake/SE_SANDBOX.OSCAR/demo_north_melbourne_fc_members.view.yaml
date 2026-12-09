@@ -1,4 +1,8 @@
 # Reference this view as se_sandbox_oscar__demo_north_melbourne_fc_members
+label: Members
+description: Synthetic North Melbourne FC members. Names are never stored;
+  Salesforce ids are synthetic.
+
 catalog: SE_SANDBOX
 schema: OSCAR
 table_name: DEMO_NORTH_MELBOURNE_FC_MEMBERS
@@ -6,30 +10,69 @@ table_name: DEMO_NORTH_MELBOURNE_FC_MEMBERS
 dimensions:
   member_id:
     sql: '"MEMBER_ID"'
+    label: Member ID
     format: ID
+    primary_key: true
 
   salesforce_contact_id:
     sql: '"SALESFORCE_CONTACT_ID"'
+    label: Salesforce Contact Id
     format: ID
+    description: Synthetic 18 character id standing in for the member's Salesforce
+      Contact Id.
+    synonyms: [ Salesforce id, contact id ]
 
   lga_code:
     sql: '"LGA_CODE"'
+    hidden: true
 
   home_state:
     sql: '"HOME_STATE"'
+    label: Home state
+    synonyms: [ state, interstate state ]
 
   home_region:
     sql: '"HOME_REGION"'
+    label: Home region
+    description: Groups of Victorian LGAs (Inner north and west, Northern growth
+      corridor, Western growth corridor, East and south, Regional Victoria) plus
+      Interstate for members outside Victoria.
+    synonyms: [ catchment, growth corridor, interstate, region ]
 
   tenure_years:
     sql: '"TENURE_YEARS"'
+    label: Tenure (seasons)
+    format: "0"
+    description: Consecutive seasons with an active membership up to FY2026; 0 for
+      members new in FY2027.
+    synonyms: [ tenure, years as a member, loyalty ]
 
   renewal_propensity:
     sql: '"RENEWAL_PROPENSITY"'
+    label: Renewal propensity
+    format: "0.00"
+    description: Synthetic stand in for the club's renewal propensity model, the
+      chance the member renews for 2027, scored 30 Nov 2026. Set only for
+      members due for FY2027 who have not renewed yet.
+    synonyms: [ propensity, churn score, renewal score, lead score, likelihood to renew ]
 
   propensity_band:
     sql: '"PROPENSITY_BAND"'
+    label: Propensity band
+    description: At risk (under 0.45), Unsure (0.45 to under 0.70) or Likely (0.70
+      and over).
+    synonyms: [ at risk, likely, unsure ]
 
 measures:
   count:
+    hidden: true
     aggregate_type: count
+
+  avg_renewal_propensity:
+    sql: '"RENEWAL_PROPENSITY"'
+    label: Average renewal propensity
+    format: "0.00"
+    description: Average renewal propensity over members still to renew for FY2027
+      (null for everyone else).
+    aggregate_type: average
+    synonyms: [ average propensity ]

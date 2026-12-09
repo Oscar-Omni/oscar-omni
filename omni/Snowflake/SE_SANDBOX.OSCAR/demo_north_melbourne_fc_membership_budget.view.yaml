@@ -1,4 +1,8 @@
 # Reference this view as se_sandbox_oscar__demo_north_melbourne_fc_membership_budget
+label: Membership budget
+description: Synthetic FY2027 membership budget, one row per tier per month, on
+  the governed revenue definition (ex GST, net of refunds).
+
 catalog: SE_SANDBOX
 schema: OSCAR
 table_name: DEMO_NORTH_MELBOURNE_FC_MEMBERSHIP_BUDGET
@@ -7,26 +11,51 @@ dimensions:
   budget_id:
     sql: '"BUDGET_ID"'
     format: ID
+    hidden: true
+    primary_key: true
 
   financial_year:
     sql: '"FINANCIAL_YEAR"'
+    label: Financial year
 
   budget_month:
     sql: '"BUDGET_MONTH"'
+    label: Budget month
 
   fy_month:
     sql: '"FY_MONTH"'
+    label: Month of financial year
+    format: "0"
+    description: 1 = November to 12 = October.
 
   tier_id:
     sql: '"TIER_ID"'
     format: ID
+    hidden: true
 
   budget_revenue_aud:
     sql: '"BUDGET_REVENUE_AUD"'
+    hidden: true
 
   budget_active_members:
     sql: '"BUDGET_ACTIVE_MEMBERS"'
+    hidden: true
 
 measures:
   count:
     aggregate_type: count
+
+  budget_revenue:
+    sql: '"BUDGET_REVENUE_AUD"'
+    label: Budget revenue
+    format: $#,##0
+    description: FY2027 membership revenue budget, ex GST, net of refunds. Synthetic.
+    aggregate_type: sum
+    synonyms: [ budget, membership budget, budgeted revenue, target ]
+
+  budget_members:
+    sql: '"BUDGET_ACTIVE_MEMBERS"'
+    label: Budgeted members
+    format: "#,##0"
+    description: FY2027 budgeted active members signed. Synthetic.
+    aggregate_type: sum

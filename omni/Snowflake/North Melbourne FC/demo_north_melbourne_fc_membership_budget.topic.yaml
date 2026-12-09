@@ -1,0 +1,30 @@
+base_view: se_sandbox_oscar__demo_north_melbourne_fc_membership_budget
+label: North Melbourne membership budget (synthetic)
+group_label: North Melbourne FC
+description: Synthetic FY2027 membership budget by tier and month.
+
+joins:
+  se_sandbox_oscar__demo_north_melbourne_fc_tiers: {}
+
+relationships:
+  - join_from_view: se_sandbox_oscar__demo_north_melbourne_fc_membership_budget
+    join_to_view: se_sandbox_oscar__demo_north_melbourne_fc_tiers
+    join_type: always_left
+    on_sql: ${se_sandbox_oscar__demo_north_melbourne_fc_membership_budget.tier_id} =
+      ${se_sandbox_oscar__demo_north_melbourne_fc_tiers.tier_id}
+    relationship_type: many_to_one
+
+ai_context: |
+  Synthetic FY2027 membership budget for North Melbourne FC, one row per tier per month, 1 Nov 2026 to 31 Oct 2027, on the governed revenue definition (ex GST, net of refunds). The budget assumes each tier renews at its FY2026 final renewal rate at 2027 list prices, with new and returning members up 3%. fy_month 1 is November. Say once that the data is synthetic.
+
+sample_queries:
+  budget_by_tier:
+    query:
+      fields:
+        [
+          se_sandbox_oscar__demo_north_melbourne_fc_tiers.tier_name,
+          se_sandbox_oscar__demo_north_melbourne_fc_membership_budget.budget_revenue
+        ]
+      base_view: se_sandbox_oscar__demo_north_melbourne_fc_membership_budget
+      topic: demo_north_melbourne_fc_membership_budget
+    prompt: What is the FY2027 membership revenue budget by tier?

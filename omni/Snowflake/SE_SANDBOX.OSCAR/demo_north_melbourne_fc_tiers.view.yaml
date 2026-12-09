@@ -1,4 +1,8 @@
 # Reference this view as se_sandbox_oscar__demo_north_melbourne_fc_tiers
+label: Tiers
+description: Six synthetic North Melbourne FC membership tiers with invented
+  2026 and 2027 list prices.
+
 catalog: SE_SANDBOX
 schema: OSCAR
 table_name: DEMO_NORTH_MELBOURNE_FC_TIERS
@@ -6,25 +10,44 @@ table_name: DEMO_NORTH_MELBOURNE_FC_TIERS
 dimensions:
   tier_id:
     sql: '"TIER_ID"'
+    label: Tier ID
     format: ID
+    primary_key: true
 
   tier_name:
     sql: '"TIER_NAME"'
+    label: Tier
+    order_by_field: tier_order
+    synonyms: [ membership type, product, package ]
 
   tier_order:
     sql: '"TIER_ORDER"'
+    label: Tier order
+    format: "0"
+    hidden: true
 
   tier_group:
     sql: '"TIER_GROUP"'
+    label: Tier group
+    synonyms: [ ticketed or non ticketed ]
 
   price_2026_aud:
     sql: '"PRICE_2026_AUD"'
+    label: 2026 price
+    format: $#,##0
+    description: Adult list price of a 2026 membership, incl GST, synthetic.
 
   price_2027_aud:
     sql: '"PRICE_2027_AUD"'
+    label: 2027 price
+    format: $#,##0
+    description: Adult list price of a 2027 membership, incl GST, synthetic.
 
   price_change_2027_pct:
     sql: '"PRICE_CHANGE_2027_PCT"'
+    label: 2027 price change
+    format: PERCENT_1
+    synonyms: [ price rise, price change ]
 
 measures:
   count:

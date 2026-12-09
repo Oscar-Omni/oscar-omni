@@ -1,0 +1,81 @@
+base_view: se_sandbox_oscar__demo_north_melbourne_fc_renewals
+label: North Melbourne renewals (synthetic)
+group_label: North Melbourne FC
+description: Renewal campaigns by tier, home region and LGA, with each member's
+  synthetic renewal propensity and Salesforce Contact Id.
+
+joins:
+  se_sandbox_oscar__demo_north_melbourne_fc_members: {}
+  se_sandbox_oscar__demo_north_melbourne_fc_tiers: {}
+  se_sandbox_oscar__demo_north_melbourne_fc_local_areas: {}
+
+relationships:
+  - join_from_view: se_sandbox_oscar__demo_north_melbourne_fc_renewals
+    join_to_view: se_sandbox_oscar__demo_north_melbourne_fc_members
+    join_type: always_left
+    on_sql: ${se_sandbox_oscar__demo_north_melbourne_fc_renewals.member_id} =
+      ${se_sandbox_oscar__demo_north_melbourne_fc_members.member_id}
+    relationship_type: many_to_one
+
+  - join_from_view: se_sandbox_oscar__demo_north_melbourne_fc_renewals
+    join_to_view: se_sandbox_oscar__demo_north_melbourne_fc_tiers
+    join_type: always_left
+    on_sql: ${se_sandbox_oscar__demo_north_melbourne_fc_renewals.prior_tier_id} =
+      ${se_sandbox_oscar__demo_north_melbourne_fc_tiers.tier_id}
+    relationship_type: many_to_one
+
+  - join_from_view: se_sandbox_oscar__demo_north_melbourne_fc_renewals
+    join_to_view: se_sandbox_oscar__demo_north_melbourne_fc_local_areas
+    join_type: always_left
+    on_sql: ${se_sandbox_oscar__demo_north_melbourne_fc_renewals.lga_code} =
+      ${se_sandbox_oscar__demo_north_melbourne_fc_local_areas.code}
+    relationship_type: many_to_one
+
+ai_context: |
+  Synthetic North Melbourne FC renewal campaigns, as at 30 Nov 2026. Say once that the data is synthetic.
+  One row per member due to renew for a financial year (everyone with an active membership the financial year before), FY2025 to FY2027. Financial years run 1 November to 31 October and are named by the year they end; last financial year is FY2026 and this financial year is FY2027. The FY2027 campaign opened Mon 2 Nov 2026 and is one month old in this data.
+  renewal_pace is the like for like measure (renewed by 30 November). Use it whenever this financial year is compared with last year or the campaign is still running. renewal_rate is the final rate and is complete only for FY2025 and FY2026; never compare FY2027 renewal_rate with a full year.
+  Tier on this topic is the tier the member held the season before. Revenue at risk or still to renew is prior_season_revenue for members due with renewed_by_30_nov_flag = 0.
+  members.renewal_propensity is the club's renewal propensity score (0 to 1, higher is more likely) for members still to renew for FY2027, a synthetic stand in for the club's own model; members.salesforce_contact_id is synthetic. The growth corridors are members.home_region Northern growth corridor (Hume, Whittlesea, Mitchell) and Western growth corridor (Melton, Wyndham, Brimbank, Moorabool).
+
+sample_queries:
+  pace_by_tier:
+    query:
+      fields:
+        [
+          se_sandbox_oscar__demo_north_melbourne_fc_tiers.tier_name,
+          se_sandbox_oscar__demo_north_melbourne_fc_renewals.financial_year,
+          se_sandbox_oscar__demo_north_melbourne_fc_renewals.renewal_pace
+        ]
+      base_view: se_sandbox_oscar__demo_north_melbourne_fc_renewals
+      filters:
+        se_sandbox_oscar__demo_north_melbourne_fc_renewals.financial_year:
+          is: [ FY2026, FY2027 ]
+      topic: demo_north_melbourne_fc_renewals
+    prompt: How is our renewal pace this financial year compared with the same point
+      last financial year, by tier?
+  hume_ga_at_risk:
+    query:
+      fields:
+        [
+          se_sandbox_oscar__demo_north_melbourne_fc_members.member_id,
+          se_sandbox_oscar__demo_north_melbourne_fc_members.salesforce_contact_id,
+          se_sandbox_oscar__demo_north_melbourne_fc_members.renewal_propensity,
+          se_sandbox_oscar__demo_north_melbourne_fc_members.tenure_years
+        ]
+      base_view: se_sandbox_oscar__demo_north_melbourne_fc_renewals
+      filters:
+        se_sandbox_oscar__demo_north_melbourne_fc_renewals.financial_year:
+          is: FY2027
+        se_sandbox_oscar__demo_north_melbourne_fc_renewals.renewed_by_30_nov_flag:
+          is: 0
+        se_sandbox_oscar__demo_north_melbourne_fc_tiers.tier_name:
+          is: General admission
+        se_sandbox_oscar__demo_north_melbourne_fc_local_areas.name:
+          is: Hume
+      limit: 50
+      sorts:
+        - field: se_sandbox_oscar__demo_north_melbourne_fc_members.renewal_propensity
+      topic: demo_north_melbourne_fc_renewals
+    prompt: Which General admission members in Hume still haven't renewed, with the
+      lowest propensity first?

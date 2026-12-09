@@ -1,4 +1,8 @@
 # Reference this view as se_sandbox_oscar__demo_north_melbourne_fc_local_areas
+label: Local areas
+description: Victorian local government areas (ABS 2024). Real areas; all member
+  data attached to them is synthetic.
+
 catalog: SE_SANDBOX
 schema: OSCAR
 table_name: DEMO_NORTH_MELBOURNE_FC_LOCAL_AREAS
@@ -6,18 +10,28 @@ table_name: DEMO_NORTH_MELBOURNE_FC_LOCAL_AREAS
 dimensions:
   code:
     sql: '"CODE"'
+    label: LGA code
+    primary_key: true
 
   name:
     sql: '"NAME"'
+    label: LGA
+    synonyms: [ council area, local area, suburb area ]
 
   state:
     sql: '"STATE"'
+    label: LGA state
+    hidden: true
 
   longitude:
     sql: '"LONGITUDE"'
+    label: Longitude
+    hidden: true
 
   latitude:
     sql: '"LATITUDE"'
+    label: Latitude
+    hidden: true
 
 measures:
   count:

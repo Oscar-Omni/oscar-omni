@@ -1,0 +1,85 @@
+base_view: se_sandbox_oscar__demo_north_melbourne_fc_memberships
+label: North Melbourne membership (synthetic)
+group_label: North Melbourne FC
+description: Membership revenue and active members on one governed definition,
+  by tier, home region and LGA, on the club's 1 November financial year.
+  Synthetic data.
+
+fields:
+  [
+    all_views.*,
+    -se_sandbox_oscar__demo_north_melbourne_fc_members.renewal_propensity,
+    -se_sandbox_oscar__demo_north_melbourne_fc_members.propensity_band,
+    -se_sandbox_oscar__demo_north_melbourne_fc_members.avg_renewal_propensity
+  ]
+
+joins:
+  se_sandbox_oscar__demo_north_melbourne_fc_members: {}
+  se_sandbox_oscar__demo_north_melbourne_fc_tiers: {}
+  se_sandbox_oscar__demo_north_melbourne_fc_local_areas: {}
+
+relationships:
+  - join_from_view: se_sandbox_oscar__demo_north_melbourne_fc_memberships
+    join_to_view: se_sandbox_oscar__demo_north_melbourne_fc_members
+    join_type: always_left
+    on_sql: ${se_sandbox_oscar__demo_north_melbourne_fc_memberships.member_id} =
+      ${se_sandbox_oscar__demo_north_melbourne_fc_members.member_id}
+    relationship_type: many_to_one
+
+  - join_from_view: se_sandbox_oscar__demo_north_melbourne_fc_memberships
+    join_to_view: se_sandbox_oscar__demo_north_melbourne_fc_tiers
+    join_type: always_left
+    on_sql: ${se_sandbox_oscar__demo_north_melbourne_fc_memberships.tier_id} =
+      ${se_sandbox_oscar__demo_north_melbourne_fc_tiers.tier_id}
+    relationship_type: many_to_one
+
+  - join_from_view: se_sandbox_oscar__demo_north_melbourne_fc_memberships
+    join_to_view: se_sandbox_oscar__demo_north_melbourne_fc_local_areas
+    join_type: always_left
+    on_sql: ${se_sandbox_oscar__demo_north_melbourne_fc_memberships.lga_code} =
+      ${se_sandbox_oscar__demo_north_melbourne_fc_local_areas.code}
+    relationship_type: many_to_one
+
+ai_context: |
+  Synthetic North Melbourne FC membership sales, 1 Nov 2024 to 30 Nov 2026, money in AUD. Say once that the data is synthetic.
+  One row per membership record: a member's membership for one season, including comps and refunded ones.
+  Periods: filter memberships.financial_year and memberships.fy_month, never calendar years or payment date ranges. Financial years run 1 November to 31 October and are named by the year they end: FY2025 = 1 Nov 2024 to 31 Oct 2025, FY2026 = 1 Nov 2025 to 31 Oct 2026, FY2027 = 1 Nov 2026 to 31 Oct 2027.
+  Last financial year = financial_year FY2026. This financial year to date = financial_year FY2027; the data runs to 30 Nov 2026, which is fy_month 1. The same point last financial year = financial_year FY2026 with fy_month 1 (1 to 30 Nov 2025). For financial year to date comparisons filter fy_month = 1 on both years and pivot or group by financial_year.
+  Membership revenue always means membership_revenue (paid, ex GST, net of refunds, comps count zero). Members, paid members, member count and active members always mean active_members. Net membership sales excluding comps and refunds is membership_revenue; paid members is active_members. Never count rows for members and never sum gross sales for revenue; membership_records, gross_sales_incl_gst and refunds_incl_gst exist only to reconcile other systems.
+  member_type: Renewing held an active membership the financial year before, Returning lapsed at least one season, New never held one. To say whether a change is renewals or new members, group active_members by member_type.
+  Home regions group Victorian LGAs (members.home_region); Interstate members have no LGA. Tier is tiers.tier_name.
+
+sample_queries:
+  last_financial_year:
+    query:
+      fields:
+        [
+          se_sandbox_oscar__demo_north_melbourne_fc_memberships.membership_revenue,
+          se_sandbox_oscar__demo_north_melbourne_fc_memberships.active_members
+        ]
+      base_view: se_sandbox_oscar__demo_north_melbourne_fc_memberships
+      filters:
+        se_sandbox_oscar__demo_north_melbourne_fc_memberships.financial_year:
+          is: FY2026
+      topic: demo_north_melbourne_fc_membership
+    prompt: What was our membership revenue last financial year, and how many active
+      members did we have?
+  fytd_vs_same_point:
+    query:
+      fields:
+        [
+          se_sandbox_oscar__demo_north_melbourne_fc_memberships.financial_year,
+          se_sandbox_oscar__demo_north_melbourne_fc_tiers.tier_name,
+          se_sandbox_oscar__demo_north_melbourne_fc_memberships.member_type,
+          se_sandbox_oscar__demo_north_melbourne_fc_memberships.membership_revenue,
+          se_sandbox_oscar__demo_north_melbourne_fc_memberships.active_members
+        ]
+      base_view: se_sandbox_oscar__demo_north_melbourne_fc_memberships
+      filters:
+        se_sandbox_oscar__demo_north_melbourne_fc_memberships.financial_year:
+          is: [ FY2026, FY2027 ]
+        se_sandbox_oscar__demo_north_melbourne_fc_memberships.fy_month:
+          is: 1
+      topic: demo_north_melbourne_fc_membership
+    prompt: This financial year to date against the same point last financial year,
+      by tier and member type

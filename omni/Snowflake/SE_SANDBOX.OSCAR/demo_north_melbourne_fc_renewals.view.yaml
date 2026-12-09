@@ -1,4 +1,9 @@
 # Reference this view as se_sandbox_oscar__demo_north_melbourne_fc_renewals
+label: Renewals
+description: Synthetic North Melbourne FC renewal campaigns, one row per member
+  due to renew for a financial year (everyone with an active membership the
+  financial year before), FY2025 to FY2027, as at 30 Nov 2026.
+
 catalog: SE_SANDBOX
 schema: OSCAR
 table_name: DEMO_NORTH_MELBOURNE_FC_RENEWALS
@@ -7,42 +12,125 @@ dimensions:
   renewal_id:
     sql: '"RENEWAL_ID"'
     format: ID
+    hidden: true
+    primary_key: true
 
   member_id:
     sql: '"MEMBER_ID"'
     format: ID
+    hidden: true
 
   financial_year:
     sql: '"FINANCIAL_YEAR"'
+    label: Financial year
+    description: The financial year (and season) the member is due to renew into.
+      FY2026 is last financial year, FY2027 this financial year.
+    synonyms: [ FY, season renewing into, FY26, FY27 ]
 
   campaign_open_date:
     sql: '"CAMPAIGN_OPEN_DATE"'
+    label: Campaign open date
 
   prior_tier_id:
     sql: '"PRIOR_TIER_ID"'
     format: ID
+    hidden: true
 
   prior_tier_name:
     sql: '"PRIOR_TIER_NAME"'
+    hidden: true
 
   lga_code:
     sql: '"LGA_CODE"'
+    hidden: true
 
   home_region:
     sql: '"HOME_REGION"'
+    hidden: true
 
   prior_revenue_aud:
     sql: '"PRIOR_REVENUE_AUD"'
+    label: Prior revenue
+    format: $#,##0.00
+    description: The member's governed membership revenue the financial year before, AUD.
 
   renewed_flag:
     sql: '"RENEWED_FLAG"'
+    label: Renewed flag
+    format: "0"
+    description: 1 when the member holds an active membership in this financial
+      year, as at 30 Nov 2026.
 
   renewed_by_30_nov_flag:
     sql: '"RENEWED_BY_30_NOV_FLAG"'
+    label: Renewed by 30 Nov flag
+    format: "0"
+    description: 1 when the renewal was paid by 30 November of the campaign. The
+      like for like flag.
 
   renewal_week:
     sql: '"RENEWAL_WEEK"'
+    label: Campaign week
+    format: "0"
+    description: Campaign week of the renewal, 1 = the first seven days from the
+      campaign open date; empty when not renewed.
+    synonyms: [ week of the campaign ]
 
 measures:
   count:
     aggregate_type: count
+
+  members_due:
+    label: Members due
+    format: "#,##0"
+    description: Members due to renew, everyone with an active membership the
+      financial year before.
+    aggregate_type: count
+    synonyms: [ renewal base, up for renewal ]
+
+  renewals_to_date:
+    sql: '"RENEWED_FLAG"'
+    label: Renewals to date
+    format: "#,##0"
+    description: Members due who have renewed, as at 30 Nov 2026.
+    aggregate_type: sum
+    synonyms: [ renewed ]
+
+  renewals_by_30_nov:
+    sql: '"RENEWED_BY_30_NOV_FLAG"'
+    label: Renewals by 30 November
+    format: "#,##0"
+    description: Members due who renewed by 30 November of the campaign.
+    aggregate_type: sum
+
+  renewal_pace:
+    sql: ${renewals_by_30_nov} / NULLIF(${members_due}, 0)
+    label: Renewal pace
+    format: PERCENT_1
+    description: Like for like renewal measure. Share of members due who renewed by
+      30 November of the campaign. Use it whenever this financial year is
+      compared with last year.
+    synonyms:
+      [
+        renewals so far,
+        how renewals are tracking,
+        renewal rate this year,
+        renewal rate to date
+      ]
+
+  renewal_rate:
+    sql: ${renewals_to_date} / NULLIF(${members_due}, 0)
+    label: Final renewal rate
+    format: PERCENT_1
+    description: Share of members due who renewed. Complete only for FY2025 and
+      FY2026; for FY2027 it is one month old and never compared with a full
+      year.
+    synonyms: [ retention rate, full season renewal rate ]
+
+  prior_season_revenue:
+    sql: '"PRIOR_REVENUE_AUD"'
+    label: Prior season revenue
+    format: $#,##0
+    description: Governed revenue the members due paid the financial year before, AUD.
+    aggregate_type: sum
+    synonyms: [ last season's revenue, prior revenue ]

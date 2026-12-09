@@ -1,4 +1,9 @@
 # Reference this view as se_sandbox_oscar__demo_north_melbourne_fc_memberships
+label: Memberships
+description: Synthetic North Melbourne FC membership records, one row per
+  member's membership for one season, including comps and refunded ones. 1 Nov
+  2024 to 30 Nov 2026, money in AUD.
+
 catalog: SE_SANDBOX
 schema: OSCAR
 table_name: DEMO_NORTH_MELBOURNE_FC_MEMBERSHIPS
@@ -6,58 +11,176 @@ table_name: DEMO_NORTH_MELBOURNE_FC_MEMBERSHIPS
 dimensions:
   membership_id:
     sql: '"MEMBERSHIP_ID"'
+    label: Membership ID
     format: ID
+    hidden: true
+    primary_key: true
 
   member_id:
     sql: '"MEMBER_ID"'
+    label: Member ID
     format: ID
+    hidden: true
 
   financial_year:
     sql: '"FINANCIAL_YEAR"'
+    label: Financial year
+    description: Club financial year of the payment date, 1 November to 31 October,
+      named by the year it ends. FY2026 is 1 Nov 2025 to 31 Oct 2026 (last
+      financial year); FY2027 is 1 Nov 2026 to 31 Oct 2027 (this financial
+      year).
+    synonyms: [ FY, FY26, FY27, last financial year, this financial year, season ]
 
   fy_month:
     sql: '"FY_MONTH"'
+    label: Month of financial year
+    format: "0"
+    description: Month of the club financial year, 1 = November to 12 = October.
+      Financial year to date and the same point last year compare the same
+      fy_month range across financial years.
+    synonyms: [ financial year to date, same point last year, FY month ]
 
   sale_date:
     sql: '"SALE_DATE"'
+    label: Payment date
+    description: Date the membership was paid (issue date for comps).
+    synonyms: [ sale date, when they paid, date ]
 
   tier_id:
     sql: '"TIER_ID"'
     format: ID
+    hidden: true
 
   tier_name:
     sql: '"TIER_NAME"'
+    hidden: true
 
   lga_code:
     sql: '"LGA_CODE"'
+    hidden: true
 
   home_region:
     sql: '"HOME_REGION"'
+    hidden: true
 
   member_type:
     sql: '"MEMBER_TYPE"'
+    label: Member type
+    description: Renewing held an active membership the financial year before;
+      Returning lapsed at least one season; New never held one.
+    synonyms: [ new returning or renewing, acquisition ]
 
   comp_flag:
     sql: '"COMP_FLAG"'
+    hidden: true
 
   refunded_flag:
     sql: '"REFUNDED_FLAG"'
+    hidden: true
 
   list_price_aud:
     sql: '"LIST_PRICE_AUD"'
+    label: List price
+    format: $#,##0
+    description: Tier list price for the season, incl GST.
 
   paid_aud:
     sql: '"PAID_AUD"'
+    hidden: true
 
   refund_aud:
     sql: '"REFUND_AUD"'
+    hidden: true
 
   net_revenue_aud:
     sql: '"NET_REVENUE_AUD"'
+    hidden: true
 
   active_flag:
     sql: '"ACTIVE_FLAG"'
+    hidden: true
 
 measures:
   count:
+    hidden: true
     aggregate_type: count
+
+  membership_revenue:
+    sql: '"NET_REVENUE_AUD"'
+    label: Membership revenue
+    format: $#,##0
+    description: The governed membership revenue. What members paid for memberships,
+      ex GST, net of refunds; comps count zero. Counted on the payment date.
+    aggregate_type: sum
+    synonyms:
+      [
+        membership income,
+        net membership sales,
+        how much we made from memberships,
+        revenue
+      ]
+
+  active_members:
+    sql: CASE WHEN "ACTIVE_FLAG" = 1 THEN "MEMBER_ID" END
+    label: Active members
+    format: "#,##0"
+    description: The governed member count. Distinct members with a paid, not
+      comped, not fully refunded membership in the period, each counted once.
+    aggregate_type: count_distinct
+    synonyms: [ members, paid members, member count, how many members ]
+
+  renewing_members:
+    sql: CASE WHEN "ACTIVE_FLAG" = 1 AND "MEMBER_TYPE" = 'Renewing' THEN "MEMBER_ID"
+      END
+    label: Renewing members
+    format: "#,##0"
+    description: Active members whose membership renews one held the financial year before.
+    aggregate_type: count_distinct
+    synonyms: [ renewals, renewers, members who renewed ]
+
+  revenue_per_active_member:
+    sql: ${membership_revenue} / NULLIF(${active_members}, 0)
+    label: Revenue per active member
+    format: $#,##0
+    description: Membership revenue over active members.
+    synonyms: [ yield, revenue per member, average membership value ]
+
+  membership_records:
+    label: Membership records
+    format: "#,##0"
+    description: Every membership record including comps and refunded ones.
+      Reconciliation only; never a member count.
+    aggregate_type: count
+    synonyms: [ tickets issued, all memberships ]
+
+  comp_memberships:
+    sql: '"COMP_FLAG"'
+    label: Comp memberships
+    format: "#,##0"
+    description: Complimentary memberships issued. Never revenue, never active.
+    aggregate_type: sum
+    synonyms: [ comps, complimentary memberships, free memberships ]
+
+  refunded_memberships:
+    sql: '"REFUNDED_FLAG"'
+    label: Refunded memberships
+    format: "#,##0"
+    description: Memberships fully refunded.
+    aggregate_type: sum
+    synonyms: [ refunds, cancellations ]
+
+  gross_sales_incl_gst:
+    sql: '"PAID_AUD"'
+    label: Gross sales incl GST
+    format: $#,##0
+    description: Ticketing gross, everything charged incl GST before refunds.
+      Reconciliation only; never revenue.
+    aggregate_type: sum
+    synonyms: [ ticketing gross, sales incl GST ]
+
+  refunds_incl_gst:
+    sql: '"REFUND_AUD"'
+    label: Refunds incl GST
+    format: $#,##0
+    description: Refunds paid back incl GST. Reconciliation only.
+    aggregate_type: sum
