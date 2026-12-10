@@ -1,0 +1,440 @@
+# Reference this view as ofload_loads
+label: Ofload loads (synthetic)
+description: Synthetic Ofload freight loads, one row per load booked on the
+  platform, Jan 2025 to Nov 2026, money in AUD. Generated deterministically in
+  Snowflake; not real shipper data.
+
+sql: |-
+  WITH g AS (
+    SELECT ROW_NUMBER() OVER (ORDER BY SEQ4()) AS n FROM TABLE(GENERATOR(ROWCOUNT => 20000))
+  ),
+  r AS (
+    SELECT n,
+      MOD(ABS(HASH(n, 1)), 1000003) / 1000003.0 AS u_day,
+      MOD(ABS(HASH(n, 2)), 1000003) / 1000003.0 AS u_ship,
+      MOD(ABS(HASH(n, 3)), 1000003) / 1000003.0 AS u_lane,
+      MOD(ABS(HASH(n, 4)), 1000003) / 1000003.0 AS u_truck,
+      MOD(ABS(HASH(n, 5)), 1000003) / 1000003.0 AS u_carr,
+      MOD(ABS(HASH(n, 6)), 1000003) / 1000003.0 AS u_pal,
+      MOD(ABS(HASH(n, 7)), 1000003) / 1000003.0 AS u_dist,
+      MOD(ABS(HASH(n, 8)), 1000003) / 1000003.0 AS u_rate,
+      MOD(ABS(HASH(n, 9)), 1000003) / 1000003.0 AS u_ot,
+      MOD(ABS(HASH(n, 10)), 1000003) / 1000003.0 AS u_dmg,
+      MOD(ABS(HASH(n, 11)), 1000003) / 1000003.0 AS u_e1,
+      MOD(ABS(HASH(n, 12)), 1000003) / 1000003.0 AS u_e2,
+      MOD(ABS(HASH(n, 13)), 1000003) / 1000003.0 AS u_stat,
+      MOD(ABS(HASH(n, 14)), 1000003) / 1000003.0 AS u_mar,
+      MOD(ABS(HASH(n, 15)), 1000003) / 1000003.0 AS u_wt,
+      MOD(ABS(HASH(n, 16)), 1000003) / 1000003.0 AS u_dly
+    FROM g
+  ),
+  dgen AS (
+    SELECT ROW_NUMBER() OVER (ORDER BY SEQ4()) - 1 AS i FROM TABLE(GENERATOR(ROWCOUNT => 699))
+  ),
+  dwt AS (
+    SELECT DATEADD(day, i, '2025-01-01'::DATE) AS d,
+      ROUND(1000 * (CASE MONTH(DATEADD(day, i, '2025-01-01'::DATE))
+        WHEN 1 THEN 0.80 WHEN 2 THEN 0.85 WHEN 3 THEN 0.95 WHEN 4 THEN 0.90 WHEN 5 THEN 0.95 WHEN 6 THEN 1.00
+        WHEN 7 THEN 1.00 WHEN 8 THEN 1.05 WHEN 9 THEN 1.10 WHEN 10 THEN 1.30 WHEN 11 THEN 1.55 ELSE 1.35 END)
+        * IFF(DAYOFWEEKISO(DATEADD(day, i, '2025-01-01'::DATE)) >= 6, 0.2, 1.0)
+        * (1 + 0.30 * i / 699.0)
+        * IFF(MONTH(DATEADD(day, i, '2025-01-01'::DATE)) = 12 AND DAY(DATEADD(day, i, '2025-01-01'::DATE)) >= 24, 0.3, 1.0))::INT AS w
+    FROM dgen
+  ),
+  dcum AS (
+    SELECT d, w, SUM(w) OVER (ORDER BY d ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS c_hi, SUM(w) OVER () AS tot FROM dwt
+  ),
+  dr AS (
+    SELECT d, (c_hi - w) / tot AS lo, IFF(c_hi = tot, 2.0, c_hi / tot) AS hi FROM dcum
+  ),
+  lanes AS (
+    SELECT * FROM (VALUES
+      ('Sydney','Melbourne',10.0), ('Melbourne','Sydney',9.0), ('Sydney','Brisbane',6.0), ('Brisbane','Sydney',6.0),
+      ('Melbourne','Brisbane',3.0), ('Brisbane','Melbourne',3.0), ('Melbourne','Adelaide',5.0), ('Adelaide','Melbourne',5.0),
+      ('Sydney','Adelaide',2.0), ('Adelaide','Perth',1.5), ('Perth','Adelaide',1.5), ('Melbourne','Perth',1.0),
+      ('Sydney','Newcastle',4.0), ('Newcastle','Sydney',4.0), ('Sydney','Wollongong',3.0), ('Wollongong','Sydney',3.0),
+      ('Sydney','Canberra',3.5), ('Canberra','Sydney',3.5), ('Melbourne','Geelong',3.0), ('Geelong','Melbourne',3.0),
+      ('Brisbane','Toowoomba',3.0), ('Toowoomba','Brisbane',3.0), ('Melbourne','Canberra',1.5), ('Canberra','Melbourne',1.5),
+      ('Newcastle','Brisbane',1.5)
+    ) AS t(o, dn, bw)
+  ),
+  shippers AS (
+    SELECT * FROM (VALUES ('Asahi'), ('Metcash'), ('Kimberly-Clark'), ('Noumi'), ('Coca-Cola Europacific'), ('Lion')) AS t(s)
+  ),
+  lw AS (
+    SELECT s.s AS shipper, l.o, l.dn,
+      ROUND(10 * l.bw * CASE
+        WHEN s.s = 'Asahi' AND l.o = 'Sydney' AND l.dn = 'Melbourne' THEN 5
+        WHEN s.s = 'Asahi' AND l.o = 'Melbourne' AND l.dn = 'Sydney' THEN 3.5
+        WHEN s.s = 'Metcash' AND (l.o IN ('Brisbane','Toowoomba') OR l.dn IN ('Brisbane','Toowoomba')) THEN 2
+        WHEN s.s = 'Kimberly-Clark' AND (l.o IN ('Wollongong','Geelong') OR l.dn IN ('Wollongong','Geelong')) THEN 2.5
+        WHEN s.s = 'Noumi' AND (l.o IN ('Newcastle','Perth','Adelaide') OR l.dn IN ('Newcastle','Perth','Adelaide')) THEN 2
+        WHEN s.s = 'Coca-Cola Europacific' AND (l.o IN ('Brisbane','Canberra') OR l.dn IN ('Brisbane','Canberra')) THEN 1.6
+        WHEN s.s = 'Lion' AND (l.o = 'Melbourne' OR l.dn = 'Melbourne') THEN 1.5
+        ELSE 1 END)::INT AS w
+    FROM shippers s CROSS JOIN lanes l
+  ),
+  lcum AS (
+    SELECT shipper, o, dn, w,
+      SUM(w) OVER (PARTITION BY shipper ORDER BY o, dn ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS c_hi,
+      SUM(w) OVER (PARTITION BY shipper) AS tot
+    FROM lw
+  ),
+  lr AS (
+    SELECT shipper, o, dn, (c_hi - w) / tot AS lo, IFF(c_hi = tot, 2.0, c_hi / tot) AS hi FROM lcum
+  ),
+  cities AS (
+    SELECT * FROM (VALUES
+      ('Sydney','NSW',-33.8688,151.2093), ('Melbourne','VIC',-37.8136,144.9631), ('Brisbane','QLD',-27.4698,153.0251),
+      ('Adelaide','SA',-34.9285,138.6007), ('Perth','WA',-31.9505,115.8605), ('Newcastle','NSW',-32.9283,151.7817),
+      ('Wollongong','NSW',-34.4278,150.8931), ('Geelong','VIC',-38.1499,144.3617), ('Toowoomba','QLD',-27.5598,151.9507),
+      ('Canberra','ACT',-35.2809,149.1300)
+    ) AS t(city, state, lat, lng)
+  ),
+  s1 AS (
+    SELECT r.*, dr.d AS pickup_date,
+      CASE WHEN r.u_ship < 0.28 THEN 'Asahi' WHEN r.u_ship < 0.52 THEN 'Metcash' WHEN r.u_ship < 0.66 THEN 'Kimberly-Clark'
+           WHEN r.u_ship < 0.78 THEN 'Noumi' WHEN r.u_ship < 0.90 THEN 'Coca-Cola Europacific' ELSE 'Lion' END AS shipper
+    FROM r JOIN dr ON r.u_day >= dr.lo AND r.u_day < dr.hi
+  ),
+  s2 AS (
+    SELECT s1.*, lr.o AS origin_city, lr.dn AS destination_city
+    FROM s1 JOIN lr ON s1.shipper = lr.shipper AND s1.u_lane >= lr.lo AND s1.u_lane < lr.hi
+  ),
+  s3 AS (
+    SELECT s2.*, oc.state AS origin_state, dcty.state AS destination_state,
+      oc.lat AS olat, oc.lng AS olng, dcty.lat AS dlat, dcty.lng AS dlng,
+      GREATEST(40, ROUND(HAVERSINE(oc.lat, oc.lng, dcty.lat, dcty.lng) * 1.22 * (0.97 + 0.06 * s2.u_dist)))::INT AS distance_km
+    FROM s2 JOIN cities oc ON oc.city = s2.origin_city JOIN cities dcty ON dcty.city = s2.destination_city
+  ),
+  s4 AS (
+    SELECT s3.*,
+      CASE
+        WHEN shipper = 'Noumi' AND u_truck < 0.30 THEN 'Refrigerated'
+        WHEN distance_km > 900 AND u_truck < 0.55 THEN 'B-Double'
+        WHEN distance_km > 900 AND u_truck < 0.85 THEN 'Semi'
+        WHEN distance_km > 900 THEN 'Tautliner'
+        WHEN u_truck < 0.28 THEN 'Semi'
+        WHEN u_truck < 0.40 THEN 'B-Double'
+        WHEN u_truck < 0.60 THEN 'Rigid'
+        WHEN u_truck < 0.85 THEN 'Tautliner'
+        ELSE 'Refrigerated' END AS truck_type,
+      GET(ARRAY_CONSTRUCT('Bluegum Haulage','Southern Cross Carriers','Harbour City Freight','Coastal Linehaul','Murray Valley Logistics','Gidgee Haulage','Hume Highway Hauliers','Stringybark Transport','Red Dust Transport','Kestrel Freight','Outback Express Co','Wattle Road Transport','Boomerang Freight','Ironbark Carriers','Lyrebird Logistics','Saltbush Haulage','Pacific Link Transport','Goldfields Freight','Riverina Roadlines','Tasman Trucking','Barwon Freight','Dandenong Haulage','Banksia Transport','Eucalypt Linehaul','Currawong Carriers'), FLOOR(25 * POWER(u_carr, 1.25))::INT)::STRING AS carrier_name,
+      origin_city || ' → ' || destination_city AS lane,
+      DATEADD(day, 1 + CEIL(distance_km / 650.0)::INT, pickup_date) AS delivery_due_date
+    FROM s3
+  ),
+  s5 AS (
+    SELECT s4.*,
+      CASE truck_type WHEN 'Semi' THEN 26 WHEN 'B-Double' THEN 38 WHEN 'Rigid' THEN 12 WHEN 'Tautliner' THEN 22 ELSE 22 END AS cap,
+      CASE truck_type WHEN 'Semi' THEN 3.0 WHEN 'B-Double' THEN 3.6 WHEN 'Rigid' THEN 2.4 WHEN 'Tautliner' THEN 3.1 ELSE 4.0 END AS base_rate,
+      CASE truck_type WHEN 'Semi' THEN 1.2 WHEN 'B-Double' THEN 1.6 WHEN 'Rigid' THEN 0.7 WHEN 'Tautliner' THEN 1.1 ELSE 1.45 END AS co2_factor
+    FROM s4
+  ),
+  s6 AS (
+    SELECT s5.*, GREATEST(2, ROUND(cap * (0.6 + 0.4 * u_pal)))::INT AS pallets FROM s5
+  ),
+  s7 AS (
+    SELECT s6.*,
+      distance_km * base_rate * (1 + 90.0 / (distance_km + 50)) * (0.7 + 0.3 * pallets / cap)
+        * (1 + 0.025 * (YEAR(pickup_date) - 2025))
+        * IFF(MONTH(pickup_date) IN (11, 12), 1.06, 1.0)
+        * IFF(YEAR(pickup_date) = 2026, 1 + MONTH(pickup_date) * CASE WHEN lane = 'Adelaide → Perth' THEN 0.018 WHEN lane IN ('Sydney → Brisbane', 'Brisbane → Sydney', 'Melbourne → Adelaide') THEN 0.013 ELSE 0 END, 1.0)
+        * (0.93 + 0.14 * u_rate) AS cost_raw,
+      IFF(u_ot < 0.935 - IFF(carrier_name = 'Red Dust Transport', 0.17, 0) - IFF(origin_city = 'Perth' OR destination_city = 'Perth', 0.03, 0) - IFF(MONTH(pickup_date) IN (11, 12), 0.025, 0), 1, 0) AS ot_raw
+    FROM s6
+  ),
+  s8 AS (
+    SELECT s7.*,
+      DATEADD(day, IFF(ot_raw = 1, -IFF(u_dly < 0.25, 1, 0), 1 + FLOOR(u_dly * 3)::INT), delivery_due_date) AS delivered_raw
+    FROM s7
+  ),
+  s9 AS (
+    SELECT s8.*,
+      CASE WHEN u_stat < 0.03 THEN 'Cancelled' WHEN delivered_raw <= '2026-11-30'::DATE THEN 'Delivered' WHEN pickup_date > '2026-11-28'::DATE THEN 'Booked' ELSE 'In Transit' END AS load_status
+    FROM s8
+  )
+  SELECT
+    'OFL-' || LPAD(n::STRING, 6, '0') AS load_id,
+    pickup_date,
+    delivery_due_date,
+    IFF(load_status = 'Delivered', delivered_raw, NULL) AS delivered_date,
+    shipper AS shipper_customer,
+    origin_city, destination_city, lane, origin_state, destination_state,
+    olat AS origin_latitude, olng AS origin_longitude, dlat AS destination_latitude, dlng AS destination_longitude,
+    carrier_name, truck_type, pallets,
+    ROUND(pallets * IFF(shipper = 'Kimberly-Clark', 190 + 210 * u_wt, 380 + 420 * u_wt))::INT AS weight_kg,
+    distance_km,
+    IFF(load_status = 'Cancelled' OR u_e1 >= 0.68, 0, ROUND(distance_km * (0.2 + 0.5 * u_e2)))::INT AS empty_km_avoided,
+    IFF(load_status = 'Cancelled', 0, ROUND(cost_raw, 2)) AS freight_cost_aud,
+    IFF(load_status = 'Cancelled', 0, ROUND(cost_raw * (0.82 + 0.08 * u_mar), 2)) AS carrier_rate_aud,
+    IFF(load_status = 'Delivered', ot_raw, NULL) AS on_time_flag,
+    IFF(load_status = 'Delivered', IFF(u_dmg < 0.012 + IFF(carrier_name = 'Ironbark Carriers', 0.02, 0), 1, 0), NULL) AS damaged_flag,
+    IFF(load_status = 'Cancelled' OR u_e1 >= 0.68, 0, ROUND(ROUND(distance_km * (0.2 + 0.5 * u_e2)) * co2_factor))::INT AS co2_saved_kg,
+    load_status
+  FROM s9
+
+dimensions:
+  load_id:
+    sql: '"LOAD_ID"'
+    label: Load ID
+    description: Unique Ofload load reference, one per freight load.
+    primary_key: true
+
+  pickup_date:
+    sql: '"PICKUP_DATE"'
+    label: Pickup date
+    description: Date the load is collected from the origin. The default date for
+      trends and period filters.
+    timeframes: [ date, week, month, quarter, year, month_name, day_of_week_name ]
+    synonyms: [ date, ship date, collection date, when ]
+
+  delivery_due_date:
+    sql: '"DELIVERY_DUE_DATE"'
+    label: Delivery due date
+    description: Date the load is due at the destination.
+    timeframes: [ date, week, month, quarter, year ]
+
+  delivered_date:
+    sql: '"DELIVERED_DATE"'
+    label: Delivered date
+    description: Date the load was delivered. Empty unless load status is Delivered.
+    timeframes: [ date, week, month, quarter, year ]
+
+  shipper_customer:
+    sql: '"SHIPPER_CUSTOMER"'
+    label: Shipper
+    description: "The shipper (brand) that booked the load: Asahi, Metcash,
+      Kimberly-Clark, Noumi, Coca-Cola Europacific or Lion. Used for row-level
+      access."
+    sample_values: [ Asahi, Metcash, Kimberly-Clark, Noumi, Coca-Cola Europacific, Lion ]
+    synonyms: [ customer, brand, shipper customer, account ]
+
+  origin_city:
+    sql: '"ORIGIN_CITY"'
+    label: Origin city
+    description: City or DC the load is picked up from.
+    synonyms: [ from, origin, pickup city ]
+
+  destination_city:
+    sql: '"DESTINATION_CITY"'
+    label: Destination city
+    description: City or DC the load is delivered to.
+    synonyms: [ to, destination, delivery city ]
+
+  lane:
+    sql: '"LANE"'
+    label: Lane
+    description: Origin to destination pair, for example Sydney → Melbourne. Lanes
+      are directional.
+    synonyms: [ route, corridor, origin destination ]
+
+  origin_state:
+    sql: '"ORIGIN_STATE"'
+    label: Origin state
+    description: State of the origin city.
+
+  destination_state:
+    sql: '"DESTINATION_STATE"'
+    label: Destination state
+    description: State of the destination city.
+
+  origin_latitude:
+    sql: '"ORIGIN_LATITUDE"'
+    label: Origin latitude
+    hidden: true
+
+  origin_longitude:
+    sql: '"ORIGIN_LONGITUDE"'
+    label: Origin longitude
+    hidden: true
+
+  destination_latitude:
+    sql: '"DESTINATION_LATITUDE"'
+    label: Destination latitude
+    description: Latitude of the destination city, for maps.
+
+  destination_longitude:
+    sql: '"DESTINATION_LONGITUDE"'
+    label: Destination longitude
+    description: Longitude of the destination city, for maps.
+
+  carrier_name:
+    sql: '"CARRIER_NAME"'
+    label: Carrier
+    description: The small-to-medium transport carrier that hauled the load (25
+      synthetic carriers).
+    synonyms: [ carrier, transport company, haulier, trucking company ]
+
+  truck_type:
+    sql: '"TRUCK_TYPE"'
+    label: Truck type
+    description: Semi, B-Double, Rigid, Tautliner or Refrigerated.
+    synonyms: [ vehicle, equipment, trailer type ]
+
+  pallets:
+    sql: '"PALLETS"'
+    label: Pallets
+    format: "#,##0"
+    description: Pallets on the load.
+
+  weight_kg:
+    sql: '"WEIGHT_KG"'
+    label: Weight (kg)
+    format: "#,##0"
+    description: Load weight in kilograms.
+
+  distance_km:
+    sql: '"DISTANCE_KM"'
+    label: Distance (km)
+    format: "#,##0"
+    description: Road distance of the load in kilometres.
+
+  empty_km_avoided:
+    sql: '"EMPTY_KM_AVOIDED"'
+    label: Empty km avoided (per load)
+    format: "#,##0"
+    description: Empty truck kilometres avoided on this load by matching it to a
+      return or backhaul movement. Zero when no match.
+
+  freight_cost_aud:
+    sql: '"FREIGHT_COST_AUD"'
+    label: Freight cost (AUD)
+    format: $#,##0
+    description: What the shipper pays Ofload for the load, ex GST. Zero for
+      cancelled loads.
+
+  carrier_rate_aud:
+    sql: '"CARRIER_RATE_AUD"'
+    label: Carrier rate (AUD)
+    format: $#,##0
+    description: What Ofload pays the carrier for the load. Internal; not a shipper cost.
+    hidden: true
+
+  on_time_flag:
+    sql: '"ON_TIME_FLAG"'
+    label: On time flag
+    description: 1 if delivered on or before the due date, else 0. Empty unless Delivered.
+    hidden: true
+
+  damaged_flag:
+    sql: '"DAMAGED_FLAG"'
+    label: Damaged flag
+    description: 1 if the load was damaged, else 0. Empty unless Delivered.
+    hidden: true
+
+  co2_saved_kg:
+    sql: '"CO2_SAVED_KG"'
+    label: CO2 saved (kg, per load)
+    format: "#,##0"
+    description: CO2 in kilograms saved by the empty kilometres avoided on this load.
+
+  load_status:
+    sql: '"LOAD_STATUS"'
+    label: Load status
+    description: Delivered, In Transit, Booked or Cancelled, as at 30 Nov 2026.
+    sample_values: [ Delivered, In Transit, Booked, Cancelled ]
+
+measures:
+  count:
+    hidden: true
+    aggregate_type: count
+
+  total_loads:
+    label: Total loads
+    format: "#,##0"
+    description: Loads booked, excluding cancelled. Includes Delivered, In Transit
+      and Booked.
+    aggregate_type: count
+    filters:
+      load_status:
+        not: Cancelled
+    synonyms: [ loads, number of loads, shipments, volume ]
+
+  delivered_loads:
+    label: Delivered loads
+    format: "#,##0"
+    description: Loads with status Delivered.
+    aggregate_type: count
+    filters:
+      load_status:
+        is: Delivered
+
+  on_time_pct:
+    sql: ${on_time_flag}
+    label: On-time %
+    format: percent_1
+    description: Share of delivered loads that arrived on or before the due date.
+      Over delivered loads only.
+    aggregate_type: average
+    synonyms: [ on time, OTIF, on-time rate, delivery performance, punctuality ]
+
+  total_spend_aud:
+    sql: ${freight_cost_aud}
+    label: Total spend (AUD)
+    format: $#,##0
+    description: Freight spend in AUD, ex GST. Cancelled loads are zero. Includes In
+      Transit and Booked loads.
+    aggregate_type: sum
+    synonyms: [ spend, freight spend, freight cost, cost, total cost ]
+
+  total_distance_km:
+    sql: ${distance_km}
+    label: Total distance (km)
+    format: "#,##0"
+    description: Loaded kilometres on non-cancelled loads. Denominator of cost per km.
+    hidden: true
+    aggregate_type: sum
+    filters:
+      load_status:
+        not: Cancelled
+
+  cost_per_km:
+    sql: ${total_spend_aud} / NULLIF(${total_distance_km}, 0)
+    label: Cost per km
+    format: $#,##0.00
+    description: Total spend over total loaded kilometres, AUD per km. Weighted,
+      never an average of per load rates.
+    synonyms: [ rate per km, cost/km, $ per km ]
+
+  avg_pallets_per_load:
+    sql: ${pallets}
+    label: Avg pallets per load
+    format: "#,##0.0"
+    description: Average pallets per non-cancelled load.
+    aggregate_type: average
+    filters:
+      load_status:
+        not: Cancelled
+    synonyms: [ pallets per load, load size, truck fill ]
+
+  co2_saved_t:
+    sql: ${co2_saved_kg} / 1000.0
+    label: CO2 saved (t)
+    format: "#,##0.0"
+    description: Tonnes of CO2 saved by avoiding empty truck kilometres.
+    aggregate_type: sum
+    synonyms: [ carbon saved, emissions saved, CO2, tonnes CO2 ]
+
+  empty_km_avoided_total:
+    sql: ${empty_km_avoided}
+    label: Empty km avoided
+    format: "#,##0"
+    description: Total empty truck kilometres avoided through backhaul matching.
+    aggregate_type: sum
+    synonyms: [ empty kilometres, empty km saved, backhaul km ]
+
+  damage_rate:
+    sql: ${damaged_flag}
+    label: Damage rate
+    format: percent_2
+    description: Share of delivered loads that were damaged. Over delivered loads only.
+    aggregate_type: average
+    synonyms: [ damages, damage %, claims rate ]
+
+ai_context: "Synthetic Ofload data: one row per freight load, pickups 1 Jan 2025
+  to 30 Nov 2026, as at 30 Nov 2026. Cancelled loads carry zero cost, zero empty
+  km and zero CO2 and are excluded from every measure. on_time_flag and
+  damaged_flag exist only for Delivered loads, so on-time % and damage rate are
+  over delivered loads. In Transit and Booked loads are committed spend but not
+  yet delivered."

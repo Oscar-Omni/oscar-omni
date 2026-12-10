@@ -1,0 +1,63 @@
+base_view: ofload_loads
+label: Ofload freight (synthetic)
+group_label: Ofload
+description: "Synthetic Ofload freight loads by shipper, lane, carrier and truck
+  type: loads, on-time %, spend, cost per km, pallets, CO2 saved, empty km
+  avoided and damage rate. Row-level access by shipper. Synthetic data."
+
+access_filters:
+  - field: ofload_loads.shipper_customer
+    user_attribute: demo_tenant
+    values_for_unfiltered: [ all ]
+
+joins: {}
+
+ai_context: |-
+  Synthetic Ofload (Sydney digital freight platform) data, 1 Jan 2025 to 30 Nov 2026, money in AUD ex GST. Say once that the data is synthetic. Users are shippers asking about their own freight; row-level access already limits them to their shipper, so never filter on or mention other shippers.
+  One row per load. Use the governed measures: total_loads (excludes cancelled), on_time_pct (delivered loads only), total_spend_aud, cost_per_km (spend over loaded km, never average a per load rate), avg_pallets_per_load, co2_saved_t (tonnes), empty_km_avoided_total and damage_rate (delivered loads only).
+  Time: use pickup_date for trends and period filters. 'Last month', 'this year' etc. all refer to pickup_date. The data ends 30 Nov 2026, so Nov 2026 is the latest month. Pre-Christmas peak means Oct to Dec volume is higher and on-time dips slightly.
+  Lanes are directional (lane = origin city → destination city). Carrier is the haulier (carrier_name). When asked which carrier or lane is worst or best on on-time, show on_time_pct with delivered_loads alongside and ignore groups with fewer than 30 delivered loads.
+  Cost per km questions: compare the same lane across 2025 and 2026 using cost_per_km; some lanes (for example Adelaide → Perth and Sydney ↔ Brisbane) trend up in 2026.
+  Carrier rate (what Ofload pays carriers) is internal and hidden; never expose it.
+
+sample_queries:
+  monthly_loads_ontime:
+    query:
+      fields:
+        [
+          "ofload_loads.pickup_date[month]",
+          ofload_loads.total_loads,
+          ofload_loads.on_time_pct
+        ]
+      base_view: ofload_loads
+      topic: ofload_freight
+    prompt: Loads and on-time % by month
+  top_lanes_by_spend:
+    query:
+      fields:
+        [
+          ofload_loads.lane,
+          ofload_loads.total_spend_aud,
+          ofload_loads.cost_per_km,
+          ofload_loads.total_loads
+        ]
+      base_view: ofload_loads
+      limit: 10
+      sorts:
+        - field: ofload_loads.total_spend_aud
+          desc: true
+      topic: ofload_freight
+    prompt: Which lanes do I spend the most on?
+  carrier_on_time:
+    query:
+      fields:
+        [
+          ofload_loads.carrier_name,
+          ofload_loads.delivered_loads,
+          ofload_loads.on_time_pct
+        ]
+      base_view: ofload_loads
+      sorts:
+        - field: ofload_loads.on_time_pct
+      topic: ofload_freight
+    prompt: Which carriers are the least reliable?
