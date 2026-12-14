@@ -1,0 +1,30 @@
+# Reference this view as se_sandbox_oscar__acl_fin_fact_opening_balances
+catalog: SE_SANDBOX
+schema: OSCAR
+table_name: ACL_FIN_FACT_OPENING_BALANCES
+
+dimensions:
+  fin_period:
+    sql: '"FIN_PERIOD"'
+
+  fin_year:
+    sql: '"FIN_YEAR"'
+
+  version:
+    sql: '"VERSION"'
+
+  value_numeric:
+    sql: '"VALUE_NUMERIC"'
+
+  business_unit:
+    sql: '"BUSINESS_UNIT"'
+
+  cost_centre:
+    sql: '"COST_CENTRE"'
+
+  natural_account:
+    sql: '"NATURAL_ACCOUNT"'
+
+measures:
+  count:
+    aggregate_type: count

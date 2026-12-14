@@ -1,0 +1,30 @@
+# Reference this view as se_sandbox_oscar__acl_fin_src_vw_recollection_top25cc
+catalog: SE_SANDBOX
+schema: OSCAR
+table_name: ACL_FIN_SRC_VW_RECOLLECTION_TOP25CC
+
+dimensions:
+  month_start:
+    sql: '"MONTH_START"'
+
+  state:
+    sql: '"STATE"'
+
+  centre_label:
+    sql: '"CENTRE_LABEL"'
+
+  row_type:
+    sql: '"ROW_TYPE"'
+
+  display_sort:
+    sql: '"DISPLAY_SORT"'
+
+  total_episodes:
+    sql: '"TOTAL_EPISODES"'
+
+  recollected_episodes:
+    sql: '"RECOLLECTED_EPISODES"'
+
+measures:
+  count:
+    aggregate_type: count

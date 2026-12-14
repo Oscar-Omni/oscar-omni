@@ -1,0 +1,60 @@
+# Reference this view as se_sandbox_oscar__acl_fin_dim_business_unit
+catalog: SE_SANDBOX
+schema: OSCAR
+table_name: ACL_FIN_DIM_BUSINESS_UNIT
+
+dimensions:
+  business_unit_code:
+    sql: '"BUSINESS_UNIT_CODE"'
+
+  gl_business_unit:
+    sql: '"GL_BUSINESS_UNIT"'
+
+  state_l1:
+    sql: '"STATE_L1"'
+
+  state_l2:
+    sql: '"STATE_L2"'
+
+  pa_l1:
+    sql: '"PA_L1"'
+
+  pa_l2:
+    sql: '"PA_L2"'
+
+  pa_l3:
+    sql: '"PA_L3"'
+
+  pa_l4:
+    sql: '"PA_L4"'
+
+  group_l1:
+    sql: '"GROUP_L1"'
+
+  group_l2:
+    sql: '"GROUP_L2"'
+
+  state_sort_path:
+    sql: '"STATE_SORT_PATH"'
+
+  pa_sort_path:
+    sql: '"PA_SORT_PATH"'
+
+  group_sort_path:
+    sql: '"GROUP_SORT_PATH"'
+
+  state:
+    sql: '"STATE"'
+
+  reporting_group:
+    sql: '"REPORTING_GROUP"'
+
+  reporting_group_shortname:
+    sql: '"REPORTING_GROUP_SHORTNAME"'
+
+  business_group:
+    sql: '"BUSINESS_GROUP"'
+
+measures:
+  count:
+    aggregate_type: count

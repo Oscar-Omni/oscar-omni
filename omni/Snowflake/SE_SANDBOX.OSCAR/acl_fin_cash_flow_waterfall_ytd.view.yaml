@@ -1,0 +1,24 @@
+# Reference this view as se_sandbox_oscar__acl_fin_cash_flow_waterfall_ytd
+catalog: SE_SANDBOX
+schema: OSCAR
+table_name: ACL_FIN_CASH_FLOW_WATERFALL_YTD
+
+dimensions:
+  period:
+    sql: '"PERIOD"'
+
+  line:
+    sql: '"LINE"'
+
+  chart_label:
+    sql: '"CHART_LABEL"'
+
+  step_order:
+    sql: '"STEP_ORDER"'
+
+  amount_audm:
+    sql: '"AMOUNT_AUDM"'
+
+measures:
+  count:
+    aggregate_type: count

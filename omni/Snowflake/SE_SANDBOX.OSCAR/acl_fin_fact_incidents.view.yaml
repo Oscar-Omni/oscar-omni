@@ -1,0 +1,24 @@
+# Reference this view as se_sandbox_oscar__acl_fin_fact_incidents
+catalog: SE_SANDBOX
+schema: OSCAR
+table_name: ACL_FIN_FACT_INCIDENTS
+
+dimensions:
+  outcome:
+    sql: '"OUTCOME"'
+
+  incident_date:
+    sql: '"INCIDENT_DATE"'
+
+  incidents:
+    sql: '"INCIDENTS"'
+
+  state:
+    sql: '"STATE"'
+
+  outcome_label:
+    sql: '"OUTCOME_LABEL"'
+
+measures:
+  count:
+    aggregate_type: count

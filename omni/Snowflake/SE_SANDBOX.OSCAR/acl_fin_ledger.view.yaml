@@ -1,0 +1,75 @@
+# Reference this view as se_sandbox_oscar__acl_fin_ledger
+catalog: SE_SANDBOX
+schema: OSCAR
+table_name: ACL_FIN_LEDGER
+
+dimensions:
+  source:
+    sql: '"SOURCE"'
+
+  date_key:
+    sql: '"DATE_KEY"'
+
+  period_date:
+    sql: '"PERIOD_DATE"'
+
+  business_unit:
+    sql: '"BUSINESS_UNIT"'
+
+  cost_centre:
+    sql: '"COST_CENTRE"'
+
+  account:
+    sql: '"ACCOUNT"'
+
+  version:
+    sql: '"VERSION"'
+
+  amount:
+    sql: '"AMOUNT"'
+
+  actual_amount:
+    sql: '"ACTUAL_AMOUNT"'
+
+  budget_amount:
+    sql: '"BUDGET_AMOUNT"'
+
+  forecast_amount:
+    sql: '"FORECAST_AMOUNT"'
+
+  ly_amount:
+    sql: '"LY_AMOUNT"'
+
+  pnl_line:
+    sql: '"PNL_LINE"'
+
+  pnl_line_group:
+    sql: '"PNL_LINE_GROUP"'
+
+  pnl_reporting_group:
+    sql: '"PNL_REPORTING_GROUP"'
+
+  natural_account_name:
+    sql: '"NATURAL_ACCOUNT_NAME"'
+
+  head_office_mapping:
+    sql: '"HEAD_OFFICE_MAPPING"'
+
+  bu_reporting_group:
+    sql: '"BU_REPORTING_GROUP"'
+
+  state:
+    sql: '"STATE"'
+
+  is_mtd:
+    sql: '"IS_MTD"'
+
+  is_ytd:
+    sql: '"IS_YTD"'
+
+  is_fy_current:
+    sql: '"IS_FY_CURRENT"'
+
+measures:
+  count:
+    aggregate_type: count

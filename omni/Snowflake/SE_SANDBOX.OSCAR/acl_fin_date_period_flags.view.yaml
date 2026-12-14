@@ -1,0 +1,30 @@
+# Reference this view as se_sandbox_oscar__acl_fin_date_period_flags
+catalog: SE_SANDBOX
+schema: OSCAR
+table_name: ACL_FIN_DATE_PERIOD_FLAGS
+
+dimensions:
+  date_key:
+    sql: '"DATE_KEY"'
+
+  is_mtd:
+    sql: '"IS_MTD"'
+
+  is_ytd:
+    sql: '"IS_YTD"'
+
+  is_mtd_ly:
+    sql: '"IS_MTD_LY"'
+
+  is_ytd_ly:
+    sql: '"IS_YTD_LY"'
+
+  is_fy_current:
+    sql: '"IS_FY_CURRENT"'
+
+  is_last_13_months:
+    sql: '"IS_LAST_13_MONTHS"'
+
+measures:
+  count:
+    aggregate_type: count

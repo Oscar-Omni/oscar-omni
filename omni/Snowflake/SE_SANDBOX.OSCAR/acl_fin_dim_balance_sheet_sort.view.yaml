@@ -1,0 +1,36 @@
+# Reference this view as se_sandbox_oscar__acl_fin_dim_balance_sheet_sort
+catalog: SE_SANDBOX
+schema: OSCAR
+table_name: ACL_FIN_DIM_BALANCE_SHEET_SORT
+
+dimensions:
+  section:
+    sql: '"SECTION"'
+
+  section_order:
+    sql: '"SECTION_ORDER"'
+
+  category:
+    sql: '"CATEGORY"'
+
+  category_order:
+    sql: '"CATEGORY_ORDER"'
+
+  source_name:
+    sql: '"SOURCE_NAME"'
+
+  line:
+    sql: '"LINE"'
+
+  line_order:
+    sql: '"LINE_ORDER"'
+
+  line_key:
+    sql: '"LINE_KEY"'
+
+  row_type:
+    sql: '"ROW_TYPE"'
+
+measures:
+  count:
+    aggregate_type: count

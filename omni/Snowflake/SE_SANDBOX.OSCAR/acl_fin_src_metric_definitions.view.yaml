@@ -1,0 +1,24 @@
+# Reference this view as se_sandbox_oscar__acl_fin_src_metric_definitions
+catalog: SE_SANDBOX
+schema: OSCAR
+table_name: ACL_FIN_SRC_METRIC_DEFINITIONS
+
+dimensions:
+  category:
+    sql: '"CATEGORY"'
+
+  metric:
+    sql: '"METRIC"'
+
+  source_system:
+    sql: '"SOURCE_SYSTEM"'
+
+  definition:
+    sql: '"DEFINITION"'
+
+  notes:
+    sql: '"NOTES"'
+
+measures:
+  count:
+    aggregate_type: count

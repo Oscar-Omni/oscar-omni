@@ -1,0 +1,61 @@
+# Reference this view as se_sandbox_oscar__acl_fin_fact_stats
+catalog: SE_SANDBOX
+schema: OSCAR
+table_name: ACL_FIN_FACT_STATS
+
+dimensions:
+  fin_period:
+    sql: '"FIN_PERIOD"'
+
+  fin_year:
+    sql: '"FIN_YEAR"'
+
+  version:
+    sql: '"VERSION"'
+
+  stat_natural_account:
+    sql: '"STAT_NATURAL_ACCOUNT"'
+
+  stat_business_unit:
+    sql: '"STAT_BUSINESS_UNIT"'
+
+  stat_cost_centre:
+    sql: '"STAT_COST_CENTRE"'
+
+  measure:
+    sql: '"MEASURE"'
+
+  value_numeric:
+    sql: '"VALUE_NUMERIC"'
+
+  value_string:
+    sql: '"VALUE_STRING"'
+
+  value_type:
+    sql: '"VALUE_TYPE"'
+
+  value_truncated:
+    sql: '"VALUE_TRUNCATED"'
+
+  load_batch_id:
+    sql: '"LOAD_BATCH_ID"'
+    format: ID
+
+  load_date_time:
+    sql: '"LOAD_DATE_TIME"'
+
+  load_process:
+    sql: '"LOAD_PROCESS"'
+
+  load_user:
+    sql: '"LOAD_USER"'
+
+  fin_year_period:
+    sql: '"FIN_YEAR_PERIOD"'
+
+  version_clean:
+    sql: '"VERSION_CLEAN"'
+
+measures:
+  count:
+    aggregate_type: count

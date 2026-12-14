@@ -1,0 +1,39 @@
+# Reference this view as se_sandbox_oscar__acl_fin_src_fact_ultra_revenue_billing_summary
+catalog: SE_SANDBOX
+schema: OSCAR
+table_name: ACL_FIN_SRC_FACT_ULTRA_REVENUE_BILLING_SUMMARY
+
+dimensions:
+  amount:
+    sql: '"AMOUNT"'
+
+  business:
+    sql: '"BUSINESS"'
+
+  category:
+    sql: '"CATEGORY"'
+
+  categorygroup:
+    sql: '"CATEGORYGROUP"'
+
+  channel:
+    sql: '"CHANNEL"'
+
+  items:
+    sql: '"ITEMS"'
+
+  periodstart:
+    sql: '"PERIODSTART"'
+
+  reportdate:
+    sql: '"REPORTDATE"'
+
+  reqs:
+    sql: '"REQS"'
+
+  sourcefile:
+    sql: '"SOURCEFILE"'
+
+measures:
+  count:
+    aggregate_type: count

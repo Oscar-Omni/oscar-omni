@@ -1,0 +1,33 @@
+# Reference this view as se_sandbox_oscar__acl_fin_src_fact_debtor_ageing_balances
+catalog: SE_SANDBOX
+schema: OSCAR
+table_name: ACL_FIN_SRC_FACT_DEBTOR_AGEING_BALANCES
+
+dimensions:
+  acctcode:
+    sql: '"ACCTCODE"'
+
+  acctname:
+    sql: '"ACCTNAME"'
+
+  acctno:
+    sql: '"ACCTNO"'
+
+  accttype:
+    sql: '"ACCTTYPE"'
+
+  agebucket:
+    sql: '"AGEBUCKET"'
+
+  balance:
+    sql: '"BALANCE"'
+
+  reportdate:
+    sql: '"REPORTDATE"'
+
+  sourcefile:
+    sql: '"SOURCEFILE"'
+
+measures:
+  count:
+    aggregate_type: count

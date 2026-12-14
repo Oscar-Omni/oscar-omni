@@ -1,0 +1,27 @@
+# Reference this view as se_sandbox_oscar__acl_fin_src_vw_glnaturalaccount_paths
+catalog: SE_SANDBOX
+schema: OSCAR
+table_name: ACL_FIN_SRC_VW_GLNATURALACCOUNT_PATHS
+
+dimensions:
+  naturalaccount:
+    sql: '"NATURALACCOUNT"'
+
+  rootname:
+    sql: '"ROOTNAME"'
+
+  displayname:
+    sql: '"DISPLAYNAME"'
+
+  pathtext:
+    sql: '"PATHTEXT"'
+
+  pl_group_cat:
+    sql: '"PL_GROUP_CAT"'
+
+  lvl:
+    sql: '"LVL"'
+
+measures:
+  count:
+    aggregate_type: count

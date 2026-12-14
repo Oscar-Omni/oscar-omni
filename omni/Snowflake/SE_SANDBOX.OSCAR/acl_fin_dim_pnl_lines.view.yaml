@@ -1,0 +1,33 @@
+# Reference this view as se_sandbox_oscar__acl_fin_dim_pnl_lines
+catalog: SE_SANDBOX
+schema: OSCAR
+table_name: ACL_FIN_DIM_PNL_LINES
+
+dimensions:
+  natural_account:
+    sql: '"NATURAL_ACCOUNT"'
+
+  business_unit_code:
+    sql: '"BUSINESS_UNIT_CODE"'
+
+  natural_account_business_unit_key:
+    sql: '"NATURAL_ACCOUNT_BUSINESS_UNIT_KEY"'
+
+  natural_account_group:
+    sql: '"NATURAL_ACCOUNT_GROUP"'
+
+  reporting_group:
+    sql: '"REPORTING_GROUP"'
+
+  natural_account_group_code:
+    sql: '"NATURAL_ACCOUNT_GROUP_CODE"'
+
+  pnl_line:
+    sql: '"PNL_LINE"'
+
+  pnl_line_group:
+    sql: '"PNL_LINE_GROUP"'
+
+measures:
+  count:
+    aggregate_type: count

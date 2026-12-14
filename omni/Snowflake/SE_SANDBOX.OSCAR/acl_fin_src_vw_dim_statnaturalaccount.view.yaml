@@ -1,0 +1,15 @@
+# Reference this view as se_sandbox_oscar__acl_fin_src_vw_dim_statnaturalaccount
+catalog: SE_SANDBOX
+schema: OSCAR
+table_name: ACL_FIN_SRC_VW_DIM_STATNATURALACCOUNT
+
+dimensions:
+  statnaturalaccountcode:
+    sql: '"STATNATURALACCOUNTCODE"'
+
+  displayname:
+    sql: '"DISPLAYNAME"'
+
+measures:
+  count:
+    aggregate_type: count

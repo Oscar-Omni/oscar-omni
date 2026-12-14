@@ -1,0 +1,36 @@
+# Reference this view as se_sandbox_oscar__acl_fin_src_vw_fact_financials
+catalog: SE_SANDBOX
+schema: OSCAR
+table_name: ACL_FIN_SRC_VW_FACT_FINANCIALS
+
+dimensions:
+  finperiod:
+    sql: '"FINPERIOD"'
+
+  finyear:
+    sql: '"FINYEAR"'
+
+  version:
+    sql: '"VERSION"'
+
+  measure:
+    sql: '"MEASURE"'
+
+  valuenumeric:
+    sql: '"VALUENUMERIC"'
+
+  finyearperiod:
+    sql: '"FINYEARPERIOD"'
+
+  businessunit:
+    sql: '"BUSINESSUNIT"'
+
+  costcentre:
+    sql: '"COSTCENTRE"'
+
+  naturalaccount:
+    sql: '"NATURALACCOUNT"'
+
+measures:
+  count:
+    aggregate_type: count

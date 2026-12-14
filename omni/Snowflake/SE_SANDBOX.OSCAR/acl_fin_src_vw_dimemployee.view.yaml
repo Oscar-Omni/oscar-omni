@@ -1,0 +1,72 @@
+# Reference this view as se_sandbox_oscar__acl_fin_src_vw_dimemployee
+catalog: SE_SANDBOX
+schema: OSCAR
+table_name: ACL_FIN_SRC_VW_DIMEMPLOYEE
+
+dimensions:
+  employeecode:
+    sql: '"EMPLOYEECODE"'
+
+  startdate:
+    sql: '"STARTDATE"'
+
+  termination_date:
+    sql: '"TERMINATION_DATE"'
+
+  term_reason_code:
+    sql: '"TERM_REASON_CODE"'
+
+  term_description:
+    sql: '"TERM_DESCRIPTION"'
+
+  cessation_reason:
+    sql: '"CESSATION_REASON"'
+
+  gender:
+    sql: '"GENDER"'
+
+  total_profiled_hours:
+    sql: '"TOTAL_PROFILED_HOURS"'
+
+  age:
+    sql: '"AGE"'
+
+  businessunit:
+    sql: '"BUSINESSUNIT"'
+
+  businessunitdescription:
+    sql: '"BUSINESSUNITDESCRIPTION"'
+
+  costcentrecode:
+    sql: '"COSTCENTRECODE"'
+
+  ccdescription:
+    sql: '"CCDESCRIPTION"'
+
+  awardcode:
+    sql: '"AWARDCODE"'
+
+  awarddesc:
+    sql: '"AWARDDESC"'
+
+  tenure_latest:
+    sql: '"TENURE_LATEST"'
+
+  tenure_group:
+    sql: '"TENURE_GROUP"'
+
+  tenure_group_sort:
+    sql: '"TENURE_GROUP_SORT"'
+
+  age_group:
+    sql: '"AGE_GROUP"'
+
+  age_group_sort:
+    sql: '"AGE_GROUP_SORT"'
+
+  employmenttypecode:
+    sql: '"EMPLOYMENTTYPECODE"'
+
+measures:
+  count:
+    aggregate_type: count

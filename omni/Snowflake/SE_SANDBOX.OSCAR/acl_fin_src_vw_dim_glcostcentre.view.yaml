@@ -1,0 +1,24 @@
+# Reference this view as se_sandbox_oscar__acl_fin_src_vw_dim_glcostcentre
+catalog: SE_SANDBOX
+schema: OSCAR
+table_name: ACL_FIN_SRC_VW_DIM_GLCOSTCENTRE
+
+dimensions:
+  costcentrecode:
+    sql: '"COSTCENTRECODE"'
+
+  displayname:
+    sql: '"DISPLAYNAME"'
+
+  function_l1:
+    sql: '"FUNCTION_L1"'
+
+  function_l2:
+    sql: '"FUNCTION_L2"'
+
+  functionsortpath:
+    sql: '"FUNCTIONSORTPATH"'
+
+measures:
+  count:
+    aggregate_type: count

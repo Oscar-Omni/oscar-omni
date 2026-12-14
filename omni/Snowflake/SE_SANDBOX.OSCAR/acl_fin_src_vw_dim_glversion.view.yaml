@@ -1,0 +1,15 @@
+# Reference this view as se_sandbox_oscar__acl_fin_src_vw_dim_glversion
+catalog: SE_SANDBOX
+schema: OSCAR
+table_name: ACL_FIN_SRC_VW_DIM_GLVERSION
+
+dimensions:
+  versioncode:
+    sql: '"VERSIONCODE"'
+
+  gl_version:
+    sql: '"GL_VERSION"'
+
+measures:
+  count:
+    aggregate_type: count

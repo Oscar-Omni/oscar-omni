@@ -1,0 +1,24 @@
+# Reference this view as se_sandbox_oscar__acl_fin_bad_debt_provision
+catalog: SE_SANDBOX
+schema: OSCAR
+table_name: ACL_FIN_BAD_DEBT_PROVISION
+
+dimensions:
+  period:
+    sql: '"PERIOD"'
+
+  period_order:
+    sql: '"PERIOD_ORDER"'
+
+  channel:
+    sql: '"CHANNEL"'
+
+  channel_order:
+    sql: '"CHANNEL_ORDER"'
+
+  amount_000s:
+    sql: '"AMOUNT_000S"'
+
+measures:
+  count:
+    aggregate_type: count

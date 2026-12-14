@@ -1,0 +1,21 @@
+# Reference this view as se_sandbox_oscar__acl_fin_dim_age_bucket
+catalog: SE_SANDBOX
+schema: OSCAR
+table_name: ACL_FIN_DIM_AGE_BUCKET
+
+dimensions:
+  age_bucket:
+    sql: '"AGE_BUCKET"'
+
+  age_bucket_sort:
+    sql: '"AGE_BUCKET_SORT"'
+
+  age_group:
+    sql: '"AGE_GROUP"'
+
+  age_group_sort:
+    sql: '"AGE_GROUP_SORT"'
+
+measures:
+  count:
+    aggregate_type: count

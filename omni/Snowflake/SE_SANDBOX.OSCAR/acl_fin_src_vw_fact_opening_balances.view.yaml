@@ -1,0 +1,30 @@
+# Reference this view as se_sandbox_oscar__acl_fin_src_vw_fact_opening_balances
+catalog: SE_SANDBOX
+schema: OSCAR
+table_name: ACL_FIN_SRC_VW_FACT_OPENING_BALANCES
+
+dimensions:
+  finperiod:
+    sql: '"FINPERIOD"'
+
+  finyear:
+    sql: '"FINYEAR"'
+
+  version:
+    sql: '"VERSION"'
+
+  valuenumeric:
+    sql: '"VALUENUMERIC"'
+
+  businessunit:
+    sql: '"BUSINESSUNIT"'
+
+  costcentre:
+    sql: '"COSTCENTRE"'
+
+  naturalaccount:
+    sql: '"NATURALACCOUNT"'
+
+measures:
+  count:
+    aggregate_type: count

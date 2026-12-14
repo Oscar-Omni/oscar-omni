@@ -1,0 +1,30 @@
+# Reference this view as se_sandbox_oscar__acl_fin_fact_productivity
+catalog: SE_SANDBOX
+schema: OSCAR
+table_name: ACL_FIN_FACT_PRODUCTIVITY
+
+dimensions:
+  state:
+    sql: '"STATE"'
+
+  fortnight_end_date:
+    sql: '"FORTNIGHT_END_DATE"'
+
+  fn_period:
+    sql: '"FN_PERIOD"'
+
+  panels_fte_hr:
+    sql: '"PANELS_FTE_HR"'
+
+  target:
+    sql: '"TARGET"'
+
+  lower_target:
+    sql: '"LOWER_TARGET"'
+
+  upper_target:
+    sql: '"UPPER_TARGET"'
+
+measures:
+  count:
+    aggregate_type: count

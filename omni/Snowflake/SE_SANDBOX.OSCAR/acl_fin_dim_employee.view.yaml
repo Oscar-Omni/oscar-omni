@@ -1,0 +1,45 @@
+# Reference this view as se_sandbox_oscar__acl_fin_dim_employee
+catalog: SE_SANDBOX
+schema: OSCAR
+table_name: ACL_FIN_DIM_EMPLOYEE
+
+dimensions:
+  employee_code:
+    sql: '"EMPLOYEE_CODE"'
+
+  start_date:
+    sql: '"START_DATE"'
+
+  termination_date:
+    sql: '"TERMINATION_DATE"'
+
+  gender:
+    sql: '"GENDER"'
+
+  age:
+    sql: '"AGE"'
+
+  age_group:
+    sql: '"AGE_GROUP"'
+
+  business_unit:
+    sql: '"BUSINESS_UNIT"'
+
+  business_unit_description:
+    sql: '"BUSINESS_UNIT_DESCRIPTION"'
+
+  cost_centre_code:
+    sql: '"COST_CENTRE_CODE"'
+
+  employment_type_code:
+    sql: '"EMPLOYMENT_TYPE_CODE"'
+
+  tenure_latest:
+    sql: '"TENURE_LATEST"'
+
+  tenure_group:
+    sql: '"TENURE_GROUP"'
+
+measures:
+  count:
+    aggregate_type: count

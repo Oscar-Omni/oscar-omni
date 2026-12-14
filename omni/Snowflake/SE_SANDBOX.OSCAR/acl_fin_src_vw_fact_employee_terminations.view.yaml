@@ -1,0 +1,48 @@
+# Reference this view as se_sandbox_oscar__acl_fin_src_vw_fact_employee_terminations
+catalog: SE_SANDBOX
+schema: OSCAR
+table_name: ACL_FIN_SRC_VW_FACT_EMPLOYEE_TERMINATIONS
+
+dimensions:
+  dim_employee_key:
+    sql: '"DIM_EMPLOYEE_KEY"'
+
+  costcentrecode:
+    sql: '"COSTCENTRECODE"'
+
+  termination_date:
+    sql: '"TERMINATION_DATE"'
+
+  termination_reason:
+    sql: '"TERMINATION_REASON"'
+
+  term_description:
+    sql: '"TERM_DESCRIPTION"'
+
+  term_cessation_reason:
+    sql: '"TERM_CESSATION_REASON"'
+
+  weekly_contracted_hours:
+    sql: '"WEEKLY_CONTRACTED_HOURS"'
+
+  termination_sum:
+    sql: '"TERMINATION_SUM"'
+
+  statuscode:
+    sql: '"STATUSCODE"'
+
+  tenure_group:
+    sql: '"TENURE_GROUP"'
+
+  tenure_group_sort:
+    sql: '"TENURE_GROUP_SORT"'
+
+  tenure_latest:
+    sql: '"TENURE_LATEST"'
+
+  businessunit:
+    sql: '"BUSINESSUNIT"'
+
+measures:
+  count:
+    aggregate_type: count

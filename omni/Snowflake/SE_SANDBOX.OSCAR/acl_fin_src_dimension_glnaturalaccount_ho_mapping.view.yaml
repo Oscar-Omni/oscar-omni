@@ -1,0 +1,21 @@
+# Reference this view as se_sandbox_oscar__acl_fin_src_dimension_glnaturalaccount_ho_mapping
+catalog: SE_SANDBOX
+schema: OSCAR
+table_name: ACL_FIN_SRC_DIMENSION_GLNATURALACCOUNT_HO_MAPPING
+
+dimensions:
+  selection_code:
+    sql: '"SELECTION_CODE"'
+
+  description:
+    sql: '"DESCRIPTION"'
+
+  account_group:
+    sql: '"ACCOUNT_GROUP"'
+
+  head_office_mapping:
+    sql: '"HEAD_OFFICE_MAPPING"'
+
+measures:
+  count:
+    aggregate_type: count

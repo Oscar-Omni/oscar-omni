@@ -1,0 +1,138 @@
+# Reference this view as se_sandbox_oscar__acl_fin_src_dimdate
+catalog: SE_SANDBOX
+schema: OSCAR
+table_name: ACL_FIN_SRC_DIMDATE
+
+dimensions:
+  date:
+    sql: '"DATE"'
+
+  datekey:
+    sql: '"DATEKEY"'
+
+  day:
+    sql: '"DAY"'
+
+  dayname:
+    sql: '"DAYNAME"'
+
+  daynameshort:
+    sql: '"DAYNAMESHORT"'
+
+  dayofweek:
+    sql: '"DAYOFWEEK"'
+
+  dayofyear:
+    sql: '"DAYOFYEAR"'
+
+  fiscalmonth:
+    sql: '"FISCALMONTH"'
+
+  fiscalperiod:
+    sql: '"FISCALPERIOD"'
+
+  fiscalquarter:
+    sql: '"FISCALQUARTER"'
+
+  fiscalquartername:
+    sql: '"FISCALQUARTERNAME"'
+
+  fiscalyear:
+    sql: '"FISCALYEAR"'
+
+  fiscalyearenddate:
+    sql: '"FISCALYEARENDDATE"'
+
+  fiscalyearname:
+    sql: '"FISCALYEARNAME"'
+
+  fiscalyearshortname:
+    sql: '"FISCALYEARSHORTNAME"'
+
+  fiscalyearstartdate:
+    sql: '"FISCALYEARSTARTDATE"'
+
+  holidayname:
+    sql: '"HOLIDAYNAME"'
+
+  ispublicholiday:
+    sql: '"ISPUBLICHOLIDAY"'
+
+  isweekday:
+    sql: '"ISWEEKDAY"'
+
+  isweekend:
+    sql: '"ISWEEKEND"'
+
+  month:
+    sql: '"MONTH"'
+
+  monthenddate:
+    sql: '"MONTHENDDATE"'
+
+  monthname:
+    sql: '"MONTHNAME"'
+
+  monthnameshort:
+    sql: '"MONTHNAMESHORT"'
+
+  monthstartdate:
+    sql: '"MONTHSTARTDATE"'
+
+  monthyear:
+    sql: '"MONTHYEAR"'
+
+  monthyearkey:
+    sql: '"MONTHYEARKEY"'
+
+  quarter:
+    sql: '"QUARTER"'
+
+  quarterenddate:
+    sql: '"QUARTERENDDATE"'
+
+  quartername:
+    sql: '"QUARTERNAME"'
+
+  quarterstartdate:
+    sql: '"QUARTERSTARTDATE"'
+
+  weekenddate:
+    sql: '"WEEKENDDATE"'
+
+  weekofyeariso:
+    sql: '"WEEKOFYEARISO"'
+
+  weekstartdate:
+    sql: '"WEEKSTARTDATE"'
+
+  year:
+    sql: '"YEAR"'
+
+  yearenddate:
+    sql: '"YEARENDDATE"'
+
+  yearstartdate:
+    sql: '"YEARSTARTDATE"'
+
+  monthyear_display:
+    sql: '"MONTHYEAR_DISPLAY"'
+
+  isfytdmonth:
+    sql: '"ISFYTDMONTH"'
+
+  isbeforefytd:
+    sql: '"ISBEFOREFYTD"'
+
+  ismedicaredataavailable:
+    sql: '"ISMEDICAREDATAAVAILABLE"'
+
+  islast12months:
+    sql: '"ISLAST12MONTHS"'
+
+  islast13months:
+    sql: '"ISLAST13MONTHS"'
+
+measures:
+  count:
+    aggregate_type: count

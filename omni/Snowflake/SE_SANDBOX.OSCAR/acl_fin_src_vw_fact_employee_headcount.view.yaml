@@ -1,0 +1,24 @@
+# Reference this view as se_sandbox_oscar__acl_fin_src_vw_fact_employee_headcount
+catalog: SE_SANDBOX
+schema: OSCAR
+table_name: ACL_FIN_SRC_VW_FACT_EMPLOYEE_HEADCOUNT
+
+dimensions:
+  headcount:
+    sql: '"HEADCOUNT"'
+
+  weekly_contracted_hours:
+    sql: '"WEEKLY_CONTRACTED_HOURS"'
+
+  month_end_date:
+    sql: '"MONTH_END_DATE"'
+
+  contracted_fte:
+    sql: '"CONTRACTED_FTE"'
+
+  employee_key:
+    sql: '"EMPLOYEE_KEY"'
+
+measures:
+  count:
+    aggregate_type: count

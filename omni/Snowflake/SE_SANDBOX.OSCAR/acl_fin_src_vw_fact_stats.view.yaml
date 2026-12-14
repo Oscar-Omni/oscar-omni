@@ -1,0 +1,57 @@
+# Reference this view as se_sandbox_oscar__acl_fin_src_vw_fact_stats
+catalog: SE_SANDBOX
+schema: OSCAR
+table_name: ACL_FIN_SRC_VW_FACT_STATS
+
+dimensions:
+  finperiod:
+    sql: '"FINPERIOD"'
+
+  finyear:
+    sql: '"FINYEAR"'
+
+  version:
+    sql: '"VERSION"'
+
+  statnaturalaccount:
+    sql: '"STATNATURALACCOUNT"'
+
+  statbusinessunit:
+    sql: '"STATBUSINESSUNIT"'
+
+  statcostcentre:
+    sql: '"STATCOSTCENTRE"'
+
+  measure:
+    sql: '"MEASURE"'
+
+  valuenumeric:
+    sql: '"VALUENUMERIC"'
+
+  valuestring:
+    sql: '"VALUESTRING"'
+
+  valuetype:
+    sql: '"VALUETYPE"'
+
+  valuetruncated:
+    sql: '"VALUETRUNCATED"'
+
+  loadbatchid:
+    sql: '"LOADBATCHID"'
+
+  loaddatetime:
+    sql: '"LOADDATETIME"'
+
+  loadprocess:
+    sql: '"LOADPROCESS"'
+
+  loaduser:
+    sql: '"LOADUSER"'
+
+  finyearperiod:
+    sql: '"FINYEARPERIOD"'
+
+measures:
+  count:
+    aggregate_type: count

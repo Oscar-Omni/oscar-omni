@@ -1,0 +1,138 @@
+# Reference this view as se_sandbox_oscar__acl_fin_dim_date
+catalog: SE_SANDBOX
+schema: OSCAR
+table_name: ACL_FIN_DIM_DATE
+
+dimensions:
+  date:
+    sql: '"DATE"'
+
+  date_key:
+    sql: '"DATE_KEY"'
+
+  day:
+    sql: '"DAY"'
+
+  day_name:
+    sql: '"DAY_NAME"'
+
+  day_name_short:
+    sql: '"DAY_NAME_SHORT"'
+
+  day_of_week:
+    sql: '"DAY_OF_WEEK"'
+
+  day_of_year:
+    sql: '"DAY_OF_YEAR"'
+
+  fiscal_month:
+    sql: '"FISCAL_MONTH"'
+
+  fiscal_period:
+    sql: '"FISCAL_PERIOD"'
+
+  fiscal_quarter:
+    sql: '"FISCAL_QUARTER"'
+
+  fiscal_quarter_name:
+    sql: '"FISCAL_QUARTER_NAME"'
+
+  fiscal_year:
+    sql: '"FISCAL_YEAR"'
+
+  fiscal_year_end_date:
+    sql: '"FISCAL_YEAR_END_DATE"'
+
+  fiscal_year_name:
+    sql: '"FISCAL_YEAR_NAME"'
+
+  fiscal_year_short_name:
+    sql: '"FISCAL_YEAR_SHORT_NAME"'
+
+  fiscal_year_start_date:
+    sql: '"FISCAL_YEAR_START_DATE"'
+
+  holiday_name:
+    sql: '"HOLIDAY_NAME"'
+
+  is_public_holiday:
+    sql: '"IS_PUBLIC_HOLIDAY"'
+
+  is_weekday:
+    sql: '"IS_WEEKDAY"'
+
+  is_weekend:
+    sql: '"IS_WEEKEND"'
+
+  month_number:
+    sql: '"MONTH_NUMBER"'
+
+  month_end_date:
+    sql: '"MONTH_END_DATE"'
+
+  month_name:
+    sql: '"MONTH_NAME"'
+
+  month_name_short:
+    sql: '"MONTH_NAME_SHORT"'
+
+  month_start_date:
+    sql: '"MONTH_START_DATE"'
+
+  month_year:
+    sql: '"MONTH_YEAR"'
+
+  month_year_key:
+    sql: '"MONTH_YEAR_KEY"'
+
+  quarter:
+    sql: '"QUARTER"'
+
+  quarter_end_date:
+    sql: '"QUARTER_END_DATE"'
+
+  quarter_name:
+    sql: '"QUARTER_NAME"'
+
+  quarter_start_date:
+    sql: '"QUARTER_START_DATE"'
+
+  week_end_date:
+    sql: '"WEEK_END_DATE"'
+
+  week_of_year_iso:
+    sql: '"WEEK_OF_YEAR_ISO"'
+
+  week_start_date:
+    sql: '"WEEK_START_DATE"'
+
+  year:
+    sql: '"YEAR"'
+
+  year_end_date:
+    sql: '"YEAR_END_DATE"'
+
+  year_start_date:
+    sql: '"YEAR_START_DATE"'
+
+  month:
+    sql: '"MONTH"'
+
+  is_fytd_month:
+    sql: '"IS_FYTD_MONTH"'
+
+  is_before_fytd:
+    sql: '"IS_BEFORE_FYTD"'
+
+  is_medicare_data_available:
+    sql: '"IS_MEDICARE_DATA_AVAILABLE"'
+
+  is_last_12_months:
+    sql: '"IS_LAST_12_MONTHS"'
+
+  is_last_13_months:
+    sql: '"IS_LAST_13_MONTHS"'
+
+measures:
+  count:
+    aggregate_type: count

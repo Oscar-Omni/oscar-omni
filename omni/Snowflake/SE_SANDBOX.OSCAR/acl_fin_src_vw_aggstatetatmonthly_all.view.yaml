@@ -1,0 +1,78 @@
+# Reference this view as se_sandbox_oscar__acl_fin_src_vw_aggstatetatmonthly_all
+catalog: SE_SANDBOX
+schema: OSCAR
+table_name: ACL_FIN_SRC_VW_AGGSTATETATMONTHLY_ALL
+
+dimensions:
+  servicemonth:
+    sql: '"SERVICEMONTH"'
+
+  statecode:
+    sql: '"STATECODE"'
+
+  journey:
+    sql: '"JOURNEY"'
+
+  urgentgrouping:
+    sql: '"URGENTGROUPING"'
+
+  totalrecords:
+    sql: '"TOTALRECORDS"'
+
+  excludedfromlabtat:
+    sql: '"EXCLUDEDFROMLABTAT"'
+
+  excludedfromcollectiontat:
+    sql: '"EXCLUDEDFROMCOLLECTIONTAT"'
+
+  unknownstaterecords:
+    sql: '"UNKNOWNSTATERECORDS"'
+
+  supersededrecords:
+    sql: '"SUPERSEDEDRECORDS"'
+
+  labsreported:
+    sql: '"LABSREPORTED"'
+
+  panelsreported:
+    sql: '"PANELSREPORTED"'
+
+  labtatcount:
+    sql: '"LABTATCOUNT"'
+
+  labtatsumminutes:
+    sql: '"LABTATSUMMINUTES"'
+
+  labtatavgminutes:
+    sql: '"LABTATAVGMINUTES"'
+
+  labtatmedianminutes:
+    sql: '"LABTATMEDIANMINUTES"'
+
+  labtatp90minutes:
+    sql: '"LABTATP90MINUTES"'
+
+  labtatp95minutes:
+    sql: '"LABTATP95MINUTES"'
+
+  collectiontatcount:
+    sql: '"COLLECTIONTATCOUNT"'
+
+  collectiontatsumminutes:
+    sql: '"COLLECTIONTATSUMMINUTES"'
+
+  collectiontatavgminutes:
+    sql: '"COLLECTIONTATAVGMINUTES"'
+
+  collectiontatmedianminutes:
+    sql: '"COLLECTIONTATMEDIANMINUTES"'
+
+  collectiontatp90minutes:
+    sql: '"COLLECTIONTATP90MINUTES"'
+
+  collectiontatp95minutes:
+    sql: '"COLLECTIONTATP95MINUTES"'
+
+measures:
+  count:
+    aggregate_type: count

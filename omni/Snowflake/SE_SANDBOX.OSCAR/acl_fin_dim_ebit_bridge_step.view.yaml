@@ -1,0 +1,18 @@
+# Reference this view as se_sandbox_oscar__acl_fin_dim_ebit_bridge_step
+catalog: SE_SANDBOX
+schema: OSCAR
+table_name: ACL_FIN_DIM_EBIT_BRIDGE_STEP
+
+dimensions:
+  step_order:
+    sql: '"STEP_ORDER"'
+
+  label:
+    sql: '"LABEL"'
+
+  is_total:
+    sql: '"IS_TOTAL"'
+
+measures:
+  count:
+    aggregate_type: count

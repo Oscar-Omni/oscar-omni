@@ -1,0 +1,51 @@
+# Reference this view as se_sandbox_oscar__acl_fin_src_vw_dim_glbusinessunit
+catalog: SE_SANDBOX
+schema: OSCAR
+table_name: ACL_FIN_SRC_VW_DIM_GLBUSINESSUNIT
+
+dimensions:
+  businessunitcode:
+    sql: '"BUSINESSUNITCODE"'
+
+  displayname:
+    sql: '"DISPLAYNAME"'
+
+  state_l1:
+    sql: '"STATE_L1"'
+
+  state_l2:
+    sql: '"STATE_L2"'
+
+  pa_l1:
+    sql: '"PA_L1"'
+
+  pa_l2:
+    sql: '"PA_L2"'
+
+  pa_l3:
+    sql: '"PA_L3"'
+
+  pa_l4:
+    sql: '"PA_L4"'
+
+  group_l1:
+    sql: '"GROUP_L1"'
+
+  group_l2:
+    sql: '"GROUP_L2"'
+
+  statesortpath:
+    sql: '"STATESORTPATH"'
+
+  pasortpath:
+    sql: '"PASORTPATH"'
+
+  groupsortpath:
+    sql: '"GROUPSORTPATH"'
+
+  state:
+    sql: '"STATE"'
+
+measures:
+  count:
+    aggregate_type: count

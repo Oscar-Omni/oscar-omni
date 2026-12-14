@@ -1,0 +1,18 @@
+# Reference this view as se_sandbox_oscar__acl_fin_dim_state
+catalog: SE_SANDBOX
+schema: OSCAR
+table_name: ACL_FIN_DIM_STATE
+
+dimensions:
+  state_code:
+    sql: '"STATE_CODE"'
+
+  state_name:
+    sql: '"STATE_NAME"'
+
+  sort_order:
+    sql: '"SORT_ORDER"'
+
+measures:
+  count:
+    aggregate_type: count

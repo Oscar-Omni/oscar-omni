@@ -1,0 +1,36 @@
+# Reference this view as se_sandbox_oscar__acl_fin_workforce_monthly
+catalog: SE_SANDBOX
+schema: OSCAR
+table_name: ACL_FIN_WORKFORCE_MONTHLY
+
+dimensions:
+  month_end_date:
+    sql: '"MONTH_END_DATE"'
+
+  period_date:
+    sql: '"PERIOD_DATE"'
+
+  business_unit:
+    sql: '"BUSINESS_UNIT"'
+
+  state:
+    sql: '"STATE"'
+
+  headcount:
+    sql: '"HEADCOUNT"'
+
+  contracted_fte:
+    sql: '"CONTRACTED_FTE"'
+
+  terminations:
+    sql: '"TERMINATIONS"'
+
+  headcount_ly:
+    sql: '"HEADCOUNT_LY"'
+
+  terminations_r12m:
+    sql: '"TERMINATIONS_R12M"'
+
+measures:
+  count:
+    aggregate_type: count

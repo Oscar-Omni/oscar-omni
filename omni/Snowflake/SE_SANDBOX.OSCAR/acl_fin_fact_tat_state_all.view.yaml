@@ -1,0 +1,57 @@
+# Reference this view as se_sandbox_oscar__acl_fin_fact_tat_state_all
+catalog: SE_SANDBOX
+schema: OSCAR
+table_name: ACL_FIN_FACT_TAT_STATE_ALL
+
+dimensions:
+  service_month:
+    sql: '"SERVICE_MONTH"'
+
+  state_code:
+    sql: '"STATE_CODE"'
+
+  journey:
+    sql: '"JOURNEY"'
+
+  urgent_grouping:
+    sql: '"URGENT_GROUPING"'
+
+  total_records:
+    sql: '"TOTAL_RECORDS"'
+
+  lab_tat_count:
+    sql: '"LAB_TAT_COUNT"'
+
+  lab_tat_sum_minutes:
+    sql: '"LAB_TAT_SUM_MINUTES"'
+
+  lab_tat_median_minutes:
+    sql: '"LAB_TAT_MEDIAN_MINUTES"'
+
+  lab_tat_p90_minutes:
+    sql: '"LAB_TAT_P90_MINUTES"'
+
+  lab_tat_p95_minutes:
+    sql: '"LAB_TAT_P95_MINUTES"'
+
+  collection_tat_count:
+    sql: '"COLLECTION_TAT_COUNT"'
+
+  collection_tat_sum_minutes:
+    sql: '"COLLECTION_TAT_SUM_MINUTES"'
+
+  collection_tat_median_minutes:
+    sql: '"COLLECTION_TAT_MEDIAN_MINUTES"'
+
+  collection_tat_p90_minutes:
+    sql: '"COLLECTION_TAT_P90_MINUTES"'
+
+  collection_tat_p95_minutes:
+    sql: '"COLLECTION_TAT_P95_MINUTES"'
+
+  panels_reported:
+    sql: '"PANELS_REPORTED"'
+
+measures:
+  count:
+    aggregate_type: count

@@ -1,0 +1,27 @@
+# Reference this view as se_sandbox_oscar__acl_fin_net_debt_monthly
+catalog: SE_SANDBOX
+schema: OSCAR
+table_name: ACL_FIN_NET_DEBT_MONTHLY
+
+dimensions:
+  period_date:
+    sql: '"PERIOD_DATE"'
+
+  version:
+    sql: '"VERSION"'
+
+  is_mtd:
+    sql: '"IS_MTD"'
+
+  row_label:
+    sql: '"ROW_LABEL"'
+
+  row_order:
+    sql: '"ROW_ORDER"'
+
+  amount:
+    sql: '"AMOUNT"'
+
+measures:
+  count:
+    aggregate_type: count

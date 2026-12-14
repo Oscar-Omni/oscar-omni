@@ -1,0 +1,24 @@
+# Reference this view as se_sandbox_oscar__acl_fin_dim_cost_centre
+catalog: SE_SANDBOX
+schema: OSCAR
+table_name: ACL_FIN_DIM_COST_CENTRE
+
+dimensions:
+  cost_centre_code:
+    sql: '"COST_CENTRE_CODE"'
+
+  gl_cost_centre_name:
+    sql: '"GL_COST_CENTRE_NAME"'
+
+  function_l1:
+    sql: '"FUNCTION_L1"'
+
+  function_l2:
+    sql: '"FUNCTION_L2"'
+
+  function_sort_path:
+    sql: '"FUNCTION_SORT_PATH"'
+
+measures:
+  count:
+    aggregate_type: count

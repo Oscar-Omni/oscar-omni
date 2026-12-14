@@ -1,0 +1,24 @@
+# Reference this view as se_sandbox_oscar__acl_fin_src_dimdateperiod
+catalog: SE_SANDBOX
+schema: OSCAR
+table_name: ACL_FIN_SRC_DIMDATEPERIOD
+
+dimensions:
+  date:
+    sql: '"DATE"'
+
+  datekey:
+    sql: '"DATEKEY"'
+
+  dateperiod:
+    sql: '"DATEPERIOD"'
+
+  sortkey:
+    sql: '"SORTKEY"'
+
+  reporting_cat:
+    sql: '"REPORTING_CAT"'
+
+measures:
+  count:
+    aggregate_type: count

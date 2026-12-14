@@ -1,0 +1,68 @@
+# Reference this view as se_sandbox_oscar__acl_fin_fact_claims
+catalog: SE_SANDBOX
+schema: OSCAR
+table_name: ACL_FIN_FACT_CLAIMS
+
+dimensions:
+  id:
+    sql: '"ID"'
+    format: ID
+    primary_key: true
+
+  department:
+    sql: '"DEPARTMENT"'
+
+  lab:
+    sql: '"LAB"'
+
+  date_first_posted:
+    sql: '"DATE_FIRST_POSTED"'
+
+  date_closed:
+    sql: '"DATE_CLOSED"'
+
+  incident_involved:
+    sql: '"INCIDENT_INVOLVED"'
+
+  incident_description:
+    sql: '"INCIDENT_DESCRIPTION"'
+
+  notification_date:
+    sql: '"NOTIFICATION_DATE"'
+
+  age:
+    sql: '"AGE"'
+
+  sex:
+    sql: '"SEX"'
+
+  outcome:
+    sql: '"OUTCOME"'
+
+  steps_taken_to_investigate_resolve:
+    sql: '"STEPS_TAKEN_TO_INVESTIGATE_RESOLVE"'
+
+  date_entered:
+    sql: '"DATE_ENTERED"'
+
+  investigations_finding:
+    sql: '"INVESTIGATIONS_FINDING"'
+
+  controls_implemented:
+    sql: '"CONTROLS_IMPLEMENTED"'
+
+  detail:
+    sql: '"DETAIL"'
+
+  incident_date:
+    sql: '"INCIDENT_DATE"'
+
+  state:
+    sql: '"STATE"'
+
+  days_to_close:
+    sql: '"DAYS_TO_CLOSE"'
+
+measures:
+  count:
+    aggregate_type: count

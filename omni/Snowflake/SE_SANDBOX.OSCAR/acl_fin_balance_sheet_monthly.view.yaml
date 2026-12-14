@@ -1,0 +1,54 @@
+# Reference this view as se_sandbox_oscar__acl_fin_balance_sheet_monthly
+catalog: SE_SANDBOX
+schema: OSCAR
+table_name: ACL_FIN_BALANCE_SHEET_MONTHLY
+
+dimensions:
+  period_date:
+    sql: '"PERIOD_DATE"'
+
+  fin_year:
+    sql: '"FIN_YEAR"'
+
+  version:
+    sql: '"VERSION"'
+
+  natural_account:
+    sql: '"NATURAL_ACCOUNT"'
+
+  natural_account_name:
+    sql: '"NATURAL_ACCOUNT_NAME"'
+
+  section:
+    sql: '"SECTION"'
+
+  section_order:
+    sql: '"SECTION_ORDER"'
+
+  category:
+    sql: '"CATEGORY"'
+
+  category_order:
+    sql: '"CATEGORY_ORDER"'
+
+  line:
+    sql: '"LINE"'
+
+  line_order:
+    sql: '"LINE_ORDER"'
+
+  opening_balance:
+    sql: '"OPENING_BALANCE"'
+
+  movement_ytd:
+    sql: '"MOVEMENT_YTD"'
+
+  balance:
+    sql: '"BALANCE"'
+
+  is_mtd:
+    sql: '"IS_MTD"'
+
+measures:
+  count:
+    aggregate_type: count

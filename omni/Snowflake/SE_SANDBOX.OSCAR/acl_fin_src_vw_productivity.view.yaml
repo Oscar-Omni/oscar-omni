@@ -1,0 +1,30 @@
+# Reference this view as se_sandbox_oscar__acl_fin_src_vw_productivity
+catalog: SE_SANDBOX
+schema: OSCAR
+table_name: ACL_FIN_SRC_VW_PRODUCTIVITY
+
+dimensions:
+  reportinggroup:
+    sql: '"REPORTINGGROUP"'
+
+  reportingperiodkey:
+    sql: '"REPORTINGPERIODKEY"'
+
+  panels_fte_hr:
+    sql: '"PANELS_FTE_HR"'
+
+  lowertarget:
+    sql: '"LOWERTARGET"'
+
+  uppertarget:
+    sql: '"UPPERTARGET"'
+
+  fnperiod:
+    sql: '"FNPERIOD"'
+
+  target:
+    sql: '"TARGET"'
+
+measures:
+  count:
+    aggregate_type: count

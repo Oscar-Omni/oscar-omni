@@ -1,0 +1,21 @@
+# Reference this view as se_sandbox_oscar__acl_fin_src_vw_episodes_and_panels
+catalog: SE_SANDBOX
+schema: OSCAR
+table_name: ACL_FIN_SRC_VW_EPISODES_AND_PANELS
+
+dimensions:
+  billingdatekey:
+    sql: '"BILLINGDATEKEY"'
+
+  requestinglab:
+    sql: '"REQUESTINGLAB"'
+
+  item:
+    sql: '"ITEM"'
+
+  value:
+    sql: '"VALUE"'
+
+measures:
+  count:
+    aggregate_type: count

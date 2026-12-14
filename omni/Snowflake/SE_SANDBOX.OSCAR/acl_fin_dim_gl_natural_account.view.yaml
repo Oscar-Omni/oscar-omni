@@ -1,0 +1,66 @@
+# Reference this view as se_sandbox_oscar__acl_fin_dim_gl_natural_account
+catalog: SE_SANDBOX
+schema: OSCAR
+table_name: ACL_FIN_DIM_GL_NATURAL_ACCOUNT
+
+dimensions:
+  natural_account:
+    sql: '"NATURAL_ACCOUNT"'
+
+  natural_account_name:
+    sql: '"NATURAL_ACCOUNT_NAME"'
+
+  rootname:
+    sql: '"ROOTNAME"'
+
+  path_text:
+    sql: '"PATH_TEXT"'
+
+  pl_group_cat:
+    sql: '"PL_GROUP_CAT"'
+
+  lvl:
+    sql: '"LVL"'
+
+  level1:
+    sql: '"LEVEL1"'
+
+  level2:
+    sql: '"LEVEL2"'
+
+  level3:
+    sql: '"LEVEL3"'
+
+  max_depth:
+    sql: '"MAX_DEPTH"'
+
+  reporting_category:
+    sql: '"REPORTING_CATEGORY"'
+
+  reporting_category_top:
+    sql: '"REPORTING_CATEGORY_TOP"'
+
+  account_type:
+    sql: '"ACCOUNT_TYPE"'
+
+  balance_sheet_category:
+    sql: '"BALANCE_SHEET_CATEGORY"'
+
+  level2_code:
+    sql: '"LEVEL2_CODE"'
+
+  level2_name:
+    sql: '"LEVEL2_NAME"'
+
+  bs_line_key:
+    sql: '"BS_LINE_KEY"'
+
+  account_group_code:
+    sql: '"ACCOUNT_GROUP_CODE"'
+
+  head_office_mapping:
+    sql: '"HEAD_OFFICE_MAPPING"'
+
+measures:
+  count:
+    aggregate_type: count

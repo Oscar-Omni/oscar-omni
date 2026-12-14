@@ -1,0 +1,21 @@
+# Reference this view as se_sandbox_oscar__acl_fin_dim_stat_natural_account
+catalog: SE_SANDBOX
+schema: OSCAR
+table_name: ACL_FIN_DIM_STAT_NATURAL_ACCOUNT
+
+dimensions:
+  stat_natural_account_code:
+    sql: '"STAT_NATURAL_ACCOUNT_CODE"'
+
+  natural_account:
+    sql: '"NATURAL_ACCOUNT"'
+
+  account_name:
+    sql: '"ACCOUNT_NAME"'
+
+  capex_account_name:
+    sql: '"CAPEX_ACCOUNT_NAME"'
+
+measures:
+  count:
+    aggregate_type: count

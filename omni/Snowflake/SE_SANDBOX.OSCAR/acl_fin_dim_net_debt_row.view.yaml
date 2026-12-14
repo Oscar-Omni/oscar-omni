@@ -1,0 +1,15 @@
+# Reference this view as se_sandbox_oscar__acl_fin_dim_net_debt_row
+catalog: SE_SANDBOX
+schema: OSCAR
+table_name: ACL_FIN_DIM_NET_DEBT_ROW
+
+dimensions:
+  row_label:
+    sql: '"ROW_LABEL"'
+
+  row_order:
+    sql: '"ROW_ORDER"'
+
+measures:
+  count:
+    aggregate_type: count

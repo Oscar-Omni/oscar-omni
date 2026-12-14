@@ -1,0 +1,18 @@
+# Reference this view as se_sandbox_oscar__acl_fin_guidance
+catalog: SE_SANDBOX
+schema: OSCAR
+table_name: ACL_FIN_GUIDANCE
+
+dimensions:
+  metric:
+    sql: '"METRIC"'
+
+  guidance_low_m:
+    sql: '"GUIDANCE_LOW_M"'
+
+  guidance_high_m:
+    sql: '"GUIDANCE_HIGH_M"'
+
+measures:
+  count:
+    aggregate_type: count

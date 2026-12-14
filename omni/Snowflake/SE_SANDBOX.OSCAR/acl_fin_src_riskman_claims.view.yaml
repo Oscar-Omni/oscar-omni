@@ -1,0 +1,65 @@
+# Reference this view as se_sandbox_oscar__acl_fin_src_riskman_claims
+catalog: SE_SANDBOX
+schema: OSCAR
+table_name: ACL_FIN_SRC_RISKMAN_CLAIMS
+
+dimensions:
+  id:
+    sql: '"ID"'
+    format: ID
+    primary_key: true
+
+  program:
+    sql: '"PROGRAM"'
+
+  clinicalarea:
+    sql: '"CLINICALAREA"'
+
+  datefirstposted:
+    sql: '"DATEFIRSTPOSTED"'
+
+  dateclosed:
+    sql: '"DATECLOSED"'
+
+  incidentinvolved:
+    sql: '"INCIDENTINVOLVED"'
+
+  description:
+    sql: '"DESCRIPTION"'
+
+  notificationdate:
+    sql: '"NOTIFICATIONDATE"'
+
+  age:
+    sql: '"AGE"'
+
+  sex:
+    sql: '"SEX"'
+
+  outcome:
+    sql: '"OUTCOME"'
+
+  stepstaken:
+    sql: '"STEPSTAKEN"'
+
+  dateentered:
+    sql: '"DATEENTERED"'
+
+  investigationsfinding:
+    sql: '"INVESTIGATIONSFINDING"'
+
+  controlsimplemented:
+    sql: '"CONTROLSIMPLEMENTED"'
+
+  detail:
+    sql: '"DETAIL"'
+
+  incidentdate:
+    sql: '"INCIDENTDATE"'
+
+  incident_location:
+    sql: '"INCIDENT_LOCATION"'
+
+measures:
+  count:
+    aggregate_type: count

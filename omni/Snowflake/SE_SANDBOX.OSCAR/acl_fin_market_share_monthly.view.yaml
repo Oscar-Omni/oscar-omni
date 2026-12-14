@@ -1,0 +1,27 @@
+# Reference this view as se_sandbox_oscar__acl_fin_market_share_monthly
+catalog: SE_SANDBOX
+schema: OSCAR
+table_name: ACL_FIN_MARKET_SHARE_MONTHLY
+
+dimensions:
+  period_date:
+    sql: '"PERIOD_DATE"'
+
+  state:
+    sql: '"STATE"'
+
+  acl_items:
+    sql: '"ACL_ITEMS"'
+
+  market_items:
+    sql: '"MARKET_ITEMS"'
+
+  acl_items_ly:
+    sql: '"ACL_ITEMS_LY"'
+
+  market_items_ly:
+    sql: '"MARKET_ITEMS_LY"'
+
+measures:
+  count:
+    aggregate_type: count

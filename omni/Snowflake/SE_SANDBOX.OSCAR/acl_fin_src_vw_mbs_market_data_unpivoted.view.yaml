@@ -1,0 +1,21 @@
+# Reference this view as se_sandbox_oscar__acl_fin_src_vw_mbs_market_data_unpivoted
+catalog: SE_SANDBOX
+schema: OSCAR
+table_name: ACL_FIN_SRC_VW_MBS_MARKET_DATA_UNPIVOTED
+
+dimensions:
+  item:
+    sql: '"ITEM"'
+
+  state:
+    sql: '"STATE"'
+
+  value:
+    sql: '"VALUE"'
+
+  monthkey:
+    sql: '"MONTHKEY"'
+
+measures:
+  count:
+    aggregate_type: count
