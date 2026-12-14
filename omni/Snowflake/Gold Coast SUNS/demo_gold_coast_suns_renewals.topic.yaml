@@ -1,0 +1,40 @@
+base_view: se_sandbox_oscar__demo_gold_coast_suns_renewals
+label: Renewals
+group_label: Gold Coast SUNS
+description: Synthetic Gold Coast SUNS renewal campaigns, one row per member due
+  to renew for a financial year.
+
+joins:
+  se_sandbox_oscar__demo_gold_coast_suns_members: {}
+  se_sandbox_oscar__demo_gold_coast_suns_tiers: {}
+  se_sandbox_oscar__demo_gold_coast_suns_local_areas: {}
+
+relationships:
+  - join_from_view: se_sandbox_oscar__demo_gold_coast_suns_renewals
+    join_to_view: se_sandbox_oscar__demo_gold_coast_suns_members
+    join_type: always_left
+    on_sql: ${se_sandbox_oscar__demo_gold_coast_suns_renewals.member_id} =
+      ${se_sandbox_oscar__demo_gold_coast_suns_members.member_id}
+    relationship_type: many_to_one
+
+  - join_from_view: se_sandbox_oscar__demo_gold_coast_suns_renewals
+    join_to_view: se_sandbox_oscar__demo_gold_coast_suns_tiers
+    join_type: always_left
+    on_sql: ${se_sandbox_oscar__demo_gold_coast_suns_renewals.prior_tier_id} =
+      ${se_sandbox_oscar__demo_gold_coast_suns_tiers.tier_id}
+    relationship_type: many_to_one
+
+  - join_from_view: se_sandbox_oscar__demo_gold_coast_suns_renewals
+    join_to_view: se_sandbox_oscar__demo_gold_coast_suns_local_areas
+    join_type: always_left
+    on_sql: ${se_sandbox_oscar__demo_gold_coast_suns_renewals.lga_code} =
+      ${se_sandbox_oscar__demo_gold_coast_suns_local_areas.code}
+    relationship_type: many_to_one
+
+ai_context: |
+  Synthetic Gold Coast SUNS renewal campaigns. One row per member due to renew for a financial year (everyone with an active membership the financial year before), FY2025 to FY2027, as at 30 Nov 2026.
+  The club's financial year runs 1 November to 31 October and is named by the year it ends; last financial year is FY2026 and this financial year is FY2027. The FY2027 campaign opened Mon 2 Nov 2026 and is one month old in this data.
+  renewal_pace is the like for like measure (renewed by 30 November); use it whenever this financial year is compared with last year or the campaign is still running. renewal_rate is the final rate and is complete only for FY2025 and FY2026; never compare FY2027 renewal_rate with a full year.
+  Tier on this topic is the tier the member held the season before. The Logan growth corridor is Logan, Ipswich and Scenic Rim; the Tweed growth corridor is Tweed.
+  members.renewal_propensity is a renewal propensity score (0 to 1, higher is more likely) for members still to renew for FY2027, synthetic, standing in for a score the club could build once its own Snowflake account is live; salesforce_contact_id is synthetic. Members still to renew have renewed_by_30_nov_flag = 0 for FY2027.
+  Say once that the data is synthetic. Invent no benchmark or target.

@@ -1,0 +1,9 @@
+base_view: se_sandbox_oscar__demo_gold_coast_suns_budget_scenarios
+label: Budget scenarios
+group_label: Gold Coast SUNS
+description: Three fixed scenario slots for the FY2027 membership budget planner app.
+
+joins: {}
+
+ai_context: |
+  Three fixed scenario slots for the synthetic FY2027 membership budget planner app. Saved values live in the input columns saved_label and saved_assumptions keyed on scenario_id. Not membership data.

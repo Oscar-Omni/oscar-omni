@@ -1,4 +1,7 @@
 # Reference this view as se_sandbox_oscar__demo_gold_coast_suns_members
+label: Members
+description: One row per synthetic Gold Coast SUNS member.
+
 catalog: SE_SANDBOX
 schema: OSCAR
 table_name: DEMO_GOLD_COAST_SUNS_MEMBERS
@@ -6,30 +9,64 @@ table_name: DEMO_GOLD_COAST_SUNS_MEMBERS
 dimensions:
   member_id:
     sql: '"MEMBER_ID"'
+    label: Member ID
     format: ID
+    primary_key: true
 
   salesforce_contact_id:
     sql: '"SALESFORCE_CONTACT_ID"'
+    label: Salesforce Contact Id
     format: ID
+    description: Synthetic id standing in for the member's Salesforce Contact Id.
+    synonyms: [ Salesforce id, contact id ]
 
   lga_code:
     sql: '"LGA_CODE"'
+    hidden: true
 
   home_state:
     sql: '"HOME_STATE"'
+    label: Home state
+    synonyms: [ interstate state ]
 
   home_region:
     sql: '"HOME_REGION"'
+    label: Home region
+    description: Gold Coast city, Logan growth corridor (Logan, Ipswich, Scenic
+      Rim), Tweed growth corridor, Brisbane and SEQ, Northern Rivers, or Rest of
+      Australia (no mapped LGA).
+    synonyms: [ catchment, growth corridor, rest of Australia, interstate ]
 
   tenure_years:
     sql: '"TENURE_YEARS"'
+    label: Tenure years
+    description: Consecutive seasons with an active membership up to FY2026.
+    synonyms: [ tenure, years as a member, loyalty ]
 
   renewal_propensity:
     sql: '"RENEWAL_PROPENSITY"'
+    label: Renewal propensity
+    format: "0.00"
+    description: Synthetic renewal propensity score (0 to 1, higher is more likely)
+      for members still to renew for FY2027 at 30 Nov 2026; empty for everyone
+      else.
+    synonyms: [ propensity, churn score, renewal score, lead score, likelihood to renew ]
 
   propensity_band:
     sql: '"PROPENSITY_BAND"'
+    label: Propensity band
+    description: At risk (under 0.45), Unsure (0.45 to under 0.70) or Likely (0.70
+      and over).
+    synonyms: [ at risk, likely, unsure ]
 
 measures:
   count:
     aggregate_type: count
+
+  avg_renewal_propensity:
+    sql: '"RENEWAL_PROPENSITY"'
+    label: Average renewal propensity
+    format: "0.00"
+    description: Average renewal propensity over members still to renew for FY2027.
+    aggregate_type: average
+    synonyms: [ average propensity ]

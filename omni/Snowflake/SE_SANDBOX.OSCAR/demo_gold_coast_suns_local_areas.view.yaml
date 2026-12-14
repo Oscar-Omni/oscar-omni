@@ -1,4 +1,8 @@
 # Reference this view as se_sandbox_oscar__demo_gold_coast_suns_local_areas
+label: Local areas
+description: Local government areas in the club's mapped catchment, South East
+  Queensland and the Northern Rivers of NSW (ABS 2024).
+
 catalog: SE_SANDBOX
 schema: OSCAR
 table_name: DEMO_GOLD_COAST_SUNS_LOCAL_AREAS
@@ -6,18 +10,25 @@ table_name: DEMO_GOLD_COAST_SUNS_LOCAL_AREAS
 dimensions:
   code:
     sql: '"CODE"'
+    label: LGA code
+    primary_key: true
 
   name:
     sql: '"NAME"'
+    label: LGA
+    synonyms: [ council area, local area, suburb area ]
 
   state:
     sql: '"STATE"'
+    label: LGA state
 
   longitude:
     sql: '"LONGITUDE"'
+    label: Longitude
 
   latitude:
     sql: '"LATITUDE"'
+    label: Latitude
 
 measures:
   count:

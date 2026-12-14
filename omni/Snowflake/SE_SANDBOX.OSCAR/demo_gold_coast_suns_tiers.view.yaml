@@ -1,4 +1,8 @@
 # Reference this view as se_sandbox_oscar__demo_gold_coast_suns_tiers
+label: Tiers
+description: Six synthetic Gold Coast SUNS membership tiers with invented 2026
+  and 2027 list prices incl GST.
+
 catalog: SE_SANDBOX
 schema: OSCAR
 table_name: DEMO_GOLD_COAST_SUNS_TIERS
@@ -6,25 +10,41 @@ table_name: DEMO_GOLD_COAST_SUNS_TIERS
 dimensions:
   tier_id:
     sql: '"TIER_ID"'
+    label: Tier ID
     format: ID
+    primary_key: true
 
   tier_name:
     sql: '"TIER_NAME"'
+    label: Tier
+    order_by_field: tier_order
+    synonyms: [ membership type, product, package, last season's tier ]
 
   tier_order:
     sql: '"TIER_ORDER"'
+    label: Tier order
+    hidden: true
 
   tier_group:
     sql: '"TIER_GROUP"'
+    label: Tier group
+    synonyms: [ ticketed or non ticketed ]
 
   price_2026_aud:
     sql: '"PRICE_2026_AUD"'
+    label: 2026 price
+    format: $#,##0
 
   price_2027_aud:
     sql: '"PRICE_2027_AUD"'
+    label: 2027 price
+    format: $#,##0
 
   price_change_2027_pct:
     sql: '"PRICE_CHANGE_2027_PCT"'
+    label: 2027 price change
+    format: PERCENT_1
+    synonyms: [ price rise ]
 
 measures:
   count:

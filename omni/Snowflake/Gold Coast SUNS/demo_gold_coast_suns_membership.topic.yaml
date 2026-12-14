@@ -1,0 +1,49 @@
+base_view: se_sandbox_oscar__demo_gold_coast_suns_memberships
+label: Membership
+group_label: Gold Coast SUNS
+description: Synthetic Gold Coast SUNS membership sales, one row per membership
+  record, 1 Nov 2024 to 30 Nov 2026.
+
+fields:
+  [
+    all_views.*,
+    -se_sandbox_oscar__demo_gold_coast_suns_members.renewal_propensity,
+    -se_sandbox_oscar__demo_gold_coast_suns_members.propensity_band,
+    -se_sandbox_oscar__demo_gold_coast_suns_members.avg_renewal_propensity
+  ]
+
+joins:
+  se_sandbox_oscar__demo_gold_coast_suns_members: {}
+  se_sandbox_oscar__demo_gold_coast_suns_tiers: {}
+  se_sandbox_oscar__demo_gold_coast_suns_local_areas: {}
+
+relationships:
+  - join_from_view: se_sandbox_oscar__demo_gold_coast_suns_memberships
+    join_to_view: se_sandbox_oscar__demo_gold_coast_suns_members
+    join_type: always_left
+    on_sql: ${se_sandbox_oscar__demo_gold_coast_suns_memberships.member_id} =
+      ${se_sandbox_oscar__demo_gold_coast_suns_members.member_id}
+    relationship_type: many_to_one
+
+  - join_from_view: se_sandbox_oscar__demo_gold_coast_suns_memberships
+    join_to_view: se_sandbox_oscar__demo_gold_coast_suns_tiers
+    join_type: always_left
+    on_sql: ${se_sandbox_oscar__demo_gold_coast_suns_memberships.tier_id} =
+      ${se_sandbox_oscar__demo_gold_coast_suns_tiers.tier_id}
+    relationship_type: many_to_one
+
+  - join_from_view: se_sandbox_oscar__demo_gold_coast_suns_memberships
+    join_to_view: se_sandbox_oscar__demo_gold_coast_suns_local_areas
+    join_type: always_left
+    on_sql: ${se_sandbox_oscar__demo_gold_coast_suns_memberships.lga_code} =
+      ${se_sandbox_oscar__demo_gold_coast_suns_local_areas.code}
+    relationship_type: many_to_one
+
+ai_context: |
+  Synthetic Gold Coast SUNS membership sales, 1 Nov 2024 to 30 Nov 2026, money in AUD. One row per membership record: a member's membership for one season, including comps and refunded ones.
+  The club's financial year runs 1 November to 31 October and is named by the year it ends: FY2027 is 1 Nov 2026 to 31 Oct 2027, FY2026 is 1 Nov 2025 to 31 Oct 2026, FY2025 is 1 Nov 2024 to 31 Oct 2025, and a 2027 membership is sold in FY2027.
+  Last financial year means FY2026. This financial year to date means FY2027 from 1 Nov 2026 to the latest data, 30 Nov 2026 (fy_month 1). The same point last financial year means FY2026 fy_month 1, 1 to 30 Nov 2025. Filter periods with memberships.financial_year and memberships.fy_month, never calendar years.
+  Membership revenue always means membership_revenue: paid, ex GST, net of refunds, comps count zero. Members, paid members, member count and active members always mean active_members. Never count rows for members and never sum paid amounts for revenue; membership_records, gross_sales_incl_gst and refunds_incl_gst exist only to reconcile other systems.
+  member_type: Renewing held an active membership the financial year before, Returning lapsed at least one season, New never held one. To say whether a change is renewals or new members, compare renewing_members with active_members by member_type.
+  Home regions group LGAs in South East Queensland and the Northern Rivers of NSW; the Logan growth corridor is Logan, Ipswich and Scenic Rim, the Tweed growth corridor is Tweed. Rest of Australia members have no LGA.
+  Say once that the data is synthetic. Invent no benchmark or target.
