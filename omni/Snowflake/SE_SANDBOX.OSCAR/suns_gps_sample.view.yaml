@@ -33,6 +33,15 @@ dimensions:
   on_ground:
     sql: '"ON_GROUND"'
 
+  opp_x:
+    sql: '"OPP_X"'
+
+  opp_y:
+    sql: '"OPP_Y"'
+
+  event:
+    sql: '"EVENT"'
+
 measures:
   count:
     aggregate_type: count

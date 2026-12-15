@@ -60,6 +60,39 @@ dimensions:
   avg_y:
     sql: '"AVG_Y"'
 
+  matchup_name:
+    sql: '"MATCHUP_NAME"'
+
+  matchup_jumper:
+    sql: '"MATCHUP_JUMPER"'
+
+  avg_separation_m:
+    sql: '"AVG_SEPARATION_M"'
+
+  kicks:
+    sql: '"KICKS"'
+
+  handballs:
+    sql: '"HANDBALLS"'
+
+  marks:
+    sql: '"MARKS"'
+
+  contested_marks:
+    sql: '"CONTESTED_MARKS"'
+
+  tackles:
+    sql: '"TACKLES"'
+
+  hitouts:
+    sql: '"HITOUTS"'
+
+  goals:
+    sql: '"GOALS"'
+
+  behinds:
+    sql: '"BEHINDS"'
+
 measures:
   count:
     aggregate_type: count
