@@ -1,4 +1,7 @@
 # Reference this view as se_sandbox_oscar__demo_st_kilda_clubs
+label: Clubs
+description: The 18 AFL clubs (real clubs, synthetic data)
+
 catalog: SE_SANDBOX
 schema: OSCAR
 table_name: DEMO_ST_KILDA_CLUBS
@@ -6,15 +9,24 @@ table_name: DEMO_ST_KILDA_CLUBS
 dimensions:
   club_code:
     sql: '"CLUB_CODE"'
+    label: Club Code
+    format: ID
+    primary_key: true
 
   club_name:
     sql: '"CLUB_NAME"'
+    label: Club
+    synonyms: [ club, team ]
 
   club_state:
     sql: '"CLUB_STATE"'
+    label: Club State
 
   comparison_group:
     sql: '"COMPARISON_GROUP"'
+    label: Comparison Group
+    description: St Kilda for STK, Rest of AFL for the other 17 clubs
+    synonyms: [ us against the league, league comparison, rest of the competition ]
 
 measures:
   count:

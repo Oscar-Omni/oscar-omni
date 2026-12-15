@@ -1,0 +1,79 @@
+base_view: se_sandbox_oscar__demo_st_kilda_entries
+label: St Kilda Forward Entries (synthetic)
+group_label: St Kilda (synthetic)
+description: Every inside 50 by either team in St Kilda's 2025 and 2026 home and
+  away matches, with Saints numbers inside 50 at entry and what happened next.
+  Synthetic data.
+
+fields:
+  [
+    all_views.*,
+    -se_sandbox_oscar__demo_st_kilda_entries.match_date,
+    -se_sandbox_oscar__demo_st_kilda_entries.season,
+    -se_sandbox_oscar__demo_st_kilda_entries.venue_state,
+    -se_sandbox_oscar__demo_st_kilda_entries.saints_scoring_shot
+  ]
+
+joins:
+  se_sandbox_oscar__demo_st_kilda_matches:
+    se_sandbox_oscar__demo_st_kilda_rounds:
+      se_sandbox_oscar__demo_st_kilda_seasons: {}
+    se_sandbox_oscar__demo_st_kilda_venues: {}
+  se_sandbox_oscar__demo_st_kilda_players:
+    se_sandbox_oscar__demo_st_kilda_clubs: {}
+
+relationships:
+  - join_from_view: se_sandbox_oscar__demo_st_kilda_entries
+    join_to_view: se_sandbox_oscar__demo_st_kilda_matches
+    join_type: always_left
+    on_sql: ${se_sandbox_oscar__demo_st_kilda_entries.match_id} =
+      ${se_sandbox_oscar__demo_st_kilda_matches.match_id}
+    relationship_type: many_to_one
+
+  - join_from_view: se_sandbox_oscar__demo_st_kilda_matches
+    join_to_view: se_sandbox_oscar__demo_st_kilda_rounds
+    join_type: always_left
+    on_sql: ${se_sandbox_oscar__demo_st_kilda_matches.round_id} =
+      ${se_sandbox_oscar__demo_st_kilda_rounds.round_id}
+    relationship_type: many_to_one
+
+  - join_from_view: se_sandbox_oscar__demo_st_kilda_rounds
+    join_to_view: se_sandbox_oscar__demo_st_kilda_seasons
+    join_type: always_left
+    on_sql: ${se_sandbox_oscar__demo_st_kilda_rounds.season} =
+      ${se_sandbox_oscar__demo_st_kilda_seasons.season}
+    relationship_type: many_to_one
+
+  - join_from_view: se_sandbox_oscar__demo_st_kilda_matches
+    join_to_view: se_sandbox_oscar__demo_st_kilda_venues
+    join_type: always_left
+    on_sql: ${se_sandbox_oscar__demo_st_kilda_matches.venue_id} =
+      ${se_sandbox_oscar__demo_st_kilda_venues.venue_id}
+    relationship_type: many_to_one
+
+  - join_from_view: se_sandbox_oscar__demo_st_kilda_entries
+    join_to_view: se_sandbox_oscar__demo_st_kilda_players
+    join_type: always_left
+    on_sql: ${se_sandbox_oscar__demo_st_kilda_entries.entry_player_id} =
+      ${se_sandbox_oscar__demo_st_kilda_players.player_id}
+    relationship_type: many_to_one
+
+  - join_from_view: se_sandbox_oscar__demo_st_kilda_players
+    join_to_view: se_sandbox_oscar__demo_st_kilda_clubs
+    join_type: always_left
+    on_sql: ${se_sandbox_oscar__demo_st_kilda_players.club_code} =
+      ${se_sandbox_oscar__demo_st_kilda_clubs.club_code}
+    relationship_type: many_to_one
+
+ai_context: |-
+  Synthetic St Kilda Football Club data: an invented fixture and results on the real AFL clubs and venues, role coded synthetic players, nothing from the real 2025 or 2026 AFL season. Say the data is synthetic once.
+  Grain: one row per inside 50 entry by either team in St Kilda's home and away matches, 2025 and 2026.
+  We, us and our mean St Kilda; they and the opposition mean the opponent.
+  This season is the 2026 AFL season (Season = 2026, 12 March to 26 September 2026, already complete); last season is 2025.
+  Rounds 1 to 24 are home and away; St Kilda's bye is Round 12; finals are rounds 25 to 28 and St Kilda played none. Quarters are 1 to 4.
+  An inside 50 is a disposal that takes the ball inside the forward 50 arc, the area within 50 metres of the attacking goal; forward 50 and inside 50 refer to that arc.
+  Coordinates are normalised so St Kilda always attacks toward x = +80; the defensive half is x < 0.
+  Stoppages are chain origin Centre bounce or Stoppage.
+  Score per inside 50 means scoring shots (goals plus behinds) per inside 50, never points. Use Saints Score per Inside 50 for St Kilda and Opposition Score per Inside 50 for the opposition.
+  Saints Inside 50 at Entry counts Saints inside the fifty the ball entered at that second, from tracking. Group by it to separate entries with few Saints forward from supported entries.
+  Always use the Saints and Opposition measures, never raw sums of the flag columns. Filter periods with Round Number and Season, for example Rounds 1 to 11 of 2026 against Rounds 13 to 24 of 2026.

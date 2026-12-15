@@ -1,4 +1,8 @@
 # Reference this view as se_sandbox_oscar__demo_st_kilda_tracking
+label: Tracking
+description: One row per St Kilda player on the ground per second of game time,
+  23 matches of 2026 (synthetic, about 2.78 million rows)
+
 catalog: SE_SANDBOX
 schema: OSCAR
 table_name: DEMO_ST_KILDA_TRACKING
@@ -6,39 +10,129 @@ table_name: DEMO_ST_KILDA_TRACKING
 dimensions:
   match_id:
     sql: '"MATCH_ID"'
+    label: Tracking Match
     format: ID
 
   player_id:
     sql: '"PLAYER_ID"'
+    label: Tracking Player Id
     format: ID
+    hidden: true
 
   game_second:
     sql: '"GAME_SECOND"'
+    label: Tracking Game Second
+    format: ID
 
   quarter:
     sql: '"QUARTER"'
+    label: Tracking Quarter
+    format: ID
 
   match_date:
     sql: '"MATCH_DATE"'
+    label: Tracking Match Date
+    hidden: true
 
   x_m:
     sql: '"X_M"'
+    label: X (m)
+    format: number_1
+    description: Normalised so St Kilda always attacks toward +80; -80 is St Kilda's
+      defensive goal
 
   y_m:
     sql: '"Y_M"'
+    label: Y (m)
+    format: number_1
 
   speed_kmh:
     sql: '"SPEED_KMH"'
+    label: Speed km/h (row)
+    format: number_1
 
   zone:
     sql: '"ZONE"'
+    label: Zone
+    description: Forward 50, Forward half, Defensive half or Defensive 50, using 50
+      metre arcs from each goal
+    synonyms: [ where on the ground, area of the ground ]
 
   grid_x:
     sql: '"GRID_X"'
+    label: Grid X
+    format: ID
 
   grid_y:
     sql: '"GRID_Y"'
+    label: Grid Y
+    format: ID
+
+  tracking_key:
+    sql: ${match_id} || '|' || ${player_id} || '|' || ${game_second}::VARCHAR
+    label: Tracking Key
+    hidden: true
+    primary_key: true
 
 measures:
   count:
     aggregate_type: count
+
+  tracked_seconds:
+    label: Tracked Seconds
+    format: number_0
+    aggregate_type: count
+
+  minutes_on_ground:
+    sql: ${tracked_seconds} / 60.0
+    label: Minutes on Ground
+    format: number_0
+    description: Player minutes on the ground from tracking, one row a second
+    synonyms: [ minutes, time on ground from GPS ]
+
+  forward_50_seconds:
+    sql: CASE WHEN ${zone} = 'Forward 50' THEN 1 ELSE 0 END
+    label: Forward 50 Seconds
+    hidden: true
+    aggregate_type: sum
+
+  defensive_half_seconds:
+    sql: CASE WHEN ${zone} IN ('Defensive half', 'Defensive 50') THEN 1 ELSE 0 END
+    label: Defensive Half Seconds
+    hidden: true
+    aggregate_type: sum
+
+  forward_50_time_share:
+    sql: ${forward_50_seconds} / NULLIF(${tracked_seconds}, 0)
+    label: Forward 50 Time Share
+    format: percent_1
+    description: Share of tracked player time inside St Kilda's forward 50
+    synonyms: [ time in forward 50, forward presence ]
+
+  defensive_half_time_share:
+    sql: ${defensive_half_seconds} / NULLIF(${tracked_seconds}, 0)
+    label: Defensive Half Time Share
+    format: percent_1
+    description: Share of tracked player time in St Kilda's defensive half,
+      defensive 50 included
+    synonyms:
+      [
+        time in the defensive half,
+        numbers behind the ball,
+        defensive half pressure
+      ]
+
+  avg_speed_kmh:
+    sql: ${speed_kmh}
+    label: Average Speed km/h
+    format: number_1
+    aggregate_type: average
+    synonyms: [ speed, average speed ]
+
+  high_speed_minutes:
+    sql: CASE WHEN ${speed_kmh} >= 20 THEN 1 ELSE 0 END / 60.0
+    label: High Speed Minutes
+    format: number_1
+    description: Minutes at 20 km/h or faster (demo definition)
+    aggregate_type: sum
+    synonyms: [ high speed running, HSR ]

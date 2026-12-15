@@ -1,4 +1,8 @@
 # Reference this view as se_sandbox_oscar__demo_st_kilda_player_match_stats
+label: Player Match Stats
+description: One row per player per match, all 18 clubs, 2025 and 2026 including
+  finals (synthetic)
+
 catalog: SE_SANDBOX
 schema: OSCAR
 table_name: DEMO_ST_KILDA_PLAYER_MATCH_STATS
@@ -6,63 +10,224 @@ table_name: DEMO_ST_KILDA_PLAYER_MATCH_STATS
 dimensions:
   match_id:
     sql: '"MATCH_ID"'
+    label: Stats Match
     format: ID
 
   player_id:
     sql: '"PLAYER_ID"'
+    label: Stats Player Id
     format: ID
+    hidden: true
 
   match_date:
     sql: '"MATCH_DATE"'
+    label: Stats Match Date
+    hidden: true
 
   comparison_group:
     sql: '"COMPARISON_GROUP"'
+    label: Stats Comparison Group
+    hidden: true
 
   opponent:
     sql: '"OPPONENT"'
+    label: Stats Opponent
+    synonyms: [ opposition, who they played ]
 
   disposals:
     sql: '"DISPOSALS"'
+    label: Disposals (row)
 
   kicks:
     sql: '"KICKS"'
+    label: Kicks (row)
 
   handballs:
     sql: '"HANDBALLS"'
+    label: Handballs (row)
 
   marks:
     sql: '"MARKS"'
+    label: Marks (row)
 
   contested_possessions:
     sql: '"CONTESTED_POSSESSIONS"'
+    label: Contested Possessions (row)
 
   tackles:
     sql: '"TACKLES"'
+    label: Tackles (row)
 
   clearances:
     sql: '"CLEARANCES"'
+    label: Clearances (row)
 
   inside_50s:
     sql: '"INSIDE_50S"'
+    label: Inside 50s (row)
 
   metres_gained:
     sql: '"METRES_GAINED"'
+    label: Metres Gained (row)
 
   score_involvements:
     sql: '"SCORE_INVOLVEMENTS"'
+    label: Score Involvements (row)
 
   goals:
     sql: '"GOALS"'
+    label: Goals (row)
 
   behinds:
     sql: '"BEHINDS"'
+    label: Behinds (row)
 
   scoring_shots:
     sql: '"SCORING_SHOTS"'
+    label: Scoring Shots (row)
 
   time_on_ground_pct:
     sql: '"TIME_ON_GROUND_PCT"'
+    label: Time on Ground % (row)
+    format: number_1
+
+  player_match_key:
+    sql: ${match_id} || '|' || ${player_id}
+    label: Player Match Key
+    hidden: true
+    primary_key: true
 
 measures:
   count:
     aggregate_type: count
+
+  matches_played:
+    sql: ${match_id}
+    label: Matches Played
+    format: number_0
+    aggregate_type: count_distinct
+    synonyms: [ games, matches played ]
+
+  total_disposals:
+    sql: ${disposals}
+    label: Disposals
+    format: number_0
+    aggregate_type: sum
+    synonyms: [ disposals, possessions ]
+
+  disposals_per_match:
+    sql: ${total_disposals} / NULLIF(${matches_played}, 0)
+    label: Disposals per Match
+    format: number_1
+    synonyms: [ disposals a game ]
+
+  total_kicks:
+    sql: ${kicks}
+    label: Kicks
+    format: number_0
+    aggregate_type: sum
+
+  total_handballs:
+    sql: ${handballs}
+    label: Handballs
+    format: number_0
+    aggregate_type: sum
+
+  total_marks:
+    sql: ${marks}
+    label: Marks
+    format: number_0
+    aggregate_type: sum
+
+  total_contested_possessions:
+    sql: ${contested_possessions}
+    label: Contested Possessions
+    format: number_0
+    aggregate_type: sum
+    synonyms: [ contested ball ]
+
+  total_tackles:
+    sql: ${tackles}
+    label: Tackles
+    format: number_0
+    aggregate_type: sum
+    synonyms: [ pressure acts ]
+
+  total_clearances:
+    sql: ${clearances}
+    label: Clearances
+    format: number_0
+    aggregate_type: sum
+    synonyms: [ stoppage wins ]
+
+  total_inside_50s:
+    sql: ${inside_50s}
+    label: Inside 50s (players)
+    format: number_0
+    description: Inside 50s credited to players
+    aggregate_type: sum
+    synonyms: [ inside 50s by player ]
+
+  total_metres_gained:
+    sql: ${metres_gained}
+    label: Metres Gained
+    format: number_0
+    aggregate_type: sum
+
+  total_score_involvements:
+    sql: ${score_involvements}
+    label: Score Involvements
+    format: number_0
+    aggregate_type: sum
+
+  total_goals:
+    sql: ${goals}
+    label: Goals
+    format: number_0
+    aggregate_type: sum
+
+  total_behinds:
+    sql: ${behinds}
+    label: Behinds
+    format: number_0
+    aggregate_type: sum
+
+  total_scoring_shots:
+    sql: ${scoring_shots}
+    label: Scoring Shots (players)
+    format: number_0
+    aggregate_type: sum
+
+  total_points:
+    sql: ${total_goals} * 6 + ${total_behinds}
+    label: Points (players)
+    format: number_0
+    description: Points scored, 6 a goal and 1 a behind
+    synonyms: [ goals, behinds, points ]
+
+  team_score_per_inside_50:
+    sql: ${total_scoring_shots} / NULLIF(${total_inside_50s}, 0)
+    label: Team Score per Inside 50
+    format: percent_1
+    description: Scoring shots (goals plus behinds) per inside 50 for the players in
+      the query; per club or league wide. Not points
+    synonyms: [ team score per inside 50, league conversion ]
+
+  goal_accuracy:
+    sql: ${total_goals} / NULLIF(${total_scoring_shots}, 0)
+    label: Goal Accuracy
+    format: percent_1
+    synonyms: [ goal kicking accuracy, kicking for goal ]
+
+  score_involvements_per_match:
+    sql: ${total_score_involvements} / NULLIF(${matches_played}, 0)
+    label: Score Involvements per Match
+    format: number_1
+
+  avg_time_on_ground:
+    sql: ${time_on_ground_pct} / 100.0
+    label: Time on Ground
+    format: percent_0
+    description: Average share of game time on the ground
+    aggregate_type: average
+    synonyms: [ time on ground, TOG ]

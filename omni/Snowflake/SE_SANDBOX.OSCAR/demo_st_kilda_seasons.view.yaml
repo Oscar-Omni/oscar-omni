@@ -1,4 +1,7 @@
 # Reference this view as se_sandbox_oscar__demo_st_kilda_seasons
+label: Seasons
+description: AFL seasons; 2026 is this season, 2025 last season
+
 catalog: SE_SANDBOX
 schema: OSCAR
 table_name: DEMO_ST_KILDA_SEASONS
@@ -6,18 +9,26 @@ table_name: DEMO_ST_KILDA_SEASONS
 dimensions:
   season:
     sql: '"SEASON"'
+    label: Season
+    format: ID
+    primary_key: true
+    synonyms: [ this season, last season, year ]
 
   season_label:
     sql: '"SEASON_LABEL"'
+    label: Season Label
 
   season_start:
     sql: '"SEASON_START"'
+    label: Season Start
 
   season_end:
     sql: '"SEASON_END"'
+    label: Season End
 
   is_this_season:
     sql: '"IS_THIS_SEASON"'
+    label: Is This Season
 
 measures:
   count:

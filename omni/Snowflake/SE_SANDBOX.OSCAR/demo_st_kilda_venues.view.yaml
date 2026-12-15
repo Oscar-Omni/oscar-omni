@@ -1,4 +1,7 @@
 # Reference this view as se_sandbox_oscar__demo_st_kilda_venues
+label: Venues
+description: AFL venues in the synthetic fixture with their real LGA and state
+
 catalog: SE_SANDBOX
 schema: OSCAR
 table_name: DEMO_ST_KILDA_VENUES
@@ -6,19 +9,29 @@ table_name: DEMO_ST_KILDA_VENUES
 dimensions:
   venue_id:
     sql: '"VENUE_ID"'
+    label: Venue Code
     format: ID
+    primary_key: true
 
   venue_name:
     sql: '"VENUE_NAME"'
+    label: Venue
+    synonyms: [ venue, ground, stadium ]
 
   lga_code:
     sql: '"LGA_CODE"'
+    label: Venue LGA Code
+    format: ID
 
   lga_name:
     sql: '"LGA_NAME"'
+    label: Venue LGA
 
   state:
     sql: '"STATE"'
+    label: Venue State
+    description: State the match was played in, Natural Earth admin1 names
+    synonyms: [ state played in, interstate ]
 
 measures:
   count:

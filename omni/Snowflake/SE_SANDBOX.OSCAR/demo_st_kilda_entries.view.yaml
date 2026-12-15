@@ -1,4 +1,8 @@
 # Reference this view as se_sandbox_oscar__demo_st_kilda_entries
+label: Entries
+description: One row per inside 50 entry by either team in St Kilda's home and
+  away matches, 2025 and 2026 (synthetic)
+
 catalog: SE_SANDBOX
 schema: OSCAR
 table_name: DEMO_ST_KILDA_ENTRIES
@@ -6,67 +10,230 @@ table_name: DEMO_ST_KILDA_ENTRIES
 dimensions:
   entry_id:
     sql: '"ENTRY_ID"'
+    label: Entry Id
     format: ID
+    primary_key: true
 
   match_id:
     sql: '"MATCH_ID"'
+    label: Entry Match
     format: ID
 
   match_date:
     sql: '"MATCH_DATE"'
+    label: Entry Match Date
+    hidden: true
 
   season:
     sql: '"SEASON"'
+    label: Entry Season
+    format: ID
+    hidden: true
 
   venue_state:
     sql: '"VENUE_STATE"'
+    label: Entry Venue State
+    hidden: true
 
   quarter:
     sql: '"QUARTER"'
+    label: Quarter
+    format: ID
+    synonyms: [ Q1, Q4, last quarter, qtr ]
 
   game_second:
     sql: '"GAME_SECOND"'
+    label: Game Second
+    format: ID
+    description: Seconds of game time since the opening bounce, on the same clock as
+      tracking
 
   attacking_team:
     sql: '"ATTACKING_TEAM"'
+    label: Attacking Team
+    description: St Kilda or Opposition
+    synonyms: [ team, side ]
 
   saints_entry:
     sql: '"SAINTS_ENTRY"'
+    label: Saints Entry Flag
+    description: 1 when St Kilda took the ball inside 50, else 0
 
   opponent:
     sql: '"OPPONENT"'
+    label: Opponent
+    synonyms: [ opposition club, who we played, opposition ]
 
   entry_player_id:
     sql: '"ENTRY_PLAYER_ID"'
+    label: Entry Player Id
     format: ID
+    hidden: true
 
   chain_origin:
     sql: '"CHAIN_ORIGIN"'
+    label: Chain Origin
+    description: How the possession chain started. Stoppages are Centre bounce or Stoppage
+    synonyms: [ stoppages, centre bounce, turnover, transition, kick-in, chain start ]
 
   entry_channel:
     sql: '"ENTRY_CHANNEL"'
+    label: Entry Channel
+    description: Left side, Corridor or Right side; Corridor when the entry disposal
+      is within 20 metres of the centre line
+    synonyms: [ channel, corridor, boundary side, left side, right side ]
 
   entry_x_m:
     sql: '"ENTRY_X_M"'
+    label: Entry X (m)
+    format: number_1
+    description: x of the entry disposal; St Kilda entries attack toward +80
 
   entry_y_m:
     sql: '"ENTRY_Y_M"'
+    label: Entry Y (m)
+    format: number_1
 
   saints_in_50:
     sql: '"SAINTS_IN_50"'
+    label: Saints Inside 50 at Entry
+    format: ID
+    description: Saints inside the fifty the ball entered at that second, counted
+      from tracking (2026). Forwards in St Kilda's forward 50 on Saints entries,
+      defenders in the defensive 50 on opposition entries
+    synonyms:
+      [
+        forward numbers,
+        numbers at the fall of the ball,
+        defenders back,
+        Saints inside 50
+      ]
 
   outcome:
     sql: '"OUTCOME"'
+    label: Outcome
+    description: What happened next in the chain - Goal, Behind, Rebound 50 or
+      Stoppage or out
+    synonyms: [ what happens next, result, goal, behind, rebound ]
 
   scoring_shot:
     sql: '"SCORING_SHOT"'
+    label: Scoring Shot Flag
 
   saints_scoring_shot:
     sql: '"SAINTS_SCORING_SHOT"'
+    label: Saints Scoring Shot Flag
+    hidden: true
 
   points:
     sql: '"POINTS"'
+    label: Points
+    description: 6 for a goal, 1 for a behind, else 0
+
+  game_clock:
+    sql: LPAD(FLOOR(${game_second} / 60)::VARCHAR, 3, '0') || ':' ||
+      LPAD(MOD(${game_second}, 60)::VARCHAR, 2, '0')
+    label: Game Clock
+    description: Minutes and seconds of game time since the opening bounce
 
 measures:
   count:
     aggregate_type: count
+
+  entry_count:
+    label: Entries (Both Teams)
+    format: number_0
+    description: Inside 50 entries by either team
+    aggregate_type: count
+
+  saints_inside_50s:
+    sql: ${saints_entry}
+    label: Saints Inside 50s
+    format: number_0
+    description: St Kilda inside 50 entries
+    aggregate_type: sum
+    synonyms: [ inside 50s, entries, forward 50 entries, I50s, i50 ]
+
+  match_count:
+    sql: ${match_id}
+    label: Matches
+    format: number_0
+    aggregate_type: count_distinct
+
+  saints_inside_50s_per_match:
+    sql: ${saints_inside_50s} / NULLIF(${match_count}, 0)
+    label: Saints Inside 50s per Match
+    format: number_1
+    description: St Kilda inside 50s per match
+    synonyms: [ inside 50s a match, entries per game ]
+
+  saints_scoring_shots:
+    sql: ${saints_scoring_shot}
+    label: Saints Scoring Shots
+    format: number_0
+    description: St Kilda scoring shots (goals plus behinds) from inside 50 chains
+    aggregate_type: sum
+    synonyms: [ scoring shots, shots at goal ]
+
+  saints_score_per_inside_50:
+    sql: ${saints_scoring_shots} / NULLIF(${saints_inside_50s}, 0)
+    label: Saints Score per Inside 50
+    format: percent_1
+    description: Governed. St Kilda scoring shots (goal or behind) from the chain
+      after an inside 50, over St Kilda inside 50s. Scoring shots, never points
+    synonyms: [ score per inside 50, inside 50 conversion, scoring shot rate, conversion ]
+
+  saints_points:
+    sql: CASE WHEN ${saints_entry} = 1 THEN ${points} ELSE 0 END
+    label: Saints Points
+    format: number_0
+    description: St Kilda points from inside 50 chains; ties out to player goals and behinds
+    aggregate_type: sum
+    synonyms: [ points, score ]
+
+  saints_points_per_match:
+    sql: ${saints_points} / NULLIF(${match_count}, 0)
+    label: Saints Points per Match
+    format: number_1
+    synonyms: [ points a game, points per match ]
+
+  opp_inside_50s:
+    sql: CASE WHEN ${saints_entry} = 0 THEN 1 ELSE 0 END
+    label: Opposition Inside 50s
+    format: number_0
+    aggregate_type: sum
+    synonyms: [ opposition inside 50s, inside 50s against ]
+
+  opp_inside_50s_per_match:
+    sql: ${opp_inside_50s} / NULLIF(${match_count}, 0)
+    label: Opposition Inside 50s per Match
+    format: number_1
+
+  opp_scoring_shots:
+    sql: CASE WHEN ${saints_entry} = 0 THEN ${scoring_shot} ELSE 0 END
+    label: Opposition Scoring Shots
+    format: number_0
+    aggregate_type: sum
+
+  opp_score_per_inside_50:
+    sql: ${opp_scoring_shots} / NULLIF(${opp_inside_50s}, 0)
+    label: Opposition Score per Inside 50
+    format: percent_1
+    description: Opposition scoring shots per inside 50 against St Kilda; lower is
+      better defence
+    synonyms: [ opposition score per inside 50, defence, conversion against ]
+
+  saints_rebounded:
+    sql: CASE WHEN ${saints_entry} = 1 AND ${outcome} = 'Rebound 50' THEN 1 ELSE 0
+      END
+    label: Saints Entries Rebounded
+    format: number_0
+    aggregate_type: sum
+
+  saints_rebound_50_rate:
+    sql: ${saints_rebounded} / NULLIF(${saints_inside_50s}, 0)
+    label: Saints Rebound 50 Rate
+    format: percent_1
+    description: Share of St Kilda entries the opposition rebounded out of the fifty
+      in the same chain
+    synonyms: [ rebound 50s, rebounded entries ]

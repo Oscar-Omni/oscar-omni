@@ -1,4 +1,8 @@
 # Reference this view as se_sandbox_oscar__demo_st_kilda_situation_slots
+label: Situation Slots
+description: Four fixed saved game situation definitions for the Game situation
+  workbench app
+
 catalog: SE_SANDBOX
 schema: OSCAR
 table_name: DEMO_ST_KILDA_SITUATION_SLOTS
@@ -6,29 +10,44 @@ table_name: DEMO_ST_KILDA_SITUATION_SLOTS
 dimensions:
   scenario_id:
     sql: '"SCENARIO_ID"'
+    label: Scenario Id
     format: ID
+    primary_key: true
+    synonyms: [ situation, definition, slot ]
 
   slot_order:
     sql: '"SLOT_ORDER"'
+    label: Slot Order
 
   default_label:
     sql: '"DEFAULT_LABEL"'
+    label: Default Label
 
   editable:
     sql: '"EDITABLE"'
+    label: Editable
 
   default_max_saints_in_50:
     sql: '"DEFAULT_MAX_SAINTS_IN_50"'
+    label: Default Max Saints In 50
 
   default_origins:
     sql: '"DEFAULT_ORIGINS"'
+    label: Default Origins
 
   default_channels:
     sql: '"DEFAULT_CHANNELS"'
+    label: Default Channels
 
   default_target_share:
     sql: '"DEFAULT_TARGET_SHARE"'
+    label: Default Target Share
+    format: percent_0
 
 measures:
   count:
+    aggregate_type: count
+
+  slot_count:
+    label: Slots
     aggregate_type: count

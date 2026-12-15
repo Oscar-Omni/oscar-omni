@@ -1,4 +1,7 @@
 # Reference this view as se_sandbox_oscar__demo_st_kilda_matches
+label: Matches
+description: One row per AFL match in the synthetic fixture
+
 catalog: SE_SANDBOX
 schema: OSCAR
 table_name: DEMO_ST_KILDA_MATCHES
@@ -6,24 +9,35 @@ table_name: DEMO_ST_KILDA_MATCHES
 dimensions:
   match_id:
     sql: '"MATCH_ID"'
+    label: Match
     format: ID
+    description: Season, round, home club and away club, for example 2026-R21-HAW-STK
+    primary_key: true
 
   round_id:
     sql: '"ROUND_ID"'
+    label: Match Round Id
     format: ID
+    hidden: true
 
   match_date:
     sql: '"MATCH_DATE"'
+    label: Match Date
+    synonyms: [ game day, date ]
 
   venue_id:
     sql: '"VENUE_ID"'
+    label: Match Venue Code
     format: ID
+    hidden: true
 
   home_club_code:
     sql: '"HOME_CLUB_CODE"'
+    label: Home Club
 
   away_club_code:
     sql: '"AWAY_CLUB_CODE"'
+    label: Away Club
 
 measures:
   count:

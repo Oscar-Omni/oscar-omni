@@ -1,4 +1,7 @@
 # Reference this view as se_sandbox_oscar__demo_st_kilda_players
+label: Players
+description: Role coded synthetic players, 44 per club; never a real player
+
 catalog: SE_SANDBOX
 schema: OSCAR
 table_name: DEMO_ST_KILDA_PLAYERS
@@ -6,19 +9,30 @@ table_name: DEMO_ST_KILDA_PLAYERS
 dimensions:
   player_id:
     sql: '"PLAYER_ID"'
+    label: Player Id
     format: ID
+    primary_key: true
 
   player_name:
     sql: '"PLAYER_NAME"'
+    label: Player
+    synonyms: [ player, who kicked it in, entry player ]
 
   club_code:
     sql: '"CLUB_CODE"'
+    label: Player Club Code
+    hidden: true
 
   position:
     sql: '"POSITION"'
+    label: Position
+    synonyms: [ role ]
 
   position_group:
     sql: '"POSITION_GROUP"'
+    label: Position Group
+    description: Forward, Midfield, Ruck or Defence
+    synonyms: [ forwards, mids, backs, line ]
 
 measures:
   count:

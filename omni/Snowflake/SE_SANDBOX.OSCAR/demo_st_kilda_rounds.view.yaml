@@ -1,4 +1,7 @@
 # Reference this view as se_sandbox_oscar__demo_st_kilda_rounds
+label: Rounds
+description: Rounds 1 to 24 are home and away, 25 to 28 are finals
+
 catalog: SE_SANDBOX
 schema: OSCAR
 table_name: DEMO_ST_KILDA_ROUNDS
@@ -6,22 +9,36 @@ table_name: DEMO_ST_KILDA_ROUNDS
 dimensions:
   round_id:
     sql: '"ROUND_ID"'
+    label: Round Id
     format: ID
+    primary_key: true
 
   season:
     sql: '"SEASON"'
+    label: Round Season
+    format: ID
+    description: Season of the round, the same as Season
 
   round_number:
     sql: '"ROUND_NUMBER"'
+    label: Round Number
+    format: ID
+    description: 1 to 24 home and away; 25 Finals week 1, 26 Semi finals, 27
+      Preliminary finals, 28 Grand Final. St Kilda's bye is Round 12
+    synonyms: [ round, rd ]
 
   round_label:
     sql: '"ROUND_LABEL"'
+    label: Round
 
   is_final:
     sql: '"IS_FINAL"'
+    label: Is Final
+    synonyms: [ finals, home and away ]
 
   round_start:
     sql: '"ROUND_START"'
+    label: Round Start
 
 measures:
   count:
