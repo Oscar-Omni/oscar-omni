@@ -1,3 +1,5 @@
+hidden: true
+
 base_view: se_sandbox_oscar__demo_gold_coast_suns_membership_budget
 label: Membership budget
 group_label: Gold Coast SUNS

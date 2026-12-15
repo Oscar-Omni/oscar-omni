@@ -1,3 +1,5 @@
+hidden: true
+
 base_view: se_sandbox_oscar__demo_gold_coast_suns_memberships
 label: Membership
 group_label: Gold Coast SUNS
