@@ -1,0 +1,34 @@
+# Reference this view as se_sandbox_oscar__demo_st_kilda_situation_slots
+catalog: SE_SANDBOX
+schema: OSCAR
+table_name: DEMO_ST_KILDA_SITUATION_SLOTS
+
+dimensions:
+  scenario_id:
+    sql: '"SCENARIO_ID"'
+    format: ID
+
+  slot_order:
+    sql: '"SLOT_ORDER"'
+
+  default_label:
+    sql: '"DEFAULT_LABEL"'
+
+  editable:
+    sql: '"EDITABLE"'
+
+  default_max_saints_in_50:
+    sql: '"DEFAULT_MAX_SAINTS_IN_50"'
+
+  default_origins:
+    sql: '"DEFAULT_ORIGINS"'
+
+  default_channels:
+    sql: '"DEFAULT_CHANNELS"'
+
+  default_target_share:
+    sql: '"DEFAULT_TARGET_SHARE"'
+
+measures:
+  count:
+    aggregate_type: count

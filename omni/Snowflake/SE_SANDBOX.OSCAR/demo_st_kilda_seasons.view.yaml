@@ -1,0 +1,24 @@
+# Reference this view as se_sandbox_oscar__demo_st_kilda_seasons
+catalog: SE_SANDBOX
+schema: OSCAR
+table_name: DEMO_ST_KILDA_SEASONS
+
+dimensions:
+  season:
+    sql: '"SEASON"'
+
+  season_label:
+    sql: '"SEASON_LABEL"'
+
+  season_start:
+    sql: '"SEASON_START"'
+
+  season_end:
+    sql: '"SEASON_END"'
+
+  is_this_season:
+    sql: '"IS_THIS_SEASON"'
+
+measures:
+  count:
+    aggregate_type: count

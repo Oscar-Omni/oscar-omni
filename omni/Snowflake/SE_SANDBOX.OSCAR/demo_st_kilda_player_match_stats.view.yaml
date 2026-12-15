@@ -1,0 +1,68 @@
+# Reference this view as se_sandbox_oscar__demo_st_kilda_player_match_stats
+catalog: SE_SANDBOX
+schema: OSCAR
+table_name: DEMO_ST_KILDA_PLAYER_MATCH_STATS
+
+dimensions:
+  match_id:
+    sql: '"MATCH_ID"'
+    format: ID
+
+  player_id:
+    sql: '"PLAYER_ID"'
+    format: ID
+
+  match_date:
+    sql: '"MATCH_DATE"'
+
+  comparison_group:
+    sql: '"COMPARISON_GROUP"'
+
+  opponent:
+    sql: '"OPPONENT"'
+
+  disposals:
+    sql: '"DISPOSALS"'
+
+  kicks:
+    sql: '"KICKS"'
+
+  handballs:
+    sql: '"HANDBALLS"'
+
+  marks:
+    sql: '"MARKS"'
+
+  contested_possessions:
+    sql: '"CONTESTED_POSSESSIONS"'
+
+  tackles:
+    sql: '"TACKLES"'
+
+  clearances:
+    sql: '"CLEARANCES"'
+
+  inside_50s:
+    sql: '"INSIDE_50S"'
+
+  metres_gained:
+    sql: '"METRES_GAINED"'
+
+  score_involvements:
+    sql: '"SCORE_INVOLVEMENTS"'
+
+  goals:
+    sql: '"GOALS"'
+
+  behinds:
+    sql: '"BEHINDS"'
+
+  scoring_shots:
+    sql: '"SCORING_SHOTS"'
+
+  time_on_ground_pct:
+    sql: '"TIME_ON_GROUND_PCT"'
+
+measures:
+  count:
+    aggregate_type: count

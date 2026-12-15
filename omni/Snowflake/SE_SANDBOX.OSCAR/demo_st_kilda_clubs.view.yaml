@@ -1,0 +1,21 @@
+# Reference this view as se_sandbox_oscar__demo_st_kilda_clubs
+catalog: SE_SANDBOX
+schema: OSCAR
+table_name: DEMO_ST_KILDA_CLUBS
+
+dimensions:
+  club_code:
+    sql: '"CLUB_CODE"'
+
+  club_name:
+    sql: '"CLUB_NAME"'
+
+  club_state:
+    sql: '"CLUB_STATE"'
+
+  comparison_group:
+    sql: '"COMPARISON_GROUP"'
+
+measures:
+  count:
+    aggregate_type: count

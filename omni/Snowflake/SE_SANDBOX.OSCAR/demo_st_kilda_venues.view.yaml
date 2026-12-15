@@ -1,0 +1,25 @@
+# Reference this view as se_sandbox_oscar__demo_st_kilda_venues
+catalog: SE_SANDBOX
+schema: OSCAR
+table_name: DEMO_ST_KILDA_VENUES
+
+dimensions:
+  venue_id:
+    sql: '"VENUE_ID"'
+    format: ID
+
+  venue_name:
+    sql: '"VENUE_NAME"'
+
+  lga_code:
+    sql: '"LGA_CODE"'
+
+  lga_name:
+    sql: '"LGA_NAME"'
+
+  state:
+    sql: '"STATE"'
+
+measures:
+  count:
+    aggregate_type: count

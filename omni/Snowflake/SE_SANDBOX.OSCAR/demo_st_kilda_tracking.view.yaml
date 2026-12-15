@@ -1,0 +1,44 @@
+# Reference this view as se_sandbox_oscar__demo_st_kilda_tracking
+catalog: SE_SANDBOX
+schema: OSCAR
+table_name: DEMO_ST_KILDA_TRACKING
+
+dimensions:
+  match_id:
+    sql: '"MATCH_ID"'
+    format: ID
+
+  player_id:
+    sql: '"PLAYER_ID"'
+    format: ID
+
+  game_second:
+    sql: '"GAME_SECOND"'
+
+  quarter:
+    sql: '"QUARTER"'
+
+  match_date:
+    sql: '"MATCH_DATE"'
+
+  x_m:
+    sql: '"X_M"'
+
+  y_m:
+    sql: '"Y_M"'
+
+  speed_kmh:
+    sql: '"SPEED_KMH"'
+
+  zone:
+    sql: '"ZONE"'
+
+  grid_x:
+    sql: '"GRID_X"'
+
+  grid_y:
+    sql: '"GRID_Y"'
+
+measures:
+  count:
+    aggregate_type: count

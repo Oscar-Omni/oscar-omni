@@ -1,0 +1,72 @@
+# Reference this view as se_sandbox_oscar__demo_st_kilda_entries
+catalog: SE_SANDBOX
+schema: OSCAR
+table_name: DEMO_ST_KILDA_ENTRIES
+
+dimensions:
+  entry_id:
+    sql: '"ENTRY_ID"'
+    format: ID
+
+  match_id:
+    sql: '"MATCH_ID"'
+    format: ID
+
+  match_date:
+    sql: '"MATCH_DATE"'
+
+  season:
+    sql: '"SEASON"'
+
+  venue_state:
+    sql: '"VENUE_STATE"'
+
+  quarter:
+    sql: '"QUARTER"'
+
+  game_second:
+    sql: '"GAME_SECOND"'
+
+  attacking_team:
+    sql: '"ATTACKING_TEAM"'
+
+  saints_entry:
+    sql: '"SAINTS_ENTRY"'
+
+  opponent:
+    sql: '"OPPONENT"'
+
+  entry_player_id:
+    sql: '"ENTRY_PLAYER_ID"'
+    format: ID
+
+  chain_origin:
+    sql: '"CHAIN_ORIGIN"'
+
+  entry_channel:
+    sql: '"ENTRY_CHANNEL"'
+
+  entry_x_m:
+    sql: '"ENTRY_X_M"'
+
+  entry_y_m:
+    sql: '"ENTRY_Y_M"'
+
+  saints_in_50:
+    sql: '"SAINTS_IN_50"'
+
+  outcome:
+    sql: '"OUTCOME"'
+
+  scoring_shot:
+    sql: '"SCORING_SHOT"'
+
+  saints_scoring_shot:
+    sql: '"SAINTS_SCORING_SHOT"'
+
+  points:
+    sql: '"POINTS"'
+
+measures:
+  count:
+    aggregate_type: count

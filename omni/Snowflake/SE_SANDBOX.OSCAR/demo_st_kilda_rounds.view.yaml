@@ -1,0 +1,28 @@
+# Reference this view as se_sandbox_oscar__demo_st_kilda_rounds
+catalog: SE_SANDBOX
+schema: OSCAR
+table_name: DEMO_ST_KILDA_ROUNDS
+
+dimensions:
+  round_id:
+    sql: '"ROUND_ID"'
+    format: ID
+
+  season:
+    sql: '"SEASON"'
+
+  round_number:
+    sql: '"ROUND_NUMBER"'
+
+  round_label:
+    sql: '"ROUND_LABEL"'
+
+  is_final:
+    sql: '"IS_FINAL"'
+
+  round_start:
+    sql: '"ROUND_START"'
+
+measures:
+  count:
+    aggregate_type: count

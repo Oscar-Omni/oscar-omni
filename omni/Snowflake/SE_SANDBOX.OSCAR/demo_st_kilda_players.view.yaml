@@ -1,0 +1,25 @@
+# Reference this view as se_sandbox_oscar__demo_st_kilda_players
+catalog: SE_SANDBOX
+schema: OSCAR
+table_name: DEMO_ST_KILDA_PLAYERS
+
+dimensions:
+  player_id:
+    sql: '"PLAYER_ID"'
+    format: ID
+
+  player_name:
+    sql: '"PLAYER_NAME"'
+
+  club_code:
+    sql: '"CLUB_CODE"'
+
+  position:
+    sql: '"POSITION"'
+
+  position_group:
+    sql: '"POSITION_GROUP"'
+
+measures:
+  count:
+    aggregate_type: count
