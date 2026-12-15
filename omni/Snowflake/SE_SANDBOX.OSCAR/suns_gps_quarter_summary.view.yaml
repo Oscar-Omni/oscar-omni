@@ -1,7 +1,7 @@
-# Reference this view as se_sandbox_oscar__nmfc_gps_quarter_summary
+# Reference this view as se_sandbox_oscar__suns_gps_quarter_summary
 catalog: SE_SANDBOX
 schema: OSCAR
-table_name: NMFC_GPS_QUARTER_SUMMARY
+table_name: SUNS_GPS_QUARTER_SUMMARY
 
 dimensions:
   game_id:

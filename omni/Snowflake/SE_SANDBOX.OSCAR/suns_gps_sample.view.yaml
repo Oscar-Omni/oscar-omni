@@ -1,7 +1,7 @@
-# Reference this view as se_sandbox_oscar__nmfc_gps_sample
+# Reference this view as se_sandbox_oscar__suns_gps_sample
 catalog: SE_SANDBOX
 schema: OSCAR
-table_name: NMFC_GPS_SAMPLE
+table_name: SUNS_GPS_SAMPLE
 
 dimensions:
   game_id:

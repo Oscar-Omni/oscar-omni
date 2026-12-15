@@ -1,7 +1,7 @@
-# Reference this view as se_sandbox_oscar__nmfc_gps_player
+# Reference this view as se_sandbox_oscar__suns_gps_player
 catalog: SE_SANDBOX
 schema: OSCAR
-table_name: NMFC_GPS_PLAYER
+table_name: SUNS_GPS_PLAYER
 
 dimensions:
   player_id:
