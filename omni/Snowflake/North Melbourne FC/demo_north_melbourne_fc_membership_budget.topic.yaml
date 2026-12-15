@@ -1,3 +1,5 @@
+hidden: true
+
 base_view: se_sandbox_oscar__demo_north_melbourne_fc_membership_budget
 label: North Melbourne membership budget (synthetic)
 group_label: North Melbourne FC

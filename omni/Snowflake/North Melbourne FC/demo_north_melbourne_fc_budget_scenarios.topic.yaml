@@ -1,3 +1,5 @@
+hidden: true
+
 base_view: se_sandbox_oscar__demo_north_melbourne_fc_budget_scenarios
 label: North Melbourne budget scenarios (synthetic)
 group_label: North Melbourne FC
