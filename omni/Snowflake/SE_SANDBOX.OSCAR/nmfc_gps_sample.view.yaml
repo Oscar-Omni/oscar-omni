@@ -1,0 +1,38 @@
+# Reference this view as se_sandbox_oscar__nmfc_gps_sample
+catalog: SE_SANDBOX
+schema: OSCAR
+table_name: NMFC_GPS_SAMPLE
+
+dimensions:
+  game_id:
+    sql: '"GAME_ID"'
+    format: ID
+
+  player_id:
+    sql: '"PLAYER_ID"'
+    format: ID
+
+  quarter:
+    sql: '"QUARTER"'
+
+  t_sec:
+    sql: '"T_SEC"'
+
+  game_sec:
+    sql: '"GAME_SEC"'
+
+  x:
+    sql: '"X"'
+
+  y:
+    sql: '"Y"'
+
+  speed_kmh:
+    sql: '"SPEED_KMH"'
+
+  on_ground:
+    sql: '"ON_GROUND"'
+
+measures:
+  count:
+    aggregate_type: count

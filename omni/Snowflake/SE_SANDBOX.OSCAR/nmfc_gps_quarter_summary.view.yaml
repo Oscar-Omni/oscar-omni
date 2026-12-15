@@ -1,0 +1,65 @@
+# Reference this view as se_sandbox_oscar__nmfc_gps_quarter_summary
+catalog: SE_SANDBOX
+schema: OSCAR
+table_name: NMFC_GPS_QUARTER_SUMMARY
+
+dimensions:
+  game_id:
+    sql: '"GAME_ID"'
+    format: ID
+
+  round_no:
+    sql: '"ROUND_NO"'
+
+  game_date:
+    sql: '"GAME_DATE"'
+
+  opponent:
+    sql: '"OPPONENT"'
+
+  player_id:
+    sql: '"PLAYER_ID"'
+    format: ID
+
+  player_name:
+    sql: '"PLAYER_NAME"'
+
+  jumper:
+    sql: '"JUMPER"'
+
+  position:
+    sql: '"POSITION"'
+
+  line:
+    sql: '"LINE"'
+
+  quarter:
+    sql: '"QUARTER"'
+
+  minutes_on_ground:
+    sql: '"MINUTES_ON_GROUND"'
+
+  distance_m:
+    sql: '"DISTANCE_M"'
+
+  hsr_m:
+    sql: '"HSR_M"'
+
+  sprints:
+    sql: '"SPRINTS"'
+
+  max_speed_kmh:
+    sql: '"MAX_SPEED_KMH"'
+
+  metres_per_min:
+    sql: '"METRES_PER_MIN"'
+
+  avg_x:
+    sql: '"AVG_X"'
+
+  avg_y:
+    sql: '"AVG_Y"'
+
+measures:
+  count:
+    aggregate_type: count
