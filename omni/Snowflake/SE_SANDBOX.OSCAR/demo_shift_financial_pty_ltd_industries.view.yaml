@@ -1,4 +1,7 @@
 # Reference this view as se_sandbox_oscar__demo_shift_financial_pty_ltd_industries
+label: Industries
+description: ANZSIC 2006 divisions used in the synthetic book
+
 catalog: SE_SANDBOX
 schema: OSCAR
 table_name: DEMO_SHIFT_FINANCIAL_PTY_LTD_INDUSTRIES
@@ -6,9 +9,13 @@ table_name: DEMO_SHIFT_FINANCIAL_PTY_LTD_INDUSTRIES
 dimensions:
   industry_code:
     sql: '"INDUSTRY_CODE"'
+    label: ANZSIC division code
+    primary_key: true
 
   industry_name:
     sql: '"INDUSTRY_NAME"'
+    label: Industry
+    synonyms: [ sector, ANZSIC division ]
 
 measures:
   count:

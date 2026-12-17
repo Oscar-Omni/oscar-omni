@@ -1,4 +1,8 @@
 # Reference this view as se_sandbox_oscar__demo_shift_financial_pty_ltd_introducers
+label: Introducers
+description: Origination sources. Shift direct, invented broker groups BRK-01 to
+  BRK-24 and invented supplier programs SUP-01 to SUP-06. Never real brokers.
+
 catalog: SE_SANDBOX
 schema: OSCAR
 table_name: DEMO_SHIFT_FINANCIAL_PTY_LTD_INTRODUCERS
@@ -6,13 +10,20 @@ table_name: DEMO_SHIFT_FINANCIAL_PTY_LTD_INTRODUCERS
 dimensions:
   introducer_id:
     sql: '"INTRODUCER_ID"'
+    label: Introducer ID
     format: ID
+    primary_key: true
 
   introducer_name:
     sql: '"INTRODUCER_NAME"'
+    label: Introducer
+    synonyms: [ broker group, aggregator, supplier program ]
 
   channel:
     sql: '"CHANNEL"'
+    label: Channel
+    description: Direct, Broker or Supplier partner
+    synonyms: [ broker, direct, supplier partner, origination channel ]
 
 measures:
   count:

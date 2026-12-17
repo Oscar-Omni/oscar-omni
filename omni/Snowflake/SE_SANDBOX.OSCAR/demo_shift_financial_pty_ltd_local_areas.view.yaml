@@ -1,4 +1,8 @@
 # Reference this view as se_sandbox_oscar__demo_shift_financial_pty_ltd_local_areas
+label: Local areas
+description: The 547 ABS 2024 local government areas. Facilities sit in 200 of
+  them; the rest stay blank.
+
 catalog: SE_SANDBOX
 schema: OSCAR
 table_name: DEMO_SHIFT_FINANCIAL_PTY_LTD_LOCAL_AREAS
@@ -6,18 +10,27 @@ table_name: DEMO_SHIFT_FINANCIAL_PTY_LTD_LOCAL_AREAS
 dimensions:
   code:
     sql: '"CODE"'
+    label: LGA code
+    description: ABS 2024 LGA code as text
+    primary_key: true
 
   name:
     sql: '"NAME"'
+    label: LGA
+    synonyms: [ council area, local area, suburb region ]
 
   state:
     sql: '"STATE"'
+    label: State
+    synonyms: [ territory ]
 
   longitude:
     sql: '"LONGITUDE"'
+    label: Longitude
 
   latitude:
     sql: '"LATITUDE"'
+    label: Latitude
 
 measures:
   count:

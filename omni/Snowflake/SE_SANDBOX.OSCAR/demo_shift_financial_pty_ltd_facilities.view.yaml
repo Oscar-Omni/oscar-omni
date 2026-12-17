@@ -1,4 +1,7 @@
 # Reference this view as se_sandbox_oscar__demo_shift_financial_pty_ltd_facilities
+label: Facilities
+description: One row per synthetic funded SME facility. Attributes are fixed at origination.
+
 catalog: SE_SANDBOX
 schema: OSCAR
 table_name: DEMO_SHIFT_FINANCIAL_PTY_LTD_FACILITIES
@@ -6,35 +9,62 @@ table_name: DEMO_SHIFT_FINANCIAL_PTY_LTD_FACILITIES
 dimensions:
   facility_id:
     sql: '"FACILITY_ID"'
+    label: Facility ID
     format: ID
+    primary_key: true
 
   introducer_id:
     sql: '"INTRODUCER_ID"'
     format: ID
+    hidden: true
 
   product:
     sql: '"PRODUCT"'
+    label: Product
+    description: Line of credit, Business loan or Trade finance
+    synonyms: [ line of credit, LOC, business loan, term loan, trade finance ]
 
   industry_code:
     sql: '"INDUSTRY_CODE"'
+    hidden: true
 
   lga_code:
     sql: '"LGA_CODE"'
+    hidden: true
 
   trading_history_band:
     sql: '"TRADING_HISTORY_BAND"'
+    label: Trading history at origination
+    description: Time in business when the facility was funded. Under 12 months, 12
+      to 24 months, 2 to 5 years, Over 5 years
+    synonyms: [ trading history, time in business, business age ]
 
   score_band:
     sql: '"SCORE_BAND"'
+    label: Score band
+    description: Credit score band at origination, A (strongest) to E
+    synonyms: [ risk grade, credit grade ]
 
   approval_path:
     sql: '"APPROVAL_PATH"'
+    label: Approval Path
+    description: Standard, or Broker fast track (an invented temporary policy for
+      broker applications from businesses under 12 months trading, 1 Feb to 30
+      Apr 2026 only)
+    synonyms: [ fast track, policy path ]
 
   origination_date:
     sql: '"ORIGINATION_DATE"'
+    label: Origination date
+    description: Funding date. Group by month or quarter for vintage or cohort analysis
+    synonyms: [ vintage, cohort, origination month, funded date ]
 
   limit_aud:
     sql: '"LIMIT_AUD"'
+    label: Limit (AUD)
+    format: audcurrency_0
+    description: Approved limit or loan amount at funding
+    synonyms: [ limit, loan amount, facility size ]
 
 measures:
   count:
