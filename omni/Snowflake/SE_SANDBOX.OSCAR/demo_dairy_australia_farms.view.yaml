@@ -1,0 +1,34 @@
+# Reference this view as se_sandbox_oscar__demo_dairy_australia_farms
+catalog: SE_SANDBOX
+schema: OSCAR
+table_name: DEMO_DAIRY_AUSTRALIA_FARMS
+
+dimensions:
+  farm_id:
+    sql: '"FARM_ID"'
+    format: ID
+
+  lga_code:
+    sql: '"LGA_CODE"'
+
+  water_position:
+    sql: '"WATER_POSITION"'
+
+  feeding_system:
+    sql: '"FEEDING_SYSTEM"'
+
+  herd_size_band:
+    sql: '"HERD_SIZE_BAND"'
+
+  first_supply_month:
+    sql: '"FIRST_SUPPLY_MONTH"'
+
+  last_supply_month:
+    sql: '"LAST_SUPPLY_MONTH"'
+
+  farm_status:
+    sql: '"FARM_STATUS"'
+
+measures:
+  count:
+    aggregate_type: count

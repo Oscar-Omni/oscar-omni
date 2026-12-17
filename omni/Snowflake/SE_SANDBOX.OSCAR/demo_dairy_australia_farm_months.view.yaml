@@ -1,0 +1,73 @@
+# Reference this view as se_sandbox_oscar__demo_dairy_australia_farm_months
+catalog: SE_SANDBOX
+schema: OSCAR
+table_name: DEMO_DAIRY_AUSTRALIA_FARM_MONTHS
+
+dimensions:
+  farm_id:
+    sql: '"FARM_ID"'
+    format: ID
+
+  supply_month:
+    sql: '"SUPPLY_MONTH"'
+
+  month_key:
+    sql: '"MONTH_KEY"'
+
+  season:
+    sql: '"SEASON"'
+
+  supply_status:
+    sql: '"SUPPLY_STATUS"'
+
+  milk_litres:
+    sql: '"MILK_LITRES"'
+
+  milk_litres_ly:
+    sql: '"MILK_LITRES_LY"'
+
+  milk_solids_kg:
+    sql: '"MILK_SOLIDS_KG"'
+
+  farmgate_value_aud:
+    sql: '"FARMGATE_VALUE_AUD"'
+
+  milking_cows:
+    sql: '"MILKING_COWS"'
+
+  supplying_flag:
+    sql: '"SUPPLYING_FLAG"'
+
+  feed_cost_aud:
+    sql: '"FEED_COST_AUD"'
+
+  water_bought_ml:
+    sql: '"WATER_BOUGHT_ML"'
+
+  water_cost_aud:
+    sql: '"WATER_COST_AUD"'
+
+  lga_code:
+    sql: '"LGA_CODE"'
+
+  state:
+    sql: '"STATE"'
+
+  dairy_region:
+    sql: '"DAIRY_REGION"'
+
+  water_zone:
+    sql: '"WATER_ZONE"'
+
+  water_position:
+    sql: '"WATER_POSITION"'
+
+  feeding_system:
+    sql: '"FEEDING_SYSTEM"'
+
+  herd_size_band:
+    sql: '"HERD_SIZE_BAND"'
+
+measures:
+  count:
+    aggregate_type: count

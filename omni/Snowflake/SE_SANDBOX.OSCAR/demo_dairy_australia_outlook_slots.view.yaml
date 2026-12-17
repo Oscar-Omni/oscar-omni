@@ -1,0 +1,34 @@
+# Reference this view as se_sandbox_oscar__demo_dairy_australia_outlook_slots
+catalog: SE_SANDBOX
+schema: OSCAR
+table_name: DEMO_DAIRY_AUSTRALIA_OUTLOOK_SLOTS
+
+dimensions:
+  scenario_id:
+    sql: '"SCENARIO_ID"'
+    format: ID
+
+  slot_order:
+    sql: '"SLOT_ORDER"'
+
+  default_label:
+    sql: '"DEFAULT_LABEL"'
+
+  editable:
+    sql: '"EDITABLE"'
+
+  default_allocation_pct:
+    sql: '"DEFAULT_ALLOCATION_PCT"'
+
+  default_water_price_aud_ml:
+    sql: '"DEFAULT_WATER_PRICE_AUD_ML"'
+
+  default_farmgate_aud_kgms:
+    sql: '"DEFAULT_FARMGATE_AUD_KGMS"'
+
+  default_rest_of_country_pct:
+    sql: '"DEFAULT_REST_OF_COUNTRY_PCT"'
+
+measures:
+  count:
+    aggregate_type: count

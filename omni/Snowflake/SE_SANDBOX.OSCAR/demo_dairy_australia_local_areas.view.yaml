@@ -1,0 +1,30 @@
+# Reference this view as se_sandbox_oscar__demo_dairy_australia_local_areas
+catalog: SE_SANDBOX
+schema: OSCAR
+table_name: DEMO_DAIRY_AUSTRALIA_LOCAL_AREAS
+
+dimensions:
+  code:
+    sql: '"CODE"'
+
+  name:
+    sql: '"NAME"'
+
+  state:
+    sql: '"STATE"'
+
+  longitude:
+    sql: '"LONGITUDE"'
+
+  latitude:
+    sql: '"LATITUDE"'
+
+  dairy_region:
+    sql: '"DAIRY_REGION"'
+
+  water_zone:
+    sql: '"WATER_ZONE"'
+
+measures:
+  count:
+    aggregate_type: count
