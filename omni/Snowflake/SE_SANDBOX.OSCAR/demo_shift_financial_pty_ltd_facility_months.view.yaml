@@ -1,0 +1,68 @@
+# Reference this view as se_sandbox_oscar__demo_shift_financial_pty_ltd_facility_months
+catalog: SE_SANDBOX
+schema: OSCAR
+table_name: DEMO_SHIFT_FINANCIAL_PTY_LTD_FACILITY_MONTHS
+
+dimensions:
+  facility_id:
+    sql: '"FACILITY_ID"'
+    format: ID
+
+  month_end:
+    sql: '"MONTH_END"'
+
+  month_key:
+    sql: '"MONTH_KEY"'
+
+  months_on_book:
+    sql: '"MONTHS_ON_BOOK"'
+
+  drawn_balance_aud:
+    sql: '"DRAWN_BALANCE_AUD"'
+
+  days_past_due:
+    sql: '"DAYS_PAST_DUE"'
+
+  dpd_bucket:
+    sql: '"DPD_BUCKET"'
+
+  arrears_30_balance_aud:
+    sql: '"ARREARS_30_BALANCE_AUD"'
+
+  new_lending_aud:
+    sql: '"NEW_LENDING_AUD"'
+
+  interest_income_aud:
+    sql: '"INTEREST_INCOME_AUD"'
+
+  write_off_aud:
+    sql: '"WRITE_OFF_AUD"'
+
+  introducer_id:
+    sql: '"INTRODUCER_ID"'
+    format: ID
+
+  channel:
+    sql: '"CHANNEL"'
+
+  product:
+    sql: '"PRODUCT"'
+
+  industry_code:
+    sql: '"INDUSTRY_CODE"'
+
+  lga_code:
+    sql: '"LGA_CODE"'
+
+  state:
+    sql: '"STATE"'
+
+  trading_history_band:
+    sql: '"TRADING_HISTORY_BAND"'
+
+  score_band:
+    sql: '"SCORE_BAND"'
+
+measures:
+  count:
+    aggregate_type: count

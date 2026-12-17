@@ -1,0 +1,34 @@
+# Reference this view as se_sandbox_oscar__demo_shift_financial_pty_ltd_policy_slots
+catalog: SE_SANDBOX
+schema: OSCAR
+table_name: DEMO_SHIFT_FINANCIAL_PTY_LTD_POLICY_SLOTS
+
+dimensions:
+  scenario_id:
+    sql: '"SCENARIO_ID"'
+    format: ID
+
+  slot_order:
+    sql: '"SLOT_ORDER"'
+
+  default_label:
+    sql: '"DEFAULT_LABEL"'
+
+  editable:
+    sql: '"EDITABLE"'
+
+  default_min_trading_history:
+    sql: '"DEFAULT_MIN_TRADING_HISTORY"'
+
+  default_lowest_score_band:
+    sql: '"DEFAULT_LOWEST_SCORE_BAND"'
+
+  default_fast_track:
+    sql: '"DEFAULT_FAST_TRACK"'
+
+  default_limit_cap_aud:
+    sql: '"DEFAULT_LIMIT_CAP_AUD"'
+
+measures:
+  count:
+    aggregate_type: count

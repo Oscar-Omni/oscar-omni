@@ -1,0 +1,19 @@
+# Reference this view as se_sandbox_oscar__demo_shift_financial_pty_ltd_introducers
+catalog: SE_SANDBOX
+schema: OSCAR
+table_name: DEMO_SHIFT_FINANCIAL_PTY_LTD_INTRODUCERS
+
+dimensions:
+  introducer_id:
+    sql: '"INTRODUCER_ID"'
+    format: ID
+
+  introducer_name:
+    sql: '"INTRODUCER_NAME"'
+
+  channel:
+    sql: '"CHANNEL"'
+
+measures:
+  count:
+    aggregate_type: count

@@ -1,0 +1,15 @@
+# Reference this view as se_sandbox_oscar__demo_shift_financial_pty_ltd_industries
+catalog: SE_SANDBOX
+schema: OSCAR
+table_name: DEMO_SHIFT_FINANCIAL_PTY_LTD_INDUSTRIES
+
+dimensions:
+  industry_code:
+    sql: '"INDUSTRY_CODE"'
+
+  industry_name:
+    sql: '"INDUSTRY_NAME"'
+
+measures:
+  count:
+    aggregate_type: count

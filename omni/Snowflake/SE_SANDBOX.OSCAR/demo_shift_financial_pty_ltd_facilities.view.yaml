@@ -1,0 +1,41 @@
+# Reference this view as se_sandbox_oscar__demo_shift_financial_pty_ltd_facilities
+catalog: SE_SANDBOX
+schema: OSCAR
+table_name: DEMO_SHIFT_FINANCIAL_PTY_LTD_FACILITIES
+
+dimensions:
+  facility_id:
+    sql: '"FACILITY_ID"'
+    format: ID
+
+  introducer_id:
+    sql: '"INTRODUCER_ID"'
+    format: ID
+
+  product:
+    sql: '"PRODUCT"'
+
+  industry_code:
+    sql: '"INDUSTRY_CODE"'
+
+  lga_code:
+    sql: '"LGA_CODE"'
+
+  trading_history_band:
+    sql: '"TRADING_HISTORY_BAND"'
+
+  score_band:
+    sql: '"SCORE_BAND"'
+
+  approval_path:
+    sql: '"APPROVAL_PATH"'
+
+  origination_date:
+    sql: '"ORIGINATION_DATE"'
+
+  limit_aud:
+    sql: '"LIMIT_AUD"'
+
+measures:
+  count:
+    aggregate_type: count
