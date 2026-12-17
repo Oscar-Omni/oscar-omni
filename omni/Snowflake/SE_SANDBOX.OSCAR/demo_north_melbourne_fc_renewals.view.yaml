@@ -57,21 +57,21 @@ dimensions:
   renewed_flag:
     sql: '"RENEWED_FLAG"'
     label: Renewed flag
-    format: "0"
+    format: number_0
     description: 1 when the member holds an active membership in this financial
       year, as at 30 Nov 2026.
 
   renewed_by_30_nov_flag:
     sql: '"RENEWED_BY_30_NOV_FLAG"'
     label: Renewed by 30 Nov flag
-    format: "0"
+    format: number_0
     description: 1 when the renewal was paid by 30 November of the campaign. The
       like for like flag.
 
   renewal_week:
     sql: '"RENEWAL_WEEK"'
     label: Campaign week
-    format: "0"
+    format: number_0
     description: Campaign week of the renewal, 1 = the first seven days from the
       campaign open date; empty when not renewed.
     synonyms: [ week of the campaign ]

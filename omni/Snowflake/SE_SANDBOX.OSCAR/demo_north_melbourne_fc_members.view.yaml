@@ -42,7 +42,7 @@ dimensions:
   tenure_years:
     sql: '"TENURE_YEARS"'
     label: Tenure (seasons)
-    format: "0"
+    format: number_0
     description: Consecutive seasons with an active membership up to FY2026; 0 for
       members new in FY2027.
     synonyms: [ tenure, years as a member, loyalty ]

@@ -25,7 +25,7 @@ dimensions:
   fy_month:
     sql: '"FY_MONTH"'
     label: Month of financial year
-    format: "0"
+    format: number_0
     description: 1 = November to 12 = October.
 
   tier_id:

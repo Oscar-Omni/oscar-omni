@@ -18,7 +18,7 @@ dimensions:
   slot_order:
     sql: '"SLOT_ORDER"'
     label: Slot order
-    format: "0"
+    format: number_0
 
   default_label:
     sql: '"DEFAULT_LABEL"'

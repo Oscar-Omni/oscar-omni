@@ -34,7 +34,7 @@ dimensions:
   fy_month:
     sql: '"FY_MONTH"'
     label: Month of financial year
-    format: "0"
+    format: number_0
     description: Month of the club financial year, 1 = November to 12 = October.
       Financial year to date and the same point last year compare the same
       fy_month range across financial years.
