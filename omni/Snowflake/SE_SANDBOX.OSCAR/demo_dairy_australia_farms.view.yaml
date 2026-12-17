@@ -1,4 +1,8 @@
 # Reference this view as se_sandbox_oscar__demo_dairy_australia_farms
+label: Farms
+description: One row per synthetic dairy farm that supplied milk at any point
+  from July 2024. Invented ids, no names, owners or addresses.
+
 catalog: SE_SANDBOX
 schema: OSCAR
 table_name: DEMO_DAIRY_AUSTRALIA_FARMS
@@ -6,29 +10,67 @@ table_name: DEMO_DAIRY_AUSTRALIA_FARMS
 dimensions:
   farm_id:
     sql: '"FARM_ID"'
+    label: Farm id
     format: ID
+    description: Synthetic farm id (DF-1001 to DF-1430 in the GMID, DF-2001 onward
+      elsewhere)
+    primary_key: true
+    synonyms: [ farm, supplier ]
 
   lga_code:
     sql: '"LGA_CODE"'
+    hidden: true
 
   water_position:
     sql: '"WATER_POSITION"'
+    label: Water position
+    description: How the farm sources irrigation water - Owns most of its water,
+      Owns part of its water, Buys most of its water (relies on the temporary
+      allocation market) or Dryland, no irrigation
+    synonyms: [ water ownership, entitlement, buys water, allocation buyer, dryland ]
 
   feeding_system:
     sql: '"FEEDING_SYSTEM"'
+    label: Feeding system
+    description: Low bail, Moderate to high bail, Partial mixed ration, Hybrid or
+      Total mixed ration
+    synonyms: [ PMR, TMR, partial mixed ration, total mixed ration, bail feeding ]
 
   herd_size_band:
     sql: '"HERD_SIZE_BAND"'
+    label: Herd size
+    description: Herd size band at the start of the window or at first supply
+    synonyms: [ herd size, farm size ]
 
   first_supply_month:
     sql: '"FIRST_SUPPLY_MONTH"'
+    label: First supply month
+    description: First month of supply; July 2024 for farms already supplying when
+      the window opens
 
   last_supply_month:
     sql: '"LAST_SUPPLY_MONTH"'
+    label: Last supply month
+    description: Last month with milk before the farm stopped supplying; empty while
+      still supplying
+    synonyms: [ exit month ]
 
   farm_status:
     sql: '"FARM_STATUS"'
+    label: Farm status
+    description: Still supplying or Stopped supplying, as at November 2026. Use it
+      to split a change into farms that stopped and farms still supplying
+    synonyms:
+      [
+        stopped supplying,
+        exited,
+        left the industry,
+        sold the herd,
+        still supplying,
+        continuing farms
+      ]
 
 measures:
   count:
+    hidden: true
     aggregate_type: count

@@ -1,0 +1,25 @@
+base_view: se_sandbox_oscar__demo_dairy_australia_outlook_slots
+label: Season outlook slots (synthetic)
+group_label: Dairy Australia (synthetic)
+description: Saved scenario slots for the Season supply outlook app.
+
+joins: {}
+
+ai_context: Four saved scenario slots for the synthetic season supply outlook
+  app (conditions_hold, allocation_recovers, dry_autumn, analyst_draft). Not
+  supply data; use the milk supply topic for milk questions.
+
+sample_queries:
+  Outlook slots:
+    query:
+      fields:
+        [
+          se_sandbox_oscar__demo_dairy_australia_outlook_slots.scenario_id,
+          se_sandbox_oscar__demo_dairy_australia_outlook_slots.default_label,
+          se_sandbox_oscar__demo_dairy_australia_outlook_slots.default_allocation_pct,
+          se_sandbox_oscar__demo_dairy_australia_outlook_slots.default_water_price_aud_ml
+        ]
+      base_view: se_sandbox_oscar__demo_dairy_australia_outlook_slots
+      limit: 10
+      topic: demo_dairy_australia_outlook_slots
+    prompt: List the outlook slots and their saved settings

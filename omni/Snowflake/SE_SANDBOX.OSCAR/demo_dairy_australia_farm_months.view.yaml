@@ -1,4 +1,9 @@
 # Reference this view as se_sandbox_oscar__demo_dairy_australia_farm_months
+label: Farm months
+description: Synthetic monthly milk supply, one row per farm per month from July
+  2024 to November 2026, including dry and stopped months with zero milk. Not
+  Dairy Australia's data.
+
 catalog: SE_SANDBOX
 schema: OSCAR
 table_name: DEMO_DAIRY_AUSTRALIA_FARM_MONTHS
@@ -6,68 +11,234 @@ table_name: DEMO_DAIRY_AUSTRALIA_FARM_MONTHS
 dimensions:
   farm_id:
     sql: '"FARM_ID"'
+    label: Farm id
     format: ID
+    description: Synthetic farm id (DF-1001 to DF-1430 in the GMID, DF-2001 onward
+      elsewhere)
+    hidden: true
 
   supply_month:
     sql: '"SUPPLY_MONTH"'
+    label: Supply month
+    description: First day of the supply month
+    synonyms: [ month, supply month ]
 
   month_key:
     sql: '"MONTH_KEY"'
+    label: Month key
+    format: id
+    description: Supply month as yyyymm, for example 202611; the supply bridge
+      workbook filters on it
 
   season:
     sql: '"SEASON"'
+    label: Season
+    description: Dairy season, July to June (2024/25, 2025/26, 2026/27)
+    synonyms: [ dairy season, financial year ]
 
   supply_status:
     sql: '"SUPPLY_STATUS"'
+    label: Supply status
+    description: The farm's status in that month - Supplying, Dry period (seasonal
+      dry off) or Stopped supplying. For exits versus continuing farms use
+      farms.farm_status
+    synonyms: [ monthly status, dried off, dry period ]
 
   milk_litres:
     sql: '"MILK_LITRES"'
+    hidden: true
 
   milk_litres_ly:
     sql: '"MILK_LITRES_LY"'
+    hidden: true
 
   milk_solids_kg:
     sql: '"MILK_SOLIDS_KG"'
+    hidden: true
 
   farmgate_value_aud:
     sql: '"FARMGATE_VALUE_AUD"'
+    hidden: true
 
   milking_cows:
     sql: '"MILKING_COWS"'
+    hidden: true
 
   supplying_flag:
     sql: '"SUPPLYING_FLAG"'
+    hidden: true
 
   feed_cost_aud:
     sql: '"FEED_COST_AUD"'
+    hidden: true
 
   water_bought_ml:
     sql: '"WATER_BOUGHT_ML"'
+    hidden: true
 
   water_cost_aud:
     sql: '"WATER_COST_AUD"'
+    hidden: true
 
   lga_code:
     sql: '"LGA_CODE"'
+    hidden: true
 
   state:
     sql: '"STATE"'
+    hidden: true
 
   dairy_region:
     sql: '"DAIRY_REGION"'
+    hidden: true
 
   water_zone:
     sql: '"WATER_ZONE"'
+    hidden: true
 
   water_position:
     sql: '"WATER_POSITION"'
+    hidden: true
 
   feeding_system:
     sql: '"FEEDING_SYSTEM"'
+    hidden: true
 
   herd_size_band:
     sql: '"HERD_SIZE_BAND"'
+    hidden: true
+
+  farm_month_key:
+    sql: ${farm_id} || '|' || ${month_key}
+    description: Farm id and month key; one row per farm per month
+    hidden: true
+    primary_key: true
 
 measures:
   count:
+    hidden: true
     aggregate_type: count
+
+  milk_supplied:
+    sql: ${milk_litres}
+    label: Milk supplied
+    format: big_1
+    description: Litres of milk collected from farms in the period. Synthetic
+    aggregate_type: sum
+    synonyms:
+      [
+        milk,
+        milk supply,
+        milk production,
+        litres,
+        volume,
+        intake,
+        collections
+      ]
+
+  milk_last_season:
+    sql: ${milk_litres_ly}
+    label: Milk last season
+    format: big_1
+    description: The same farms' milk in the same months a year earlier, litres
+    aggregate_type: sum
+    synonyms: [ last season, same months last year, prior season ]
+
+  milk_change_vs_last_season:
+    sql: (${milk_supplied} - ${milk_last_season}) / NULLIF(${milk_last_season}, 0)
+    label: Milk vs last season
+    format: percent_1
+    description: Change in milk supplied against the same months last season,
+      including farms that stopped supplying
+    synonyms: [ change on last season, growth, decline, year on year, YoY ]
+
+  supplying_farms:
+    sql: CASE WHEN ${milk_litres} > 0 THEN ${farm_id} END
+    label: Supplying farms
+    format: number_0
+    description: Distinct farms that supplied milk in at least one month of the
+      period. Never count rows as farms
+    aggregate_type: count_distinct
+    synonyms: [ farms, suppliers, farm numbers ]
+
+  cow_months:
+    sql: ${milking_cows}
+    label: Cow months
+    hidden: true
+    aggregate_type: sum
+
+  months_in_period:
+    sql: ${month_key}
+    label: Months in period
+    hidden: true
+    aggregate_type: count_distinct
+
+  cows_in_milk:
+    sql: ${cow_months} / NULLIF(${months_in_period}, 0)
+    label: Cows in milk
+    format: number_0
+    description: Average cows in milk per month across the period
+    synonyms: [ cows, herd, milking herd ]
+
+  milk_per_cow:
+    sql: ${milk_supplied} / NULLIF(${cow_months}, 0)
+    label: Milk per cow
+    format: number_0
+    description: Litres per cow in milk per month
+    synonyms: [ yield, litres per cow ]
+
+  milk_solids:
+    sql: ${milk_solids_kg}
+    label: Milk solids (kg)
+    format: big_1
+    description: Butterfat plus protein supplied, kg
+    aggregate_type: sum
+    synonyms: [ kg MS, butterfat and protein, components ]
+
+  farmgate_value:
+    sql: ${farmgate_value_aud}
+    label: Farmgate value
+    format: big_1
+    description: What farms were paid for milk in the period, AUD
+    aggregate_type: sum
+    synonyms: [ milk income, milk cheque ]
+
+  farmgate_price:
+    sql: ${farmgate_value} / NULLIF(${milk_solids}, 0)
+    label: Farmgate milk price
+    format: currency_2
+    description: Average farmgate milk price, AUD per kg of milk solids, weighted by
+      solids supplied
+    synonyms: [ milk price, price per kg MS, opening price, step up ]
+
+  feed_cost:
+    sql: ${feed_cost_aud}
+    label: Feed cost
+    format: big_1
+    description: Purchased feed cost, AUD
+    aggregate_type: sum
+    synonyms: [ purchased feed, grain and fodder ]
+
+  water_cost:
+    sql: ${water_cost_aud}
+    label: Water cost
+    format: big_1
+    description: Cost of allocation water bought, AUD
+    aggregate_type: sum
+    synonyms: [ allocation cost, temporary water spend ]
+
+  water_bought:
+    sql: ${water_bought_ml}
+    label: Water bought (ML)
+    format: number_0
+    description: Allocation water bought on the temporary market, megalitres
+    aggregate_type: sum
+    synonyms: [ allocation bought, ML bought, temporary trade volume ]
+
+  water_price_paid:
+    sql: ${water_cost} / NULLIF(${water_bought}, 0)
+    label: Water price paid
+    format: currency_0
+    description: Average price paid for allocation water bought, AUD per ML.
+      Synthetic, not a market price series
+    synonyms: [ water price, allocation price paid, price per ML ]

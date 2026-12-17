@@ -1,4 +1,9 @@
 # Reference this view as se_sandbox_oscar__demo_dairy_australia_local_areas
+label: Local areas
+description: Australian local government areas (ABS 2024), with the demo's dairy
+  region and an LGA approximation of the Murray-Darling Basin and the
+  Goulburn-Murray Irrigation District.
+
 catalog: SE_SANDBOX
 schema: OSCAR
 table_name: DEMO_DAIRY_AUSTRALIA_LOCAL_AREAS
@@ -6,25 +11,49 @@ table_name: DEMO_DAIRY_AUSTRALIA_LOCAL_AREAS
 dimensions:
   code:
     sql: '"CODE"'
+    label: LGA code
+    description: ABS 2024 LGA code as text
+    primary_key: true
 
   name:
     sql: '"NAME"'
+    label: LGA
+    description: Local government area name
+    synonyms: [ LGA, shire, council area, local area, district ]
 
   state:
     sql: '"STATE"'
+    label: State
+    description: State or territory
 
   longitude:
     sql: '"LONGITUDE"'
+    label: Longitude
+    description: Interior point longitude
 
   latitude:
     sql: '"LATITUDE"'
+    label: Latitude
+    description: Interior point latitude
 
   dairy_region:
     sql: '"DAIRY_REGION"'
+    label: Dairy region
+    description: Dairy region (regional development program) the LGA is assigned to
+      for the demo - Murray Dairy, WestVic Dairy, Gippsland Dairy, DairyNSW,
+      Subtropical Dairy, DairySA, DairyTas, Western Dairy, or Outside dairy
+      regions
+    synonyms: [ region, RDP, regional development program ]
 
   water_zone:
     sql: '"WATER_ZONE"'
+    label: Water zone
+    description: Goulburn-Murray Irrigation District (GMID), Rest of the
+      Murray-Darling Basin, or Outside the Basin. LGA approximations of both
+      boundaries, not the official polygons
+    synonyms: [ GMID, irrigation district, Basin, Murray-Darling Basin, MDB ]
 
 measures:
   count:
+    hidden: true
     aggregate_type: count

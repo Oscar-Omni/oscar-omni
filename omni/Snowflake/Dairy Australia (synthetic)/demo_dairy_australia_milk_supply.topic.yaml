@@ -1,0 +1,76 @@
+base_view: se_sandbox_oscar__demo_dairy_australia_farm_months
+label: Milk supply (synthetic)
+group_label: Dairy Australia (synthetic)
+description: Synthetic monthly milk supply by farm, LGA, dairy region and water
+  zone, July 2024 to November 2026.
+
+fields: [ all_views.*, -se_sandbox_oscar__demo_dairy_australia_farms.lga_code ]
+
+joins:
+  se_sandbox_oscar__demo_dairy_australia_farms: {}
+  se_sandbox_oscar__demo_dairy_australia_local_areas: {}
+
+relationships:
+  - join_from_view: se_sandbox_oscar__demo_dairy_australia_farm_months
+    join_to_view: se_sandbox_oscar__demo_dairy_australia_farms
+    join_type: always_left
+    on_sql: ${se_sandbox_oscar__demo_dairy_australia_farm_months.farm_id} =
+      ${se_sandbox_oscar__demo_dairy_australia_farms.farm_id}
+    relationship_type: many_to_one
+
+  - join_from_view: se_sandbox_oscar__demo_dairy_australia_farm_months
+    join_to_view: se_sandbox_oscar__demo_dairy_australia_local_areas
+    join_type: always_left
+    on_sql: ${se_sandbox_oscar__demo_dairy_australia_farm_months.lga_code} =
+      ${se_sandbox_oscar__demo_dairy_australia_local_areas.code}
+    relationship_type: many_to_one
+
+ai_context: |
+  Synthetic Australian dairy supply data for a Dairy Australia demo: invented farms on real LGAs, not Dairy Australia's data, any processor's returns or any published figure. Say once that the data is synthetic.
+  Grain: one row per farm per month, July 2024 to November 2026. The dairy season runs 1 July to 30 June; this season means 2026/27 and last season 2025/26. The latest complete month is November 2026.
+  Milk means milk_supplied in litres; report volumes in millions of litres (ML). Compare periods with milk_change_vs_last_season (against the same months a year earlier) or with two explicit date ranges on supply_month.
+  Milk per cow is litres per cow in milk per month; cows_in_milk is the monthly average. Farmgate price is AUD per kg of milk solids (kg MS), weighted by solids. Water price paid is AUD per ML of allocation water bought.
+  The GMID is the Goulburn-Murray Irrigation District and the Basin is the Murray-Darling Basin; both are approximated by LGA in local_areas.water_zone. Water position is how a farm sources irrigation water; buying water means the temporary allocation market.
+  Farms that stopped supplying keep rows with zero milk, so never count rows as farms: use supplying_farms.
+  farm_months.supply_status is the status in that month, so last season's rows of a farm that has since stopped read Supplying. To split a change into farms that stopped and farms still supplying, group by farms.farm_status, and compare cows_in_milk and milk_per_cow like for like with farms.farm_status = Still supplying.
+
+sample_queries:
+  Milk by dairy region, Jul to Nov 2026 against 2025:
+    query:
+      fields:
+        [
+          se_sandbox_oscar__demo_dairy_australia_local_areas.dairy_region,
+          se_sandbox_oscar__demo_dairy_australia_farm_months.milk_supplied,
+          se_sandbox_oscar__demo_dairy_australia_farm_months.milk_last_season,
+          se_sandbox_oscar__demo_dairy_australia_farm_months.milk_change_vs_last_season
+        ]
+      base_view: se_sandbox_oscar__demo_dairy_australia_farm_months
+      filters:
+        se_sandbox_oscar__demo_dairy_australia_farm_months.supply_month:
+          between_dates: [ 2026-07-01, 2026-11-30 ]
+      limit: 20
+      topic: demo_dairy_australia_milk_supply
+    prompt: How much milk did farms supply from 1 July to 30 November 2026, compared
+      with 1 July to 30 November 2025, by dairy region?
+  GMID change by water position and farm status:
+    query:
+      fields:
+        [
+          se_sandbox_oscar__demo_dairy_australia_farms.water_position,
+          se_sandbox_oscar__demo_dairy_australia_farms.farm_status,
+          se_sandbox_oscar__demo_dairy_australia_farm_months.milk_supplied,
+          se_sandbox_oscar__demo_dairy_australia_farm_months.milk_last_season,
+          se_sandbox_oscar__demo_dairy_australia_farm_months.cows_in_milk,
+          se_sandbox_oscar__demo_dairy_australia_farm_months.milk_per_cow
+        ]
+      base_view: se_sandbox_oscar__demo_dairy_australia_farm_months
+      filters:
+        se_sandbox_oscar__demo_dairy_australia_farm_months.supply_month:
+          between_dates: [ 2026-07-01, 2026-11-30 ]
+        se_sandbox_oscar__demo_dairy_australia_local_areas.water_zone:
+          is: Goulburn-Murray Irrigation District
+      limit: 50
+      topic: demo_dairy_australia_milk_supply
+    prompt: Within the Goulburn-Murray Irrigation District, split the change in milk
+      from July to November 2026 against the same months of 2025 by water
+      position and farm status, with cows in milk and milk per cow.

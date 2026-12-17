@@ -1,4 +1,8 @@
 # Reference this view as se_sandbox_oscar__demo_dairy_australia_outlook_slots
+label: Outlook slots
+description: Four saved scenario slots for the synthetic season supply outlook
+  app. Not supply data.
+
 catalog: SE_SANDBOX
 schema: OSCAR
 table_name: DEMO_DAIRY_AUSTRALIA_OUTLOOK_SLOTS
@@ -6,28 +10,39 @@ table_name: DEMO_DAIRY_AUSTRALIA_OUTLOOK_SLOTS
 dimensions:
   scenario_id:
     sql: '"SCENARIO_ID"'
+    label: Scenario id
     format: ID
+    description: conditions_hold, allocation_recovers, dry_autumn, analyst_draft
+    primary_key: true
+    synonyms: [ scenario, slot, outlook ]
 
   slot_order:
     sql: '"SLOT_ORDER"'
+    label: Slot order
 
   default_label:
     sql: '"DEFAULT_LABEL"'
+    label: Slot label
 
   editable:
     sql: '"EDITABLE"'
+    label: Editable
 
   default_allocation_pct:
     sql: '"DEFAULT_ALLOCATION_PCT"'
+    label: Default GMID allocation (%)
 
   default_water_price_aud_ml:
     sql: '"DEFAULT_WATER_PRICE_AUD_ML"'
+    label: Default water price (AUD per ML)
 
   default_farmgate_aud_kgms:
     sql: '"DEFAULT_FARMGATE_AUD_KGMS"'
+    label: Default farmgate price (AUD per kg MS)
 
   default_rest_of_country_pct:
     sql: '"DEFAULT_REST_OF_COUNTRY_PCT"'
+    label: Default conditions outside the Basin (%)
 
 measures:
   count:
