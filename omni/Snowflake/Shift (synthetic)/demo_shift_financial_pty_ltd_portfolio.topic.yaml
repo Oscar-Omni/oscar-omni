@@ -1,0 +1,58 @@
+base_view: se_sandbox_oscar__demo_shift_financial_pty_ltd_facility_months
+label: Shift SME lending portfolio (synthetic)
+group_label: Shift (synthetic)
+description: Synthetic Shift SME lending book by facility and month end, with
+  introducers, industries and LGAs
+
+fields:
+  [
+    all_views.*,
+    -se_sandbox_oscar__demo_shift_financial_pty_ltd_facilities.introducer_id,
+    -se_sandbox_oscar__demo_shift_financial_pty_ltd_facilities.industry_code,
+    -se_sandbox_oscar__demo_shift_financial_pty_ltd_facilities.lga_code
+  ]
+
+joins:
+  se_sandbox_oscar__demo_shift_financial_pty_ltd_facilities: {}
+  se_sandbox_oscar__demo_shift_financial_pty_ltd_introducers: {}
+  se_sandbox_oscar__demo_shift_financial_pty_ltd_industries: {}
+  se_sandbox_oscar__demo_shift_financial_pty_ltd_local_areas: {}
+
+relationships:
+  - join_from_view: se_sandbox_oscar__demo_shift_financial_pty_ltd_facility_months
+    join_to_view: se_sandbox_oscar__demo_shift_financial_pty_ltd_facilities
+    join_type: always_left
+    on_sql: ${se_sandbox_oscar__demo_shift_financial_pty_ltd_facility_months.facility_id}
+      = ${se_sandbox_oscar__demo_shift_financial_pty_ltd_facilities.facility_id}
+    relationship_type: many_to_one
+
+  - join_from_view: se_sandbox_oscar__demo_shift_financial_pty_ltd_facility_months
+    join_to_view: se_sandbox_oscar__demo_shift_financial_pty_ltd_introducers
+    join_type: always_left
+    on_sql: ${se_sandbox_oscar__demo_shift_financial_pty_ltd_facility_months.introducer_id}
+      =
+      ${se_sandbox_oscar__demo_shift_financial_pty_ltd_introducers.introducer_id}
+    relationship_type: many_to_one
+
+  - join_from_view: se_sandbox_oscar__demo_shift_financial_pty_ltd_facility_months
+    join_to_view: se_sandbox_oscar__demo_shift_financial_pty_ltd_industries
+    join_type: always_left
+    on_sql: ${se_sandbox_oscar__demo_shift_financial_pty_ltd_facility_months.industry_code}
+      =
+      ${se_sandbox_oscar__demo_shift_financial_pty_ltd_industries.industry_code}
+    relationship_type: many_to_one
+
+  - join_from_view: se_sandbox_oscar__demo_shift_financial_pty_ltd_facility_months
+    join_to_view: se_sandbox_oscar__demo_shift_financial_pty_ltd_local_areas
+    join_type: always_left
+    on_sql: ${se_sandbox_oscar__demo_shift_financial_pty_ltd_facility_months.lga_code}
+      = ${se_sandbox_oscar__demo_shift_financial_pty_ltd_local_areas.code}
+    relationship_type: many_to_one
+
+ai_context: |
+  Synthetic Shift Financial SME lending data: an invented book on real Australian LGAs, not Shift's customers, brokers, pricing or results. Say once that the data is synthetic.
+  Grain: one row per facility per month end (facility_months). Balances (drawn_book, arrears_30_balance) are month end snapshots. Never add them across months; for a period use arrears_30_rate, or filter to a single month end and read the balance there. Flows (new_lending, interest_income, net_write_offs) add across months.
+  Arrears means 30+ days past due by balance (arrears_30_rate) unless the user says by count. Never average facility rates.
+  Broker means introducers.channel = Broker. Vintage or cohort means facilities.origination_date by month or quarter; MOB means facility_months.months_on_book. Trading history or time in business is facilities.trading_history_band at origination. Approval path Broker fast track is an invented temporary policy, 1 Feb to 30 Apr 2026.
+  Shift's financial year runs 1 July to 30 June; FY27 is 1 Jul 2026 to 30 Jun 2027. The latest complete month is November 2026.
+  For a month end balance comparison, filter month_end to that single month (for example 2026-11-01 to 2026-12-01) and group by the requested dimensions.

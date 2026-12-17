@@ -1,0 +1,10 @@
+base_view: se_sandbox_oscar__demo_shift_financial_pty_ltd_policy_slots
+label: Shift broker policy slots (synthetic)
+group_label: Shift (synthetic)
+description: Four saved scenario slots for the synthetic Broker policy planner
+  app. Not portfolio data.
+
+joins: {}
+
+ai_context: Four saved scenario slots for the synthetic broker policy planner.
+  Not portfolio data.

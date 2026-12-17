@@ -1,4 +1,9 @@
 # Reference this view as se_sandbox_oscar__demo_shift_financial_pty_ltd_facility_months
+label: Facility months
+description: Synthetic Shift SME lending book. One row per facility per month
+  end while the facility is open, including its write off month. Balances are
+  month end snapshots; flows add across months.
+
 catalog: SE_SANDBOX
 schema: OSCAR
 table_name: DEMO_SHIFT_FINANCIAL_PTY_LTD_FACILITY_MONTHS
@@ -6,63 +11,160 @@ table_name: DEMO_SHIFT_FINANCIAL_PTY_LTD_FACILITY_MONTHS
 dimensions:
   facility_id:
     sql: '"FACILITY_ID"'
+    label: Facility ID
     format: ID
 
   month_end:
     sql: '"MONTH_END"'
+    label: Month end
+    description: Last day of the reporting month, 30 Sep 2024 to 30 Nov 2026
+    synonyms: [ month, reporting month ]
 
   month_key:
     sql: '"MONTH_KEY"'
+    label: Month Key
+    format: id
+    description: YEAR * 100 + MONTH of month_end, for example 202611. The
+      spreadsheet bridge filters on it.
 
   months_on_book:
     sql: '"MONTHS_ON_BOOK"'
+    label: Months on book (MOB)
+    format: id
+    description: 1 in the funding month, then 2, 3 and so on
+    synonyms: [ MOB, seasoning, age of facility ]
 
   drawn_balance_aud:
     sql: '"DRAWN_BALANCE_AUD"'
+    hidden: true
 
   days_past_due:
     sql: '"DAYS_PAST_DUE"'
+    label: Days past due
+    format: number_0
+    synonyms: [ DPD ]
 
   dpd_bucket:
     sql: '"DPD_BUCKET"'
+    label: Days past due bucket
+    description: Current, 1 to 29, 30 to 59, 60 to 89, 90 plus, Written off
+    synonyms: [ arrears bucket, DPD bucket ]
 
   arrears_30_balance_aud:
     sql: '"ARREARS_30_BALANCE_AUD"'
+    hidden: true
 
   new_lending_aud:
     sql: '"NEW_LENDING_AUD"'
+    hidden: true
 
   interest_income_aud:
     sql: '"INTEREST_INCOME_AUD"'
+    hidden: true
 
   write_off_aud:
     sql: '"WRITE_OFF_AUD"'
+    hidden: true
 
   introducer_id:
     sql: '"INTRODUCER_ID"'
     format: ID
+    hidden: true
 
   channel:
     sql: '"CHANNEL"'
+    hidden: true
 
   product:
     sql: '"PRODUCT"'
+    hidden: true
 
   industry_code:
     sql: '"INDUSTRY_CODE"'
+    hidden: true
 
   lga_code:
     sql: '"LGA_CODE"'
+    hidden: true
 
   state:
     sql: '"STATE"'
+    hidden: true
 
   trading_history_band:
     sql: '"TRADING_HISTORY_BAND"'
+    hidden: true
 
   score_band:
     sql: '"SCORE_BAND"'
+    hidden: true
+
+  fm_key:
+    sql: "\"FACILITY_ID\" || '|' || TO_CHAR(\"MONTH_END\", 'YYYY-MM-DD')"
+    hidden: true
+    primary_key: true
 
 measures:
   count:
     aggregate_type: count
+
+  new_lending:
+    sql: ${new_lending_aud}
+    label: New lending
+    format: bigaudcurrency_1
+    description: Limits funded in the period (settlements). A flow, adds across
+      months. Owner Finance (synthetic).
+    aggregate_type: sum
+    synonyms: [ settlements, originations, funded volume ]
+
+  interest_income:
+    sql: ${interest_income_aud}
+    label: Interest income
+    format: bigaudcurrency_1
+    description: Interest and fees earned in the period. A flow.
+    aggregate_type: sum
+    synonyms: [ revenue, yield income ]
+
+  net_write_offs:
+    sql: ${write_off_aud}
+    label: Net write-offs
+    format: bigaudcurrency_1
+    description: Balances written off in the period, net of recoveries. A flow.
+    aggregate_type: sum
+    synonyms: [ write offs, charge offs, losses ]
+
+  drawn_book:
+    sql: ${drawn_balance_aud}
+    label: Drawn Book
+    format: bigaudcurrency_1
+    description: Drawn balance at month end. A snapshot; read it by month. Across
+      several months it is balance months, so use it for shares, never as a
+      period total.
+    aggregate_type: sum
+    synonyms: [ book, receivables, outstanding balance ]
+
+  arrears_30_balance:
+    sql: ${arrears_30_balance_aud}
+    label: Arrears 30+ Balance
+    format: bigaudcurrency_1
+    description: Drawn balance 30 or more days past due at month end. A snapshot
+      like drawn_book; never add it across months.
+    aggregate_type: sum
+    synonyms: [ arrears balance, balance in arrears, past due balance ]
+
+  arrears_30_rate:
+    sql: ${arrears_30_balance} / NULLIF(${drawn_book}, 0)
+    label: 30+ arrears rate
+    format: percent_2
+    description: Governed 30+ arrears rate by balance, the balance 30 or more days
+      past due over the drawn balance at month end. A ratio of sums, safe over
+      any period. Owner Credit Risk (synthetic). Not a count of facilities.
+    synonyms: [ arrears rate, delinquency, 30 DPD rate, 30+ arrears ]
+
+  active_facilities:
+    sql: CASE WHEN ${drawn_balance_aud} > 0 THEN ${facility_id} END
+    label: Active facilities
+    format: number_0
+    description: Facilities with a drawn balance at any month end in the period
+    aggregate_type: count_distinct
+    synonyms: [ customers with a balance ]
