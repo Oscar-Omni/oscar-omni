@@ -23,7 +23,7 @@ dimensions:
   tier_order:
     sql: '"TIER_ORDER"'
     label: Tier order
-    format: "0"
+    format: number_0
     hidden: true
 
   tier_group:
